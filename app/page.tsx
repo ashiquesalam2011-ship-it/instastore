@@ -311,6 +311,32 @@ export default function LandingPage() {
           </div>
         </div>
       </footer>
+
+      {/* ── Owner Info Strip ── */}
+      <div className="border-t border-zinc-900 bg-black/60 backdrop-blur-sm py-6 px-4">
+        <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-6 text-center sm:text-left">
+          {/* Avatar / Badge */}
+          <div className="w-10 h-10 rounded-full bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center shrink-0 text-white font-bold text-sm shadow-lg shadow-indigo-500/20">
+            AS
+          </div>
+          {/* Info */}
+          <div className="space-y-0.5">
+            <p className="text-xs text-zinc-500 uppercase tracking-widest font-medium">Built &amp; Owned by</p>
+            <p className="text-white font-bold text-base tracking-tight">Ashique Salam</p>
+            <div className="flex flex-wrap items-center justify-center sm:justify-start gap-x-3 gap-y-1 mt-1">
+              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 text-[11px] font-medium">
+                🎓 Student
+              </span>
+              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-purple-500/10 border border-purple-500/20 text-purple-400 text-[11px] font-medium">
+                ⚡ CodeRoadMap Course
+              </span>
+              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-zinc-800 border border-zinc-700 text-zinc-400 text-[11px] font-medium">
+                📍 Goalpara, Assam
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   );
 }
