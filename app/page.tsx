@@ -1,8 +1,9 @@
 'use client';
 
 import Link from 'next/link';
+import Image from 'next/image';
 import {
-  Store, Zap, MessageCircle, CreditCard, Palette, ShoppingBag, ArrowRight,
+  Zap, MessageCircle, CreditCard, Palette, ShoppingBag, ArrowRight,
   Check, ChevronDown, ChevronUp, Globe, BarChart3, Shield,
   Star, Menu, X
 } from 'lucide-react';
@@ -55,9 +56,7 @@ export default function LandingPage() {
       <nav className="fixed top-0 left-0 right-0 z-50 bg-black/90 backdrop-blur-md border-b border-zinc-800">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between h-16">
           <Link href="/" className="flex items-center gap-2">
-            <div className="w-8 h-8 rounded-lg bg-white flex items-center justify-center">
-              <Store size={16} className="text-black" />
-            </div>
+            <Image src="/logo.png" alt="InstaStore Logo" width={36} height={36} className="rounded-xl" />
             <span className="text-xl font-bold tracking-tight">InstaStore</span>
           </Link>
           {/* Desktop nav */}
@@ -287,9 +286,7 @@ export default function LandingPage() {
           <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
             <div className="md:col-span-2">
               <div className="flex items-center gap-2 mb-4">
-                <div className="w-8 h-8 rounded-lg bg-white flex items-center justify-center">
-                  <Store size={16} className="text-black" />
-                </div>
+                <Image src="/logo.png" alt="InstaStore Logo" width={36} height={36} className="rounded-xl" />
                 <span className="text-lg font-bold">InstaStore</span>
               </div>
               <p className="text-sm text-zinc-500 leading-relaxed max-w-sm">
