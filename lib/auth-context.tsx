@@ -18,7 +18,7 @@ interface UserData {
   email: string;
   fullName: string;
   phone: string;
-  plan: 'starter' | 'pro';
+  plan: 'none' | 'basic' | 'growth' | 'pro';
   storeId?: string;
   createdAt: Date;
 }
@@ -68,7 +68,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       email,
       fullName,
       phone,
-      plan: 'starter',
+      plan: 'none',
       createdAt: serverTimestamp(),
     });
   };

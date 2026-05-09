@@ -21,6 +21,7 @@ export default function StorefrontPage() {
   const [checkoutProduct, setCheckoutProduct] = useState<ProductData | null>(null);
   const [checkoutForm, setCheckoutForm] = useState({ name: '', phone: '', address: '' });
   const [submitting, setSubmitting] = useState(false);
+  const [ownerPlan, setOwnerPlan] = useState('none');
 
   useEffect(() => {
     const fetchStore = async () => {
@@ -30,6 +31,18 @@ export default function StorefrontPage() {
           setStore(storeData);
           const prods = await getProducts(storeData.id);
           setProducts(prods);
+
+          // Fetch owner's plan
+          try {
+            const { getDoc, doc } = await import('firebase/firestore');
+            const { db } = await import('@/lib/firebase');
+            const userDoc = await getDoc(doc(db, 'users', storeData.ownerId));
+            if (userDoc.exists()) {
+              setOwnerPlan(userDoc.data().plan || 'none');
+            }
+          } catch (e) {
+            console.error('Failed to fetch plan', e);
+          }
         }
       } catch {
         // Handle error silently
@@ -477,14 +490,16 @@ export default function StorefrontPage() {
                   <MessageCircle size={18} />
                   Buy on WhatsApp
                 </button>
-                <button
-                  onClick={() => handleBuyNow(selectedProduct)}
-                  className="flex-1 py-3.5 rounded-xl font-semibold text-white flex items-center justify-center gap-2 transition-transform hover:scale-[1.02]"
-                  style={{ backgroundColor: buttonColor }}
-                >
-                  <ShoppingBag size={18} />
-                  Buy Now
-                </button>
+                {ownerPlan === 'pro' && (
+                  <button
+                    onClick={() => handleBuyNow(selectedProduct)}
+                    className="flex-1 py-3.5 rounded-xl font-semibold text-white flex items-center justify-center gap-2 transition-transform hover:scale-[1.02]"
+                    style={{ backgroundColor: buttonColor }}
+                  >
+                    <ShoppingBag size={18} />
+                    Buy Now
+                  </button>
+                )}
               </div>
             </div>
           </div>

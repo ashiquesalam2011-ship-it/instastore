@@ -112,14 +112,16 @@ export default function OverviewPage() {
             <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-indigo-500/20 to-purple-500/20 flex items-center justify-center">
               <Link2 size={20} className="text-indigo-400" />
             </div>
-            {storeUrl && (
+            {storeUrl && userData?.plan !== 'none' && (
               <button onClick={copyLink} className="text-slate-400 hover:text-white transition-colors">
                 <Copy size={16} />
               </button>
             )}
           </div>
           <p className="text-sm font-medium truncate">
-            {storeUrl ? (
+            {userData?.plan === 'none' ? (
+              <Link href="/dashboard/billing" className="text-amber-400 hover:text-amber-300 text-xs">Activate plan to get link</Link>
+            ) : storeUrl ? (
               <a href={storeUrl} target="_blank" rel="noopener noreferrer" className="text-indigo-400 hover:text-indigo-300 flex items-center gap-1">
                 {store?.slug} <ExternalLink size={12} />
               </a>

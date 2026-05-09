@@ -55,6 +55,16 @@ export default function ProductsPage() {
   const fileRef = useRef<HTMLInputElement>(null);
 
   const storeId = userData?.storeId;
+  const currentPlan = userData?.plan || 'none';
+
+  const productLimits: Record<string, number> = {
+    none: 0,
+    basic: 20,
+    growth: 50,
+    pro: 100,
+  };
+  const limit = productLimits[currentPlan] || 0;
+  const canAddProduct = products.length < limit;
 
   useEffect(() => {
     if (storeId) fetchProducts();
@@ -113,6 +123,10 @@ export default function ProductsPage() {
   };
 
   const openAddModal = () => {
+    if (!canAddProduct) {
+      toast.error(`Plan limit reached. Upgrade to add more than ${limit} products.`);
+      return;
+    }
     setForm(defaultForm);
     setEditingId(null);
     setShowModal(true);
@@ -137,6 +151,10 @@ export default function ProductsPage() {
   const handleSave = async () => {
     if (!storeId || !form.name || !form.price) {
       toast.error('Product name and price are required');
+      return;
+    }
+    if (!editingId && products.length >= limit) {
+      toast.error(`Plan limit reached. Upgrade to add more than ${limit} products.`);
       return;
     }
     setSaving(true);

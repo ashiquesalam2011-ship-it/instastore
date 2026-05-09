@@ -3,8 +3,9 @@
 import { useAuth } from '@/lib/auth-context';
 import { useEffect, useState, useRef } from 'react';
 import { createStore, getStore, updateStore, uploadFile, StoreData } from '@/lib/store-operations';
-import { Store, Upload, Save, Loader2, Image as ImageIcon, Phone, Mail, MapPin, CreditCard } from 'lucide-react';
+import { Store, Upload, Save, Loader2, Image as ImageIcon, Phone, Mail, MapPin, CreditCard, Crown } from 'lucide-react';
 import toast from 'react-hot-toast';
+import Link from 'next/link';
 
 export default function MyStorePage() {
   const { user, userData } = useAuth();
@@ -269,7 +270,15 @@ export default function MyStorePage() {
         </div>
 
         {/* Payment Info */}
-        <div className="glass-card p-6">
+        <div className="glass-card p-6 relative overflow-hidden">
+          {userData?.plan !== 'pro' && (
+            <div className="absolute inset-0 bg-[#12122a]/80 backdrop-blur-sm z-10 flex flex-col items-center justify-center p-6 text-center">
+               <Crown size={32} className="text-amber-400 mb-3" />
+               <h3 className="text-lg font-bold text-white mb-2">Pro Feature</h3>
+               <p className="text-sm text-slate-300 mb-4">Upgrade to Pro to enable online payments and order tracking.</p>
+               <Link href="/dashboard/billing" className="btn-primary text-sm py-2 px-4">Upgrade to Pro</Link>
+            </div>
+          )}
           <div className="flex items-center gap-3 mb-6">
             <div className="w-10 h-10 rounded-xl bg-amber-500/20 flex items-center justify-center">
               <CreditCard size={18} className="text-amber-400" />
