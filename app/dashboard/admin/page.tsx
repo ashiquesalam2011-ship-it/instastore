@@ -96,16 +96,19 @@ export default function AdminPage() {
     }
     setCreatingCoupon(true);
     try {
-      await createCoupon({
+      console.log('Creating coupon:', newCoupon);
+      const res = await createCoupon({
         ...newCoupon,
         expiresAt: Timestamp.fromDate(new Date(Date.now() + 365 * 24 * 60 * 60 * 1000)), // 1 year default
       });
+      console.log('Coupon created with ID:', res);
       toast.success('Coupon created!');
       setNewCoupon({ code: '', discountType: 'percentage', discountValue: 0 });
       const updated = await getCoupons();
       setCoupons(updated);
-    } catch {
-      toast.error('Failed to create coupon');
+    } catch (error: any) {
+      console.error('Failed to create coupon:', error);
+      toast.error(`Failed to create coupon: ${error.message || 'Unknown error'}`);
     }
     setCreatingCoupon(false);
   };
