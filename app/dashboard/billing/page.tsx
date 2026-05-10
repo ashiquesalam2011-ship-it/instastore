@@ -85,7 +85,7 @@ export default function BillingPage() {
         key: process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID,
         amount,
         currency,
-        name: 'InstaStore',
+        name: 'Instant Store',
         description: `${selectedPlan.charAt(0).toUpperCase() + selectedPlan.slice(1)} Plan — Monthly`,
         image: '/logo.png',
         order_id: orderId,

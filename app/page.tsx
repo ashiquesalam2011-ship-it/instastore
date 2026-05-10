@@ -39,8 +39,8 @@ const proFeatures = [
 ];
 
 const faqs = [
-  { q: 'How does InstaStore work?', a: 'Sign up, create your store, add products, customize your branding, and share your unique store link on Instagram or WhatsApp. Customers can browse and order directly!' },
-  { q: 'Do I need technical skills?', a: 'Not at all! InstaStore is designed for anyone. If you can use Instagram, you can create a store. No coding, no setup headaches.' },
+  { q: 'How does Instant Store work?', a: 'Sign up, create your store, add products, customize your branding, and share your unique store link on Instagram or WhatsApp. Customers can browse and order directly!' },
+  { q: 'Do I need technical skills?', a: 'Not at all! Instant Store is designed for anyone. If you can use Instagram, you can create a store. No coding, no setup headaches.' },
   { q: 'How do customers place orders?', a: 'On the Basic and Growth plans, customers click "Buy on WhatsApp" which opens a pre-filled WhatsApp message. On Pro, they can pay directly via UPI on your store.' },
   { q: 'Can I customize my store design?', a: 'Yes! You can change colors, fonts, upload your logo and banner, and toggle various display options to match your brand.' },
   { q: 'What payment methods are supported?', a: 'Pro plan supports UPI payments. Basic and Growth plans use WhatsApp-based ordering where you can arrange payment directly with customers.' },
@@ -56,8 +56,8 @@ export default function LandingPage() {
       <nav className="fixed top-0 left-0 right-0 z-50 bg-black/90 backdrop-blur-md border-b border-zinc-800">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between h-16">
           <Link href="/" className="flex items-center gap-2">
-            <Image src="/logo.png" alt="InstaStore Logo" width={36} height={36} className="rounded-xl" />
-            <span className="text-xl font-bold tracking-tight">InstaStore</span>
+            <Image src="/logo.png" alt="Instant Store Logo" width={36} height={36} className="rounded-xl" />
+            <span className="text-xl font-bold tracking-tight">Instant Store</span>
           </Link>
           {/* Desktop nav */}
           <div className="hidden md:flex items-center gap-8">
@@ -286,8 +286,8 @@ export default function LandingPage() {
           <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
             <div className="md:col-span-2">
               <div className="flex items-center gap-2 mb-4">
-                <Image src="/logo.png" alt="InstaStore Logo" width={36} height={36} className="rounded-xl" />
-                <span className="text-lg font-bold">InstaStore</span>
+                <Image src="/logo.png" alt="Instant Store Logo" width={36} height={36} className="rounded-xl" />
+                <span className="text-lg font-bold">Instant Store</span>
               </div>
               <p className="text-sm text-zinc-500 leading-relaxed max-w-sm">
                 The easiest way for social sellers to build their online presence.
@@ -303,7 +303,7 @@ export default function LandingPage() {
             </div>
           </div>
           <div className="border-t border-zinc-800 pt-6 sm:pt-8 flex flex-col sm:flex-row items-center justify-between gap-4">
-            <p className="text-xs sm:text-sm text-zinc-600">© 2026 InstaStore. All rights reserved.</p>
+            <p className="text-xs sm:text-sm text-zinc-600">© 2026 Instant Store. All rights reserved.</p>
             <div className="flex items-center gap-2">
               <Shield size={14} className="text-zinc-500" />
               <span className="text-xs sm:text-sm text-zinc-500">Secured with SSL</span>

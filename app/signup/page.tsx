@@ -55,7 +55,7 @@ export default function SignupPage() {
             <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center">
               <Store size={20} className="text-white" />
             </div>
-            <span className="text-2xl font-bold">Insta<span className="gradient-text">Store</span></span>
+            <span className="text-2xl font-bold">Instant <span className="gradient-text">Store</span></span>
           </Link>
           <h1 className="text-2xl font-bold mb-2">Create your account</h1>
           <p className="text-slate-400 text-sm">Start building your online store today</p>

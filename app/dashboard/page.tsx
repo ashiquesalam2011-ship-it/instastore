@@ -40,7 +40,7 @@ export default function OverviewPage() {
     fetchData();
   }, [userData]);
 
-  const storeUrl = store?.slug ? `${window.location.origin}/store/${store.slug}` : '';
+  const storeUrl = store?.slug ? `https://instant-store.in/customerstore/${store.slug}` : '';
 
   const copyLink = () => {
     if (storeUrl) {

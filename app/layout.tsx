@@ -4,7 +4,7 @@ import { AuthProvider } from "@/lib/auth-context";
 import { Toaster } from "react-hot-toast";
 
 export const metadata: Metadata = {
-  title: "InstaStore — Create Your Online Store in 60 Seconds",
+  title: "Instant Store — Create Your Online Store in 60 Seconds",
   description: "The easiest way for Instagram & WhatsApp sellers to create beautiful online stores and start selling instantly. No coding required.",
   keywords: "online store, instagram seller, whatsapp business, ecommerce, sell online",
   icons: {

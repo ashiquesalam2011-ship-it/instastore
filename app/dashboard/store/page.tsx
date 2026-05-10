@@ -39,7 +39,12 @@ export default function MyStorePage() {
   }, [userData]);
 
   const generateSlug = (name: string) => {
-    return name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
+    let slug = name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
+    const reserved = ['dashboard', 'login', 'signup', 'api', 'admin', 'store', 'settings', 'billing', 'orders', 'products', 'design'];
+    if (reserved.includes(slug)) {
+      slug = `${slug}-store`;
+    }
+    return slug;
   };
 
   const handleChange = (field: string, value: string) => {
@@ -128,7 +133,7 @@ export default function MyStorePage() {
             <div>
               <label className="block text-sm font-medium text-slate-300 mb-2">Store Slug (URL)</label>
               <div className="flex items-center gap-2">
-                <span className="text-sm text-slate-500 shrink-0">/store/</span>
+                <span className="text-sm text-slate-500 shrink-0">instant-store.in/customerstore/</span>
                 <input
                   type="text"
                   value={storeData.slug}

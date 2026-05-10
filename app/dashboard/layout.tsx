@@ -55,8 +55,8 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
         {/* Logo */}
         <div className="p-5 border-b border-white/5">
           <Link href="/" className="flex items-center gap-2.5">
-            <Image src="/logo.png" alt="InstaStore Logo" width={36} height={36} className="rounded-xl" />
-            <span className="text-lg font-bold">Insta<span className="gradient-text">Store</span></span>
+            <Image src="/logo.png" alt="Instant Store Logo" width={36} height={36} className="rounded-xl" />
+            <span className="text-lg font-bold">Instant <span className="gradient-text">Store</span></span>
           </Link>
         </div>
 
@@ -108,8 +108,8 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
       {/* ── Mobile Header ── */}
       <div className="md:hidden fixed top-0 left-0 right-0 h-14 bg-[#0d0d20] border-b border-white/5 flex items-center justify-between px-4 z-50">
           <Link href="/" className="flex items-center gap-2">
-            <Image src="/logo.png" alt="InstaStore Logo" width={32} height={32} className="rounded-lg" />
-            <span className="text-base font-bold">InstaStore</span>
+            <Image src="/logo.png" alt="Instant Store Logo" width={32} height={32} className="rounded-lg" />
+            <span className="text-base font-bold">Instant Store</span>
           </Link>
         <button onClick={() => setSidebarOpen(!sidebarOpen)} className="text-slate-300">
           {sidebarOpen ? <X size={22} /> : <Menu size={22} />}
@@ -123,8 +123,8 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
           <aside className="md:hidden fixed left-0 top-0 bottom-0 w-72 bg-[#0d0d20] border-r border-white/5 z-50 flex flex-col">
             <div className="p-5 border-b border-white/5 flex items-center justify-between">
               <Link href="/" className="flex items-center gap-2">
-                <Image src="/logo.png" alt="InstaStore Logo" width={36} height={36} className="rounded-xl" />
-                <span className="text-lg font-bold">InstaStore</span>
+                <Image src="/logo.png" alt="Instant Store Logo" width={36} height={36} className="rounded-xl" />
+                <span className="text-lg font-bold">Instant Store</span>
               </Link>
               <button onClick={() => setSidebarOpen(false)} className="text-slate-400">
                 <X size={20} />
