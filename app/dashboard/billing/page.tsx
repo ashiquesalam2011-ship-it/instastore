@@ -178,6 +178,15 @@ export default function BillingPage() {
     }
   };
 
+  const getPlanColor = () => {
+    switch (currentPlan) {
+      case 'pro': return 'bg-gradient-to-br from-amber-500/20 to-yellow-500/20';
+      case 'growth': return 'bg-gradient-to-br from-emerald-500/20 to-teal-500/20';
+      case 'basic': return 'bg-gradient-to-br from-white/20 to-zinc-500/20';
+      default: return 'bg-zinc-800';
+    }
+  };
+
   return (
     <>
       {/* Load Razorpay checkout.js */}
