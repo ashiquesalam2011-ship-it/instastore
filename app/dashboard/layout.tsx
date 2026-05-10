@@ -7,7 +7,7 @@ import { useAuth } from '@/lib/auth-context';
 import { useEffect, useState } from 'react';
 import {
   Store, LayoutDashboard, ShoppingBag, Package, ClipboardList,
-  Palette, CreditCard, Settings, LogOut, Menu, X, ChevronDown
+  Palette, CreditCard, Settings, LogOut, Menu, X, ChevronDown, ShieldAlert
 } from 'lucide-react';
 
 const sidebarItems = [
@@ -19,6 +19,8 @@ const sidebarItems = [
   { href: '/dashboard/billing', label: 'Billing', icon: CreditCard },
   { href: '/dashboard/settings', label: 'Settings', icon: Settings },
 ];
+
+const ADMIN_EMAIL = 'ashiquesalam2011@gmail.com';
 
 export default function DashboardLayout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
@@ -48,6 +50,11 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
     router.push('/');
   };
 
+  const menuItems = [...sidebarItems];
+  if (userData?.email === ADMIN_EMAIL) {
+    menuItems.push({ href: '/dashboard/admin', label: 'Admin', icon: ShieldAlert });
+  }
+
   return (
     <div className="min-h-screen bg-[#0a0a1a] text-white flex">
       {/* ── Sidebar (Desktop) ── */}
@@ -62,7 +69,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
 
         {/* Nav Links */}
         <nav className="flex-1 p-4 space-y-1.5 overflow-y-auto">
-          {sidebarItems.map((item) => (
+          {menuItems.map((item) => (
             <Link
               key={item.href}
               href={item.href}
@@ -131,7 +138,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
               </button>
             </div>
             <nav className="flex-1 p-4 space-y-1.5 overflow-y-auto">
-              {sidebarItems.map((item) => (
+              {menuItems.map((item) => (
                 <Link
                   key={item.href}
                   href={item.href}
