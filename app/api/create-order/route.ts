@@ -16,11 +16,18 @@ export async function POST(req: NextRequest) {
   try {
     const { plan, amount: requestedAmount } = await req.json();
 
-    if (!plan || !requestedAmount) {
-      return NextResponse.json({ error: 'Invalid request' }, { status: 400 });
+    if (!plan || !requestedAmount || isNaN(requestedAmount)) {
+      console.error('Invalid request body:', { plan, requestedAmount });
+      return NextResponse.json({ error: 'Invalid request: missing plan or amount' }, { status: 400 });
     }
 
-    const amount = requestedAmount * 100; // Razorpay expects paise
+    const amount = Math.round(requestedAmount * 100); // Razorpay expects paise
+
+    if (amount < 100) {
+      return NextResponse.json({ error: 'Amount must be at least ₹1' }, { status: 400 });
+    }
+
+    console.log(`Creating Razorpay order for plan: ${plan}, amount: ${amount} paise`);
 
     const order = await razorpay.orders.create({
       amount,
@@ -31,9 +38,13 @@ export async function POST(req: NextRequest) {
       },
     });
 
+    console.log('Razorpay order created successfully:', order.id);
     return NextResponse.json({ orderId: order.id, amount, currency: 'INR' });
-  } catch (error) {
+  } catch (error: any) {
     console.error('Razorpay order creation failed:', error);
-    return NextResponse.json({ error: 'Failed to create order' }, { status: 500 });
+    return NextResponse.json({ 
+      error: 'Failed to create order', 
+      details: error.message || 'Unknown error' 
+    }, { status: 500 });
   }
 }

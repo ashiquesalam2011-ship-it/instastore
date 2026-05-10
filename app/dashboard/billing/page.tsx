@@ -133,8 +133,17 @@ export default function BillingPage() {
       const { orderId, amount, currency } = await res.json();
 
       // 2. Open Razorpay checkout
+      if (typeof window.Razorpay === 'undefined') {
+        throw new Error('Razorpay SDK failed to load. Please check your internet connection.');
+      }
+
+      const razorpayKey = process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID;
+      if (!razorpayKey) {
+        throw new Error('Razorpay Key ID is missing. Please check your environment variables.');
+      }
+
       const options = {
-        key: process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID,
+        key: razorpayKey,
         amount,
         currency,
         name: 'Instant Store',
@@ -221,7 +230,7 @@ export default function BillingPage() {
   return (
     <>
       {/* Load Razorpay checkout.js */}
-      <Script src="https://checkout.razorpay.com/v1/checkout.js" strategy="lazyOnload" />
+      <Script src="https://checkout.razorpay.com/v1/checkout.js" strategy="afterInteractive" />
 
       <div>
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
