@@ -10,6 +10,7 @@ import { db } from '@/lib/firebase';
 import { doc, updateDoc } from 'firebase/firestore';
 import { toast } from 'react-hot-toast';
 import Script from 'next/script';
+import { validateCoupon, CouponData } from '@/lib/admin-operations';
 
 declare global {
   interface Window {
@@ -63,12 +64,42 @@ export default function BillingPage() {
   const [selectedPlan, setSelectedPlan] = useState<string | null>(null);
   const [selectedTerm, setSelectedTerm] = useState(terms[0]);
   const [isProcessing, setIsProcessing] = useState(false);
+  const [couponCode, setCouponCode] = useState('');
+  const [appliedCoupon, setAppliedCoupon] = useState<CouponData | null>(null);
+  const [isValidatingCoupon, setIsValidatingCoupon] = useState(false);
 
-  const calculatePrice = (plan: string, term: typeof terms[0]) => {
+  const calculatePrice = (plan: string, term: typeof terms[0], coupon: CouponData | null = null) => {
     const base = planPrices[plan];
     const total = base * term.value;
-    const discounted = total * (1 - term.discount / 100);
-    return Math.round(discounted);
+    const termDiscounted = total * (1 - term.discount / 100);
+    
+    let final = termDiscounted;
+    if (coupon) {
+      if (coupon.discountType === 'percentage') {
+        final = final * (1 - coupon.discountValue / 100);
+      } else {
+        final = Math.max(0, final - coupon.discountValue);
+      }
+    }
+    
+    return Math.round(final);
+  };
+
+  const handleApplyCoupon = async () => {
+    if (!couponCode) return;
+    setIsValidatingCoupon(true);
+    try {
+      const coupon = await validateCoupon(couponCode);
+      if (coupon) {
+        setAppliedCoupon(coupon);
+        toast.success(`Coupon "${coupon.code}" applied!`);
+      } else {
+        toast.error('Invalid coupon code');
+      }
+    } catch {
+      toast.error('Error validating coupon');
+    }
+    setIsValidatingCoupon(false);
   };
 
   const handleUpgradeClick = (plan: string) => {
@@ -94,7 +125,7 @@ export default function BillingPage() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ 
           plan: selectedPlan,
-          amount: calculatePrice(selectedPlan, selectedTerm)
+          amount: calculatePrice(selectedPlan, selectedTerm, appliedCoupon)
         }),
       });
 
@@ -403,9 +434,36 @@ export default function BillingPage() {
                     <span className="text-zinc-400">Duration</span>
                     <span className="text-zinc-300">{selectedTerm.label}</span>
                   </div>
+                  {appliedCoupon && (
+                    <div className="flex justify-between text-sm text-indigo-400">
+                      <span>Coupon ({appliedCoupon.code})</span>
+                      <span>-{appliedCoupon.discountType === 'percentage' ? `${appliedCoupon.discountValue}%` : `₹${appliedCoupon.discountValue}`}</span>
+                    </div>
+                  )}
+
+                  {/* Coupon Input inside Modal */}
+                  {!appliedCoupon && (
+                    <div className="flex gap-2">
+                      <input
+                        type="text"
+                        value={couponCode}
+                        onChange={e => setCouponCode(e.target.value.toUpperCase())}
+                        placeholder="Coupon Code"
+                        className="flex-1 bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-xs outline-none focus:border-indigo-500/50"
+                      />
+                      <button
+                        onClick={handleApplyCoupon}
+                        disabled={isValidatingCoupon}
+                        className="px-3 py-2 bg-indigo-600 rounded-lg text-xs font-bold disabled:opacity-50"
+                      >
+                        {isValidatingCoupon ? <Loader2 size={12} className="animate-spin" /> : 'Apply'}
+                      </button>
+                    </div>
+                  )}
+
                   <div className="border-t border-white/10 pt-2 flex justify-between">
                     <span className="text-zinc-400 text-sm">Total</span>
-                    <span className="text-xl font-bold">₹{calculatePrice(selectedPlan, selectedTerm)}</span>
+                    <span className="text-xl font-bold">₹{calculatePrice(selectedPlan, selectedTerm, appliedCoupon)}</span>
                   </div>
                 </div>
 
@@ -422,7 +480,7 @@ export default function BillingPage() {
                   {isProcessing ? (
                     <><Loader2 size={18} className="animate-spin" /> Opening payment...</>
                   ) : (
-                    <><CreditCard size={18} /> Pay ₹{calculatePrice(selectedPlan, selectedTerm)} with Razorpay</>
+                    <><CreditCard size={18} /> Pay ₹{calculatePrice(selectedPlan, selectedTerm, appliedCoupon)} with Razorpay</>
                   )}
                 </button>
 
