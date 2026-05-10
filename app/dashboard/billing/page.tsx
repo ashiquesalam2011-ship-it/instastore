@@ -44,6 +44,16 @@ const planPrices: Record<string, number> = {
   pro: 3499,
 };
 
+const terms = [
+  { label: '1 Month', value: 1, discount: 0 },
+  { label: '6 Months', value: 6, discount: 10 },
+  { label: '1 Year', value: 12, discount: 20 },
+  { label: '2 Years', value: 24, discount: 30 },
+  { label: '3 Years', value: 36, discount: 40 },
+  { label: '5 Years', value: 60, discount: 50 },
+  { label: '10 Years', value: 120, discount: 60 },
+];
+
 export default function BillingPage() {
   const { user, userData } = useAuth();
 
@@ -51,7 +61,15 @@ export default function BillingPage() {
 
   const [showConfirmModal, setShowConfirmModal] = useState(false);
   const [selectedPlan, setSelectedPlan] = useState<string | null>(null);
+  const [selectedTerm, setSelectedTerm] = useState(terms[0]);
   const [isProcessing, setIsProcessing] = useState(false);
+
+  const calculatePrice = (plan: string, term: typeof terms[0]) => {
+    const base = planPrices[plan];
+    const total = base * term.value;
+    const discounted = total * (1 - term.discount / 100);
+    return Math.round(discounted);
+  };
 
   const handleUpgradeClick = (plan: string) => {
     setSelectedPlan(plan);
@@ -74,7 +92,10 @@ export default function BillingPage() {
       const res = await fetch('/api/create-order', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ plan: selectedPlan }),
+        body: JSON.stringify({ 
+          plan: selectedPlan,
+          amount: calculatePrice(selectedPlan, selectedTerm)
+        }),
       });
 
       if (!res.ok) throw new Error('Failed to create order');
@@ -86,7 +107,7 @@ export default function BillingPage() {
         amount,
         currency,
         name: 'Instant Store',
-        description: `${selectedPlan.charAt(0).toUpperCase() + selectedPlan.slice(1)} Plan — Monthly`,
+        description: `${selectedPlan.charAt(0).toUpperCase() + selectedPlan.slice(1)} Plan — ${selectedTerm.label}`,
         image: '/logo.png',
         order_id: orderId,
         prefill: {
@@ -153,16 +174,7 @@ export default function BillingPage() {
       case 'pro': return '₹3499/month • Up to 100 products & UPI';
       case 'growth': return '₹1499/month • Up to 50 products';
       case 'basic': return '₹499/month • Up to 20 products';
-      default: return 'Please select a plan to activate your store link.';
-    }
-  };
-
-  const getPlanColor = () => {
-    switch (currentPlan) {
-      case 'pro': return 'bg-gradient-to-br from-amber-500/20 to-yellow-500/20';
-      case 'growth': return 'bg-gradient-to-br from-emerald-500/20 to-teal-500/20';
-      case 'basic': return 'bg-gradient-to-br from-white/20 to-zinc-500/20';
-      default: return 'bg-zinc-800';
+      default: return 'Select a plan and term to activate your store.';
     }
   };
 
@@ -172,9 +184,31 @@ export default function BillingPage() {
       <Script src="https://checkout.razorpay.com/v1/checkout.js" strategy="lazyOnload" />
 
       <div>
-        <div className="mb-8">
-          <h1 className="text-2xl sm:text-3xl font-bold">Billing</h1>
-          <p className="text-zinc-400 text-sm mt-1">Manage your subscription and plan</p>
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
+          <div>
+            <h1 className="text-2xl sm:text-3xl font-bold">Billing</h1>
+            <p className="text-zinc-400 text-sm mt-1">Manage your subscription and plan</p>
+          </div>
+          
+          {/* Term Selector */}
+          <div className="flex items-center gap-2 bg-zinc-900 p-1 rounded-xl border border-white/5 overflow-x-auto no-scrollbar">
+            {terms.map((term) => (
+              <button
+                key={term.value}
+                onClick={() => setSelectedTerm(term)}
+                className={`px-3 py-2 rounded-lg text-xs font-semibold whitespace-nowrap transition-all ${
+                  selectedTerm.value === term.value 
+                    ? 'bg-indigo-600 text-white shadow-lg shadow-indigo-500/20' 
+                    : 'text-zinc-400 hover:text-white hover:bg-white/5'
+                }`}
+              >
+                {term.label}
+                {term.discount > 0 && (
+                  <span className="ml-1 text-[10px] text-indigo-200">-{term.discount}%</span>
+                )}
+              </button>
+            ))}
+          </div>
         </div>
 
         {/* Current Plan Card */}
@@ -221,8 +255,11 @@ export default function BillingPage() {
               <p className="text-sm text-zinc-400">Perfect for getting started</p>
             </div>
             <div className="mb-8">
-              <span className="text-4xl font-bold">₹499</span>
-              <span className="text-zinc-400 ml-2 text-sm">/month</span>
+              <span className="text-4xl font-bold">₹{calculatePrice('basic', selectedTerm)}</span>
+              <span className="text-zinc-400 ml-2 text-sm">/ {selectedTerm.label}</span>
+              {selectedTerm.discount > 0 && (
+                <p className="text-xs text-indigo-400 mt-1 font-medium">Save ₹{Math.round(planPrices.basic * selectedTerm.value * (selectedTerm.discount / 100))} with {selectedTerm.discount}% discount</p>
+              )}
             </div>
             <ul className="space-y-3 mb-8">
               {basicFeatures.map((f, i) => (
@@ -260,8 +297,11 @@ export default function BillingPage() {
               <p className="text-sm text-zinc-400">For growing sellers</p>
             </div>
             <div className="mb-8">
-              <span className="text-4xl font-bold">₹1,499</span>
-              <span className="text-zinc-400 ml-2 text-sm">/month</span>
+              <span className="text-4xl font-bold">₹{calculatePrice('growth', selectedTerm)}</span>
+              <span className="text-zinc-400 ml-2 text-sm">/ {selectedTerm.label}</span>
+              {selectedTerm.discount > 0 && (
+                <p className="text-xs text-emerald-400 mt-1 font-medium">Save ₹{Math.round(planPrices.growth * selectedTerm.value * (selectedTerm.discount / 100))} with {selectedTerm.discount}% discount</p>
+              )}
             </div>
             <ul className="space-y-3 mb-8">
               {growthFeatures.map((f, i) => (
@@ -299,8 +339,11 @@ export default function BillingPage() {
               <p className="text-sm text-zinc-400">For serious sellers</p>
             </div>
             <div className="mb-8">
-              <span className="text-4xl font-bold">₹3,499</span>
-              <span className="text-zinc-400 ml-2 text-sm">/month</span>
+              <span className="text-4xl font-bold">₹{calculatePrice('pro', selectedTerm)}</span>
+              <span className="text-zinc-400 ml-2 text-sm">/ {selectedTerm.label}</span>
+              {selectedTerm.discount > 0 && (
+                <p className="text-xs text-amber-400 mt-1 font-medium">Save ₹{Math.round(planPrices.pro * selectedTerm.value * (selectedTerm.discount / 100))} with {selectedTerm.discount}% discount</p>
+              )}
             </div>
             <ul className="space-y-3 mb-8">
               {proFeatures.map((f, i) => (
@@ -348,12 +391,12 @@ export default function BillingPage() {
                     <span className="font-semibold capitalize">{selectedPlan}</span>
                   </div>
                   <div className="flex justify-between text-sm">
-                    <span className="text-zinc-400">Billing</span>
-                    <span className="text-zinc-300">Monthly</span>
+                    <span className="text-zinc-400">Duration</span>
+                    <span className="text-zinc-300">{selectedTerm.label}</span>
                   </div>
                   <div className="border-t border-white/10 pt-2 flex justify-between">
                     <span className="text-zinc-400 text-sm">Total</span>
-                    <span className="text-xl font-bold">₹{planPrices[selectedPlan]}</span>
+                    <span className="text-xl font-bold">₹{calculatePrice(selectedPlan, selectedTerm)}</span>
                   </div>
                 </div>
 
@@ -370,7 +413,7 @@ export default function BillingPage() {
                   {isProcessing ? (
                     <><Loader2 size={18} className="animate-spin" /> Opening payment...</>
                   ) : (
-                    <><CreditCard size={18} /> Pay ₹{planPrices[selectedPlan]} with Razorpay</>
+                    <><CreditCard size={18} /> Pay ₹{calculatePrice(selectedPlan, selectedTerm)} with Razorpay</>
                   )}
                 </button>
 

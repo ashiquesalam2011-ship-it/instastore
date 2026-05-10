@@ -14,13 +14,13 @@ const planPrices: Record<string, number> = {
 
 export async function POST(req: NextRequest) {
   try {
-    const { plan } = await req.json();
+    const { plan, amount: requestedAmount } = await req.json();
 
-    if (!plan || !planPrices[plan]) {
-      return NextResponse.json({ error: 'Invalid plan' }, { status: 400 });
+    if (!plan || !requestedAmount) {
+      return NextResponse.json({ error: 'Invalid request' }, { status: 400 });
     }
 
-    const amount = planPrices[plan] * 100; // Razorpay expects paise
+    const amount = requestedAmount * 100; // Razorpay expects paise
 
     const order = await razorpay.orders.create({
       amount,
