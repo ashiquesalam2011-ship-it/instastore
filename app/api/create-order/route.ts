@@ -1,19 +1,24 @@
 import Razorpay from 'razorpay';
 import { NextRequest, NextResponse } from 'next/server';
 
-const razorpay = new Razorpay({
-  key_id: process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID!,
-  key_secret: process.env.RAZORPAY_KEY_SECRET!,
-});
-
-const planPrices: Record<string, number> = {
-  basic: 499,
-  growth: 1499,
-  pro: 3499,
-};
-
 export async function POST(req: NextRequest) {
   try {
+    const key_id = process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID?.trim();
+    const key_secret = process.env.RAZORPAY_KEY_SECRET?.trim();
+
+    if (!key_id || !key_secret) {
+      console.error('Razorpay API keys are missing in environment variables');
+      return NextResponse.json({ 
+        error: 'Razorpay configuration error', 
+        details: 'API keys are missing on the server.' 
+      }, { status: 500 });
+    }
+
+    const razorpay = new Razorpay({
+      key_id,
+      key_secret,
+    });
+
     const { plan, amount: requestedAmount } = await req.json();
 
     if (!plan || !requestedAmount || isNaN(requestedAmount)) {
@@ -32,7 +37,7 @@ export async function POST(req: NextRequest) {
     const order = await razorpay.orders.create({
       amount,
       currency: 'INR',
-      receipt: `receipt_${plan}_${Date.now()}`,
+      receipt: `receipt_${plan.substring(0, 10)}_${Date.now()}`,
       notes: {
         plan,
       },
@@ -42,9 +47,14 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ orderId: order.id, amount, currency: 'INR' });
   } catch (error: any) {
     console.error('Razorpay order creation failed:', error);
+    
+    // Extract more details if available from Razorpay error
+    const errorMessage = error.description || error.message || 'Unknown error';
+    const errorDetails = error.error?.description || error.message || '';
+
     return NextResponse.json({ 
       error: 'Failed to create order', 
-      details: error.message || 'Unknown error' 
+      details: `${errorMessage} ${errorDetails}`.trim()
     }, { status: 500 });
   }
 }

@@ -129,17 +129,21 @@ export default function BillingPage() {
         }),
       });
 
-      if (!res.ok) throw new Error('Failed to create order');
-      const { orderId, amount, currency } = await res.json();
+      const data = await res.json();
+      if (!res.ok) {
+        throw new Error(data.details || data.error || 'Failed to create order');
+      }
+      
+      const { orderId, amount, currency } = data;
 
       // 2. Open Razorpay checkout
       if (typeof window.Razorpay === 'undefined') {
         throw new Error('Razorpay SDK failed to load. Please check your internet connection.');
       }
 
-      const razorpayKey = process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID;
+      const razorpayKey = process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID?.trim();
       if (!razorpayKey) {
-        throw new Error('Razorpay Key ID is missing. Please check your environment variables.');
+        throw new Error('Razorpay Key ID is missing in your environment configuration.');
       }
 
       const options = {
@@ -157,15 +161,17 @@ export default function BillingPage() {
         theme: {
           color: '#6366f1',
         },
-        handler: async () => {
+        handler: async (response: any) => {
           // 3. Payment succeeded — activate plan & generate store link
+          console.log('Razorpay payment successful:', response);
           try {
             await activatePlan(selectedPlan);
             toast.success(`🎉 Payment successful! ${selectedPlan.toUpperCase()} plan activated.`);
             setShowConfirmModal(false);
             setTimeout(() => window.location.reload(), 1500);
-          } catch {
-            toast.error('Plan activation failed. Contact support.');
+          } catch (err: any) {
+            console.error('Plan activation error:', err);
+            toast.error('Payment succeeded but plan activation failed. Please contact support.');
           }
         },
         modal: {
@@ -177,15 +183,16 @@ export default function BillingPage() {
 
       const rzp = new window.Razorpay(options);
 
-      rzp.on('payment.failed', () => {
-        toast.error('Payment failed. Please try again.');
+      rzp.on('payment.failed', (response: any) => {
+        console.error('Razorpay payment failed:', response.error);
+        toast.error(`Payment failed: ${response.error.description || 'Please try again.'}`);
         setIsProcessing(false);
       });
 
       rzp.open();
-    } catch (err) {
-      console.error(err);
-      toast.error('Something went wrong. Please try again.');
+    } catch (err: any) {
+      console.error('Razorpay handling error:', err);
+      toast.error(err.message || 'Something went wrong. Please try again.');
       setIsProcessing(false);
     }
   };
