@@ -6,7 +6,7 @@ import { getAllStores, getAllOrders, getAllProducts, updateCoupon, addCoupon, de
 import { 
   Users, ShoppingBag, CreditCard, Shield, Search, 
   ChevronRight, ArrowUpRight, ArrowDownRight, Package,
-  Trash2, Plus, X, Loader2, Tag
+  Trash2, Plus, X, Loader2, Tag, RefreshCcw
 } from 'lucide-react';
 import toast from 'react-hot-toast';
 
@@ -84,79 +84,88 @@ export default function AdminDashboard() {
     }
   };
 
+  if (loading) {
+    return (
+      <div className="flex flex-col items-center justify-center py-20 space-y-4">
+        <div className="w-10 h-10 border-2 border-[#dc143c]/10 border-t-[#dc143c] rounded-full animate-spin" />
+      </div>
+    );
+  }
+
   if (!isAdmin) {
     return (
       <div className="flex flex-col items-center justify-center min-h-[60vh] text-center p-6">
         <div className="w-16 h-16 rounded-2xl bg-red-500/10 flex items-center justify-center mb-6">
           <Shield size={32} className="text-red-500" />
         </div>
-        <h1 className="text-2xl font-bold text-white mb-2">Access Denied</h1>
-        <p className="text-[#a8908a] max-w-sm">Only the main administrator can access this panel.</p>
+        <h1 className="text-2xl font-bold text-white mb-2 text-gradient">Access Denied</h1>
+        <p className="text-[#a8908a] max-w-sm font-medium">Only the main administrator can access this panel.</p>
       </div>
     );
   }
 
   return (
     <div className="max-w-7xl mx-auto pb-20">
+      {/* ── Header ── */}
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 mb-10">
         <div>
-          <h1 className="text-3xl font-bold text-white tracking-tight">Admin Dashboard</h1>
-          <p className="text-sm font-medium text-[#a8908a] mt-1">Manage the entire Instant Store platform</p>
+          <h1 className="text-2xl md:text-3xl font-black text-white tracking-tight">Admin Dashboard</h1>
+          <p className="text-xs md:text-sm font-medium text-[#a8908a] mt-1">Platform management overview</p>
         </div>
-        <div className="flex gap-3 w-full sm:w-auto">
-          <button onClick={() => setShowCouponModal(true)} className="btn-secondary flex-1 sm:flex-none flex items-center justify-center gap-2 px-6">
-            <Tag size={18} /> Manage Coupons
+        <div className="flex gap-2 w-full sm:w-auto">
+          <button onClick={() => setShowCouponModal(true)} className="btn-secondary flex-1 sm:flex-none flex items-center justify-center gap-2 px-4 py-3 text-xs">
+            <Tag size={16} /> Coupons
           </button>
-          <button onClick={fetchData} className="btn-primary flex-1 sm:flex-none flex items-center justify-center gap-2 px-6">
-            Refresh Data
+          <button onClick={fetchData} className="btn-primary flex-1 sm:flex-none flex items-center justify-center gap-2 px-4 py-3 text-xs">
+            <RefreshCcw size={16} /> Refresh
           </button>
         </div>
       </div>
 
-      {/* Stats Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-10">
+      {/* Stats Grid - 2 per line on mobile */}
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-6 mb-10">
         {[
           { label: 'Total Stores', value: stores.length, icon: Users, color: 'text-blue-400', bg: 'bg-blue-400/10' },
           { label: 'Total Orders', value: orders.length, icon: ShoppingBag, color: 'text-green-400', bg: 'bg-green-400/10' },
           { label: 'Total Products', value: products.length, icon: Package, color: 'text-purple-400', bg: 'bg-purple-400/10' },
-          { label: 'Platform Revenue', value: `₹${orders.reduce((acc, o) => acc + (o.amount || 0), 0).toLocaleString()}`, icon: CreditCard, color: 'text-[#dc143c]', bg: 'bg-[#dc143c]/10' },
+          { label: 'Revenue', value: `₹${orders.reduce((acc, o) => acc + (o.amount || 0), 0).toLocaleString()}`, icon: CreditCard, color: 'text-[#dc143c]', bg: 'bg-[#dc143c]/10' },
         ].map((stat, i) => (
-          <div key={i} className="glass-card p-6">
-            <div className="flex items-center justify-between mb-4">
-              <div className={`w-12 h-12 rounded-xl ${stat.bg} flex items-center justify-center`}>
-                <stat.icon size={24} className={stat.color} />
+          <div key={i} className="glass-card p-4 md:p-6 text-center lg:text-left">
+            <div className="flex items-center justify-center lg:justify-start mb-3 md:mb-4">
+              <div className={`w-10 h-10 md:w-12 md:h-12 rounded-xl ${stat.bg} flex items-center justify-center`}>
+                <stat.icon size={18} className={stat.color} />
               </div>
             </div>
-            <p className="text-xs font-bold text-[#a8908a] uppercase tracking-widest">{stat.label}</p>
-            <h3 className="text-2xl font-bold text-white mt-1">{stat.value}</h3>
+            <p className="text-[10px] font-black text-[#a8908a] uppercase tracking-widest truncate">{stat.label}</p>
+            <h3 className="text-lg md:text-2xl font-black text-white mt-1">{stat.value}</h3>
           </div>
         ))}
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 md:gap-8">
         {/* Recent Stores */}
         <div className="glass-card p-0 overflow-hidden">
-          <div className="p-6 border-b border-white/5 flex items-center justify-between">
-            <h2 className="text-lg font-bold text-white">Recent Stores</h2>
-            <span className="text-xs font-bold text-[#dc143c] uppercase tracking-widest">{stores.length} Total</span>
+          <div className="p-4 md:p-6 border-b border-white/5 flex items-center justify-between">
+            <h2 className="text-base md:text-lg font-bold text-white">Recent Stores</h2>
+            <span className="text-[10px] font-black text-[#dc143c] uppercase tracking-widest">{stores.length}</span>
           </div>
-          <div className="divide-y divide-white/5 max-h-[500px] overflow-y-auto no-scrollbar">
+          <div className="divide-y divide-white/5 max-h-[400px] overflow-y-auto no-scrollbar">
             {stores.length === 0 ? (
-              <div className="p-10 text-center text-[#a8908a]">No stores found</div>
+              <div className="p-10 text-center text-[#a8908a] text-xs">No stores found</div>
             ) : stores.map((store) => (
-              <div key={store.id} className="p-4 flex items-center justify-between hover:bg-white/[0.02] transition-colors">
-                <div className="flex items-center gap-4">
-                  <div className="w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center border border-white/10">
-                    {store.logo ? <img src={store.logo} className="w-full h-full rounded-xl object-cover" /> : <Users size={18} className="text-white/40" />}
+              <div key={store.id} className="p-3 md:p-4 flex items-center justify-between hover:bg-white/[0.02] transition-colors">
+                <div className="flex items-center gap-3">
+                  <div className="w-8 h-8 md:w-10 md:h-10 rounded-lg bg-white/5 flex items-center justify-center border border-white/10 shrink-0">
+                    {store.logo ? <img src={store.logo} className="w-full h-full rounded-lg object-cover" /> : <Users size={16} className="text-white/40" />}
                   </div>
-                  <div>
-                    <p className="font-bold text-white text-sm">{store.name || 'Unnamed Store'}</p>
-                    <p className="text-[10px] text-[#a8908a] font-medium">{store.email || 'No email'}</p>
+                  <div className="min-w-0">
+                    <p className="font-bold text-white text-xs md:text-sm truncate">{store.name || 'Unnamed'}</p>
+                    <p className="text-[10px] text-[#a8908a] font-medium truncate">{store.email || 'No email'}</p>
                   </div>
                 </div>
-                <div className="text-right">
-                   <p className="text-xs font-bold text-[#dc143c]">/{store.slug}</p>
-                   <p className="text-[10px] text-[#a8908a]">{store.createdAt?.seconds ? new Date(store.createdAt.seconds * 1000).toLocaleDateString() : 'Recent'}</p>
+                <div className="text-right shrink-0">
+                   <p className="text-[10px] md:text-xs font-bold text-[#dc143c]">/{store.slug}</p>
+                   <p className="text-[8px] md:text-[10px] text-[#a8908a] font-medium">{store.createdAt?.seconds ? new Date(store.createdAt.seconds * 1000).toLocaleDateString() : 'Recent'}</p>
                 </div>
               </div>
             ))}
@@ -165,27 +174,27 @@ export default function AdminDashboard() {
 
         {/* Recent Orders */}
         <div className="glass-card p-0 overflow-hidden">
-          <div className="p-6 border-b border-white/5 flex items-center justify-between">
-            <h2 className="text-lg font-bold text-white">Recent Orders</h2>
-            <span className="text-xs font-bold text-[#dc143c] uppercase tracking-widest">{orders.length} Total</span>
+          <div className="p-4 md:p-6 border-b border-white/5 flex items-center justify-between">
+            <h2 className="text-base md:text-lg font-bold text-white">Recent Orders</h2>
+            <span className="text-[10px] font-black text-[#dc143c] uppercase tracking-widest">{orders.length}</span>
           </div>
-          <div className="divide-y divide-white/5 max-h-[500px] overflow-y-auto no-scrollbar">
+          <div className="divide-y divide-white/5 max-h-[400px] overflow-y-auto no-scrollbar">
              {orders.length === 0 ? (
-              <div className="p-10 text-center text-[#a8908a]">No orders found</div>
+              <div className="p-10 text-center text-[#a8908a] text-xs">No orders found</div>
             ) : orders.map((order) => (
-              <div key={order.id} className="p-4 flex items-center justify-between hover:bg-white/[0.02] transition-colors">
-                <div className="flex items-center gap-4">
-                  <div className="w-10 h-10 rounded-xl bg-green-500/10 flex items-center justify-center border border-green-500/20">
-                    <ShoppingBag size={18} className="text-green-400" />
+              <div key={order.id} className="p-3 md:p-4 flex items-center justify-between hover:bg-white/[0.02] transition-colors">
+                <div className="flex items-center gap-3">
+                  <div className="w-8 h-8 md:w-10 md:h-10 rounded-lg bg-green-500/10 flex items-center justify-center border border-green-500/20 shrink-0">
+                    <ShoppingBag size={16} className="text-green-400" />
                   </div>
-                  <div>
-                    <p className="font-bold text-white text-sm">{order.productName || 'Order'}</p>
-                    <p className="text-[10px] text-[#a8908a] font-medium">To: {order.customerName}</p>
+                  <div className="min-w-0">
+                    <p className="font-bold text-white text-xs md:text-sm truncate">{order.productName || 'Order'}</p>
+                    <p className="text-[10px] text-[#a8908a] font-medium truncate">To: {order.customerName}</p>
                   </div>
                 </div>
-                <div className="text-right">
-                   <p className="text-xs font-bold text-white">₹{order.amount}</p>
-                   <p className="text-[10px] text-green-400 uppercase font-black">{order.paymentStatus}</p>
+                <div className="text-right shrink-0">
+                   <p className="text-[10px] md:text-xs font-bold text-white">₹{order.amount}</p>
+                   <p className="text-[8px] md:text-[10px] text-green-400 font-black uppercase tracking-tighter">{order.paymentStatus}</p>
                 </div>
               </div>
             ))}
@@ -193,65 +202,67 @@ export default function AdminDashboard() {
         </div>
       </div>
 
-      {/* Coupon Modal */}
+      {/* Coupon Modal - Full width on mobile */}
       {showCouponModal && (
-        <div className="fixed inset-0 z-[100] flex items-center justify-center p-6 overflow-hidden">
+        <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 md:p-6 overflow-hidden">
           <div className="absolute inset-0 bg-[#0d0404]/90 backdrop-blur-sm animate-in fade-in duration-300" onClick={() => setShowCouponModal(false)} />
-          <div className="relative w-full max-w-xl bg-[#0d0404] border border-[#dc143c]/10 rounded-3xl p-8 animate-in zoom-in-95 duration-500">
-             <div className="flex items-center justify-between mb-8">
-                <h2 className="text-2xl font-bold text-white">Manage Coupons</h2>
-                <button onClick={() => setShowCouponModal(false)} className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-white/10 transition-all">
-                  <X size={20} />
+          <div className="relative w-full max-w-xl bg-[#0d0404] border border-[#dc143c]/10 rounded-2xl md:rounded-3xl p-6 md:p-8 animate-in zoom-in-95 duration-500 max-h-[90vh] overflow-y-auto no-scrollbar">
+             <div className="flex items-center justify-between mb-6 md:mb-8">
+                <h2 className="text-xl md:text-2xl font-black text-white">Coupons</h2>
+                <button onClick={() => setShowCouponModal(false)} className="w-8 h-8 md:w-10 md:h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-white/10 transition-all">
+                  <X size={16} />
                 </button>
              </div>
 
              <div className="space-y-6">
                 {/* Coupon List */}
-                <div className="space-y-3 max-h-[200px] overflow-y-auto no-scrollbar mb-6">
-                   {coupons.map(coupon => (
-                     <div key={coupon.id} className="flex items-center justify-between p-4 rounded-xl bg-white/5 border border-white/10">
+                <div className="space-y-2 max-h-[150px] md:max-h-[200px] overflow-y-auto no-scrollbar mb-6">
+                   {coupons.length === 0 ? (
+                     <p className="text-center text-[#a8908a] text-xs py-4">No coupons active</p>
+                   ) : coupons.map(coupon => (
+                     <div key={coupon.id} className="flex items-center justify-between p-3 rounded-xl bg-white/5 border border-white/10">
                         <div>
-                           <p className="font-bold text-white">{coupon.code}</p>
-                           <p className="text-xs text-[#a8908a]">{coupon.discountValue}{coupon.discountType === 'percentage' ? '%' : ' Fixed'} Off</p>
+                           <p className="font-bold text-white text-sm">{coupon.code}</p>
+                           <p className="text-[10px] text-[#a8908a] font-medium">{coupon.discountValue}{coupon.discountType === 'percentage' ? '%' : ' Fixed'} Off</p>
                         </div>
                         <button onClick={() => handleDeleteCoupon(coupon.id)} className="p-2 text-red-500 hover:bg-red-500/10 rounded-lg transition-colors">
-                           <Trash2 size={16} />
+                           <Trash2 size={14} />
                         </button>
                      </div>
                    ))}
                 </div>
 
-                <div className="p-6 rounded-2xl bg-[#dc143c]/5 border border-[#dc143c]/20">
-                   <h3 className="text-sm font-bold text-white mb-4">Add New Coupon</h3>
-                   <div className="grid grid-cols-2 gap-4">
-                      <div>
-                         <label className="block text-[10px] font-bold text-[#dc143c] mb-2 uppercase tracking-widest">Code</label>
+                <div className="p-4 md:p-6 rounded-2xl bg-[#dc143c]/5 border border-[#dc143c]/20">
+                   <h3 className="text-xs font-black text-white mb-4 uppercase tracking-widest">New Coupon</h3>
+                   <div className="grid grid-cols-2 gap-3 md:gap-4">
+                      <div className="col-span-2 sm:col-span-1">
+                         <label className="block text-[8px] font-black text-[#dc143c] mb-1.5 uppercase tracking-widest">Code</label>
                          <input
                            type="text"
                            value={couponForm.code}
                            onChange={(e) => setCouponForm(prev => ({ ...prev, code: e.target.value }))}
                            placeholder="Ex. SAVE50"
-                           className="input-field !bg-white/5"
+                           className="input-field !bg-white/5 !py-3 !text-xs"
                          />
                       </div>
-                      <div>
-                         <label className="block text-[10px] font-bold text-[#dc143c] mb-2 uppercase tracking-widest">Discount</label>
+                      <div className="col-span-2 sm:col-span-1">
+                         <label className="block text-[8px] font-black text-[#dc143c] mb-1.5 uppercase tracking-widest">Discount</label>
                          <input
                            type="number"
                            value={couponForm.discountValue}
                            onChange={(e) => setCouponForm(prev => ({ ...prev, discountValue: e.target.value }))}
                            placeholder="50"
-                           className="input-field !bg-white/5"
+                           className="input-field !bg-white/5 !py-3 !text-xs"
                          />
                       </div>
                       <div className="col-span-2">
-                         <label className="block text-[10px] font-bold text-[#dc143c] mb-2 uppercase tracking-widest">Discount Type</label>
+                         <label className="block text-[8px] font-black text-[#dc143c] mb-1.5 uppercase tracking-widest">Type</label>
                          <div className="flex gap-2">
                             {['percentage', 'fixed'].map(t => (
                               <button
                                 key={t}
                                 onClick={() => setCouponForm(prev => ({ ...prev, discountType: t as any }))}
-                                className={`flex-1 py-2 rounded-xl text-xs font-bold capitalize transition-all border ${couponForm.discountType === t ? 'bg-[#dc143c] border-[#dc143c] text-white' : 'bg-white/5 border-white/5 text-[#a8908a]'}`}
+                                className={`flex-1 py-2.5 rounded-xl text-[10px] font-black capitalize transition-all border ${couponForm.discountType === t ? 'bg-[#dc143c] border-[#dc143c] text-white' : 'bg-white/5 border-white/5 text-[#a8908a]'}`}
                               >
                                 {t}
                               </button>
@@ -259,8 +270,8 @@ export default function AdminDashboard() {
                          </div>
                       </div>
                    </div>
-                   <button onClick={handleAddCoupon} className="btn-primary w-full mt-6 py-3 font-bold" disabled={savingCoupon}>
-                      {savingCoupon ? <Loader2 size={20} className="animate-spin" /> : 'Create Coupon'}
+                   <button onClick={handleAddCoupon} className="btn-primary w-full mt-6 py-3.5 font-black text-xs uppercase tracking-widest" disabled={savingCoupon}>
+                      {savingCoupon ? <Loader2 size={16} className="animate-spin" /> : 'Create Coupon'}
                    </button>
                 </div>
              </div>

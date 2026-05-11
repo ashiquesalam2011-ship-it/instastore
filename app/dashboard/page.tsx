@@ -58,22 +58,22 @@ export default function OverviewPage() {
   }
 
   return (
-    <div className="space-y-10 animate-in fade-in duration-700">
+    <div className="space-y-6 md:space-y-10 animate-in fade-in duration-700">
       {/* Header Section */}
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 md:gap-6">
         <div>
-          <h1 className="text-4xl font-black tracking-tight mb-2 text-white">
+          <h1 className="text-3xl md:text-4xl font-black tracking-tight mb-1 md:mb-2 text-white">
             Hi, <span className="text-[#dc143c]">{user?.displayName?.split(' ')[0] || 'Seller'}</span> 👋
           </h1>
-          <p className="text-[#a8908a] font-medium">
-            Here is a quick look at how your store is doing today.
+          <p className="text-xs md:text-sm text-[#a8908a] font-medium">
+            Quick look at your store activity.
           </p>
         </div>
         {storeUrl && (
           <div className="flex items-center gap-3">
-            <div className="px-4 py-2 rounded-xl bg-green-500/10 border border-green-500/20 flex items-center gap-2">
-              <div className="w-2 h-2 rounded-full bg-green-500 animate-pulse" />
-              <span className="text-xs font-bold text-green-400 uppercase tracking-widest">Store is Live</span>
+            <div className="px-3 py-1.5 rounded-xl bg-green-500/10 border border-green-500/20 flex items-center gap-2">
+              <div className="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse" />
+              <span className="text-[10px] font-bold text-green-400 uppercase tracking-widest">Live</span>
             </div>
           </div>
         )}
@@ -81,114 +81,108 @@ export default function OverviewPage() {
 
       {/* No store yet */}
       {!store && (
-        <div className="glass-card p-10 sm:p-16 text-center border-[#dc143c]/20">
-          <div className="w-16 h-16 rounded-2xl bg-[#dc143c]/10 flex items-center justify-center mx-auto mb-6 border border-[#dc143c]/20">
-            <Store size={32} className="text-[#dc143c]" />
+        <div className="glass-card p-8 md:p-16 text-center border-[#dc143c]/20">
+          <div className="w-12 h-12 md:w-16 md:h-16 rounded-2xl bg-[#dc143c]/10 flex items-center justify-center mx-auto mb-6 border border-[#dc143c]/20">
+            <Store size={28} className="text-[#dc143c]" />
           </div>
-          <h2 className="text-2xl font-bold text-white mb-3">Create Your Store</h2>
-          <p className="text-[#a8908a] font-medium mb-8 max-w-sm mx-auto">
-            You haven't set up your store yet. Start now to begin selling on Instagram.
+          <h2 className="text-xl md:text-2xl font-bold text-white mb-3">Create Your Store</h2>
+          <p className="text-xs md:text-sm text-[#a8908a] font-medium mb-6 md:mb-8 max-w-sm mx-auto">
+            Setup your store to start selling on Instagram.
           </p>
-          <Link href="/dashboard/store" className="btn-primary px-10">
+          <Link href="/dashboard/store" className="btn-primary w-full md:w-auto px-10 py-3.5 text-sm">
             Setup Store <ArrowRight size={18} />
           </Link>
         </div>
       )}
 
-      {/* Stats Grid */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-        <div className="glass-card p-6 hover:border-white/10 transition-colors">
-          <div className="flex items-center justify-between mb-4">
-            <div className="w-12 h-12 rounded-xl bg-blue-500/10 flex items-center justify-center">
-              <Package size={20} className="text-blue-400" />
+      {/* Stats Grid - 2 columns on mobile */}
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-6">
+        <div className="glass-card p-4 md:p-6 hover:border-white/10 transition-colors">
+          <div className="flex items-center justify-between mb-3 md:mb-4">
+            <div className="w-10 h-10 md:w-12 md:h-12 rounded-xl bg-blue-500/10 flex items-center justify-center">
+              <Package size={18} className="text-blue-400" />
             </div>
           </div>
-          <p className="text-3xl font-bold text-white mb-1">{totalProducts}</p>
-          <p className="text-[10px] font-bold uppercase tracking-widest text-[#a8908a]">Total Products</p>
+          <p className="text-2xl md:text-3xl font-bold text-white mb-1">{totalProducts}</p>
+          <p className="text-[9px] md:text-[10px] font-black uppercase tracking-widest text-[#a8908a]">Products</p>
         </div>
 
-        <div className="glass-card p-6 hover:border-white/10 transition-colors">
-          <div className="flex items-center justify-between mb-4">
-            <div className="w-12 h-12 rounded-xl bg-green-500/10 flex items-center justify-center">
-              <ShoppingBag size={20} className="text-green-400" />
+        <div className="glass-card p-4 md:p-6 hover:border-white/10 transition-colors">
+          <div className="flex items-center justify-between mb-3 md:mb-4">
+            <div className="w-10 h-10 md:w-12 md:h-12 rounded-xl bg-green-500/10 flex items-center justify-center">
+              <ShoppingBag size={18} className="text-green-400" />
             </div>
           </div>
-          <p className="text-3xl font-bold text-white mb-1">{totalOrders}</p>
-          <p className="text-[10px] font-bold uppercase tracking-widest text-[#a8908a]">Total Orders</p>
+          <p className="text-2xl md:text-3xl font-bold text-white mb-1">{totalOrders}</p>
+          <p className="text-[9px] md:text-[10px] font-black uppercase tracking-widest text-[#a8908a]">Orders</p>
         </div>
 
-        <div className="glass-card p-6 hover:border-white/10 transition-colors">
-          <div className="flex items-center justify-between mb-4">
-            <div className="w-12 h-12 rounded-xl bg-[#dc143c]/10 flex items-center justify-center">
-              <Link2 size={20} className="text-[#dc143c]" />
+        <div className="glass-card p-4 md:p-6 hover:border-white/10 transition-colors">
+          <div className="flex items-center justify-between mb-3 md:mb-4">
+            <div className="w-10 h-10 md:w-12 md:h-12 rounded-xl bg-[#dc143c]/10 flex items-center justify-center">
+              <Link2 size={18} className="text-[#dc143c]" />
             </div>
             {storeUrl && (
-              <button onClick={copyLink} className="w-8 h-8 rounded-lg bg-white/5 flex items-center justify-center text-zinc-400 hover:text-white transition-colors">
-                <Copy size={14} />
+              <button onClick={copyLink} className="w-7 h-7 rounded-lg bg-white/5 flex items-center justify-center text-zinc-400 hover:text-white transition-colors">
+                <Copy size={12} />
               </button>
             )}
           </div>
-          <div className="min-h-[2.5rem] flex flex-col justify-center">
+          <div className="min-h-[2rem] flex flex-col justify-center">
             {storeUrl ? (
-              <a href={storeUrl} target="_blank" rel="noopener noreferrer" className="text-white hover:text-[#dc143c] font-bold flex items-center gap-2 transition-colors">
-                <span className="truncate max-w-[120px]">/{store?.slug}</span>
-                <ExternalLink size={14} />
+              <a href={storeUrl} target="_blank" rel="noopener noreferrer" className="text-white hover:text-[#dc143c] font-bold flex items-center gap-1.5 transition-colors text-xs md:text-sm">
+                <span className="truncate max-w-[80px] md:max-w-[120px]">/{store?.slug}</span>
+                <ExternalLink size={12} />
               </a>
             ) : (
-              <span className="text-[#a8908a] font-bold">No link yet</span>
+              <span className="text-[#a8908a] font-bold text-xs">No link</span>
             )}
           </div>
-          <p className="text-[10px] font-bold uppercase tracking-widest text-[#a8908a] mt-1">Store Link</p>
+          <p className="text-[9px] md:text-[10px] font-black uppercase tracking-widest text-[#a8908a] mt-1">Link</p>
         </div>
 
-        <div className="glass-card p-6 hover:border-white/10 transition-colors">
-          <div className="flex items-center justify-between mb-4">
-            <div className="w-12 h-12 rounded-xl bg-amber-500/10 flex items-center justify-center">
-              <Crown size={20} className="text-amber-400" />
+        <div className="glass-card p-4 md:p-6 hover:border-white/10 transition-colors">
+          <div className="flex items-center justify-between mb-3 md:mb-4">
+            <div className="w-10 h-10 md:w-12 md:h-12 rounded-xl bg-amber-500/10 flex items-center justify-center">
+              <Crown size={18} className="text-amber-400" />
             </div>
           </div>
-          <p className="text-2xl font-bold text-white capitalize mb-1">{userData?.plan || 'Free'}</p>
-          <p className="text-[10px] font-bold uppercase tracking-widest text-[#a8908a]">Current Plan</p>
+          <p className="text-xl md:text-2xl font-bold text-white capitalize mb-1 truncate">{userData?.plan || 'Free'}</p>
+          <p className="text-[9px] md:text-[10px] font-black uppercase tracking-widest text-[#a8908a]">Plan</p>
         </div>
       </div>
 
-      {/* Quick Actions */}
+      {/* Quick Actions - 2 columns on mobile */}
       <div>
-         <h3 className="text-[10px] font-bold uppercase tracking-widest text-[#dc143c] mb-6">Quick Actions</h3>
-         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <Link href="/dashboard/products" className="glass-card p-6 group hover:border-[#dc143c]/30 transition-all">
-            <div className="flex items-center gap-4">
-              <div className="w-12 h-12 rounded-xl bg-[#dc143c]/10 flex items-center justify-center border border-[#dc143c]/20 group-hover:bg-[#dc143c]/20 transition-colors">
-                <Package size={24} className="text-[#dc143c]" />
-              </div>
-              <div>
-                <h3 className="font-bold text-white">Manage Products</h3>
-                <p className="text-xs text-[#a8908a]">Add or edit your products</p>
-              </div>
+         <h3 className="text-[10px] font-black uppercase tracking-widest text-[#dc143c] mb-4 md:mb-6">Management</h3>
+         <div className="grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-6">
+          <Link href="/dashboard/products" className="glass-card p-4 md:p-6 group hover:border-[#dc143c]/30 transition-all flex flex-col items-center text-center">
+            <div className="w-10 h-10 md:w-12 md:h-12 rounded-xl bg-[#dc143c]/10 flex items-center justify-center border border-[#dc143c]/20 group-hover:bg-[#dc143c]/20 transition-colors mb-3">
+              <Package size={20} className="text-[#dc143c]" />
+            </div>
+            <div>
+              <h3 className="font-bold text-white text-[10px] md:text-base">Products</h3>
+              <p className="text-[8px] md:text-xs text-[#a8908a] mt-1">Inventory</p>
             </div>
           </Link>
 
-          <Link href="/dashboard/design" className="glass-card p-6 group hover:border-[#daa520]/30 transition-all">
-            <div className="flex items-center gap-4">
-              <div className="w-12 h-12 rounded-xl bg-[#daa520]/10 flex items-center justify-center border border-[#daa520]/20 group-hover:bg-[#daa520]/20 transition-colors">
-                <Palette size={24} className="text-[#daa520]" />
-              </div>
-              <div>
-                <h3 className="font-bold text-white">Store Design</h3>
-                <p className="text-xs text-[#a8908a]">Change colors and fonts</p>
-              </div>
+          <Link href="/dashboard/design" className="glass-card p-4 md:p-6 group hover:border-[#daa520]/30 transition-all flex flex-col items-center text-center">
+            <div className="w-10 h-10 md:w-12 md:h-12 rounded-xl bg-[#daa520]/10 flex items-center justify-center border border-[#daa520]/20 group-hover:bg-[#daa520]/20 transition-colors mb-3">
+              <Palette size={20} className="text-[#daa520]" />
+            </div>
+            <div>
+              <h3 className="font-bold text-white text-[10px] md:text-base">Design</h3>
+              <p className="text-[8px] md:text-xs text-[#a8908a] mt-1">Visuals</p>
             </div>
           </Link>
 
-          <Link href="/dashboard/store" className="glass-card p-6 group hover:border-indigo-500/30 transition-all">
-            <div className="flex items-center gap-4">
-              <div className="w-12 h-12 rounded-xl bg-indigo-500/10 flex items-center justify-center border border-indigo-500/20 group-hover:bg-indigo-500/20 transition-colors">
-                <Settings size={24} className="text-indigo-400" />
-              </div>
-              <div>
-                <h3 className="font-bold text-white">Store Settings</h3>
-                <p className="text-xs text-[#a8908a]">Update contact info</p>
-              </div>
+          <Link href="/dashboard/store" className="glass-card p-4 md:p-6 group hover:border-indigo-500/30 transition-all flex flex-col items-center text-center col-span-2 md:col-span-1">
+            <div className="w-10 h-10 md:w-12 md:h-12 rounded-xl bg-indigo-500/10 flex items-center justify-center border border-indigo-500/20 group-hover:bg-indigo-500/20 transition-colors mb-3">
+              <Settings size={20} className="text-indigo-400" />
+            </div>
+            <div>
+              <h3 className="font-bold text-white text-[10px] md:text-base">Settings</h3>
+              <p className="text-[8px] md:text-xs text-[#a8908a] mt-1">Contact Info</p>
             </div>
           </Link>
         </div>
