@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { useAuth } from '@/lib/auth-context';
-import { Rocket, ArrowRight, Eye, EyeOff, Loader2 } from 'lucide-react';
+import { Rocket, ArrowRight, Eye, EyeOff, Loader2, Sparkles } from 'lucide-react';
 import toast from 'react-hot-toast';
 
 export default function LoginPage() {
@@ -24,50 +24,59 @@ export default function LoginPage() {
     setLoading(true);
     try {
       await login(email, password);
-      toast.success('Welcome back!');
+      toast.success('Welcome back to the elite circle');
       router.push('/dashboard');
     } catch (err: unknown) {
       const error = err as { message?: string };
-      toast.error(error.message || 'Login failed');
+      toast.error(error.message || 'Access denied');
     } finally {
       setLoading(false);
     }
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center p-6 relative overflow-hidden">
+    <div className="min-h-screen flex items-center justify-center p-6 relative overflow-hidden bg-[#0d0404]">
       {/* Background Effect */}
-      <div className="bg-mesh" />
+      <div className="bg-mesh opacity-40" />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[150%] aspect-square rounded-full opacity-20 pointer-events-none"
+        style={{ background: 'radial-gradient(circle, #dc143c 0%, transparent 70%)' }}
+      />
 
       <div className="w-full max-w-md relative z-10">
         <div className="text-center mb-10">
           <Link href="/" className="inline-flex items-center gap-3 mb-8 group">
-            <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-violet-600 to-indigo-600 flex items-center justify-center shadow-xl shadow-violet-500/20 group-hover:scale-110 transition-transform">
-              <Rocket size={24} className="text-white" />
+            <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#dc143c] to-[#800000] flex items-center justify-center shadow-2xl shadow-crimson-900/40 group-hover:rotate-6 transition-transform">
+              <Rocket size={28} className="text-white" />
             </div>
-            <span className="text-2xl font-black tracking-tight text-white">Instant Store</span>
+            <div className="flex flex-col items-start">
+               <span className="text-2xl font-black tracking-tight text-white leading-none">Instant Store</span>
+               <span className="text-[10px] font-black uppercase tracking-[0.3em] text-[#dc143c] mt-1.5">Commerce Elite</span>
+            </div>
           </Link>
-          <h1 className="text-3xl font-black text-white mb-2 tracking-tight">Welcome back</h1>
-          <p className="text-zinc-400 font-medium">Continue your commerce journey</p>
+          <div className="flex items-center justify-center gap-2 mb-2">
+            <Sparkles size={16} className="text-[#dc143c]" />
+            <h1 className="text-4xl font-black text-white tracking-tight">Welcome back</h1>
+          </div>
+          <p className="text-[#a8908a] font-bold uppercase tracking-widest text-[10px]">Continue your commercial legacy</p>
         </div>
 
-        <div className="glass-card p-10">
+        <div className="glass-card p-10 border-[#dc143c]/10">
           <form onSubmit={handleSubmit} className="space-y-6">
             <div>
-              <label className="block text-sm font-bold text-zinc-300 mb-2 uppercase tracking-widest">Email Address</label>
+              <label className="block text-[10px] font-black text-[#dc143c] mb-2 uppercase tracking-[0.2em]">Email Address</label>
               <input
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="name@company.com"
-                className="input-field"
+                className="input-field !bg-white/[0.02] border-white/5 focus:border-[#dc143c]/50 text-white font-bold"
                 id="login-email"
               />
             </div>
             <div>
               <div className="flex items-center justify-between mb-2">
-                <label className="block text-sm font-bold text-zinc-300 uppercase tracking-widest">Password</label>
-                <Link href="/forgot-password" title="Reset Password" className="text-xs font-bold text-violet-400 hover:text-violet-300 transition-colors uppercase tracking-wider">
+                <label className="block text-[10px] font-black text-[#dc143c] uppercase tracking-[0.2em]">Password</label>
+                <Link href="/forgot-password" title="Reset Password" className="text-[10px] font-black text-white/40 hover:text-[#dc143c] transition-colors uppercase tracking-[0.2em]">
                   Forgot?
                 </Link>
               </div>
@@ -77,34 +86,34 @@ export default function LoginPage() {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="••••••••"
-                  className="input-field pr-12"
+                  className="input-field !bg-white/[0.02] border-white/5 focus:border-[#dc143c]/50 text-white font-bold pr-12"
                   id="login-password"
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-4 top-1/2 -translate-y-1/2 text-zinc-500 hover:text-zinc-300 transition-colors"
+                  className="absolute right-4 top-1/2 -translate-y-1/2 text-white/20 hover:text-white transition-colors"
                 >
                   {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
                 </button>
               </div>
             </div>
-            <button type="submit" className="btn-primary w-full !py-4 group" disabled={loading} id="login-submit">
+            <button type="submit" className="btn-primary w-full !py-5 group text-lg font-black" disabled={loading} id="login-submit">
               {loading ? (
-                <Loader2 size={20} className="animate-spin" />
+                <Loader2 size={24} className="animate-spin" />
               ) : (
                 <>
-                  Access Dashboard 
-                  <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
+                  Access Terminal 
+                  <ArrowRight size={22} className="group-hover:translate-x-2 transition-transform" />
                 </>
               )}
             </button>
           </form>
 
-          <div className="mt-8 text-center">
-            <p className="text-zinc-400 font-medium">
+          <div className="mt-10 pt-8 border-t border-white/5 text-center">
+            <p className="text-[#a8908a] font-bold text-sm">
               New to the platform?{' '}
-              <Link href="/signup" className="text-white font-bold hover:text-violet-400 transition-colors">
+              <Link href="/signup" className="text-white font-black hover:text-[#dc143c] transition-colors uppercase tracking-widest text-xs ml-2">
                 Create Account
               </Link>
             </p>

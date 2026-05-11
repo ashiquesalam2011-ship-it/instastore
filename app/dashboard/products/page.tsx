@@ -8,7 +8,7 @@ import {
 } from '@/lib/store-operations';
 import {
   Plus, Package, Edit3, Trash2, X, Upload, Loader2, Star,
-  Image as ImageIcon, Search
+  Image as ImageIcon, Search, Filter, ChevronRight, LayoutGrid, List
 } from 'lucide-react';
 import toast from 'react-hot-toast';
 
@@ -51,6 +51,7 @@ export default function ProductsPage() {
   const [saving, setSaving] = useState(false);
   const [form, setForm] = useState<ProductForm>(defaultForm);
   const [searchQuery, setSearchQuery] = useState('');
+  const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
   const [uploadingImage, setUploadingImage] = useState(false);
   const fileRef = useRef<HTMLInputElement>(null);
 
@@ -202,141 +203,204 @@ export default function ProductsPage() {
 
   if (!storeId) {
     return (
-      <div className="glass-card p-12 text-center">
-        <Package size={40} className="mx-auto text-slate-500 mb-4" />
-        <h2 className="text-xl font-bold mb-2">Set up your store first</h2>
-        <p className="text-slate-400 text-sm">You need to create a store before adding products.</p>
+      <div className="glass-card p-12 text-center max-w-lg mx-auto mt-20">
+        <div className="w-20 h-20 rounded-3xl bg-white/5 flex items-center justify-center mx-auto mb-8 border border-white/10">
+          <Package size={32} className="text-[#a8908a]" />
+        </div>
+        <h2 className="text-2xl font-black text-white mb-3">Manifest Your Store First</h2>
+        <p className="text-[#a8908a] font-bold text-sm mb-8">You need to establish your store identity before curating your collection.</p>
+        <button onClick={() => window.location.href = '/dashboard/store'} className="btn-primary w-full">Set Up Store</button>
       </div>
     );
   }
 
   return (
-    <div>
-      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-8">
-        <div>
-          <h1 className="text-2xl sm:text-3xl font-bold">Products</h1>
-          <p className="text-slate-400 text-sm mt-1">{products.length} products in your catalog</p>
+    <div className="max-w-7xl mx-auto pb-20">
+      {/* ── Header ── */}
+      <div className="flex flex-col sm:flex-row items-start sm:items-end justify-between gap-6 mb-12">
+        <div className="space-y-1">
+          <p className="text-[10px] font-black uppercase tracking-[0.4em] text-[#dc143c]">Inventory Terminal</p>
+          <h1 className="text-4xl font-black text-white tracking-tight">Curated Collection</h1>
+          <div className="flex items-center gap-3 mt-4">
+             <span className="text-xs font-black px-3 py-1 rounded-full bg-[#dc143c]/10 text-[#dc143c] border border-[#dc143c]/20">
+               {products.length} / {limit} Pieces
+             </span>
+             <p className="text-xs font-bold text-[#a8908a]">Total volume curated</p>
+          </div>
         </div>
-        <button onClick={openAddModal} className="btn-primary">
-          <Plus size={16} /> Add Product
+        <button onClick={openAddModal} className="btn-primary flex items-center gap-2 group w-full sm:w-auto">
+          <Plus size={20} className="group-hover:rotate-90 transition-transform duration-300" /> 
+          <span className="font-black uppercase tracking-widest text-xs">Add New Piece</span>
         </button>
       </div>
 
-      {/* Search */}
-      <div className="relative mb-6">
-        <Search size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-500" />
-        <input
-          type="text"
-          value={searchQuery}
-          onChange={(e) => setSearchQuery(e.target.value)}
-          placeholder="Search products..."
-          className="input-field pl-11"
-        />
+      {/* ── Search & Controls ── */}
+      <div className="flex flex-col md:flex-row items-center gap-4 mb-10">
+        <div className="relative flex-1 w-full">
+          <Search size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-white/20" />
+          <input
+            type="text"
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            placeholder="Search your collection..."
+            className="input-field pl-12 !bg-white/[0.02] border-white/5 font-bold"
+          />
+        </div>
+        <div className="flex items-center gap-2 p-1 bg-white/5 rounded-xl border border-white/10 shrink-0 w-full md:w-auto">
+          <button 
+            onClick={() => setViewMode('grid')}
+            className={`flex-1 md:flex-none px-4 py-2 rounded-lg flex items-center justify-center gap-2 transition-all ${viewMode === 'grid' ? 'bg-[#dc143c] text-white' : 'text-white/40 hover:text-white'}`}
+          >
+            <LayoutGrid size={16} />
+          </button>
+          <button 
+            onClick={() => setViewMode('list')}
+            className={`flex-1 md:flex-none px-4 py-2 rounded-lg flex items-center justify-center gap-2 transition-all ${viewMode === 'list' ? 'bg-[#dc143c] text-white' : 'text-white/40 hover:text-white'}`}
+          >
+            <List size={16} />
+          </button>
+        </div>
       </div>
 
       {loading ? (
-        <div className="flex items-center justify-center py-20">
-          <div className="w-10 h-10 border-3 border-indigo-500/30 border-t-indigo-500 rounded-full animate-spin" />
+        <div className="flex flex-col items-center justify-center py-32 space-y-4">
+          <div className="w-12 h-12 border-2 border-[#dc143c]/10 border-t-[#dc143c] rounded-full animate-spin" />
+          <p className="text-xs font-black uppercase tracking-[0.3em] text-[#dc143c] animate-pulse">Syncing Inventory</p>
         </div>
       ) : filtered.length === 0 ? (
-        <div className="glass-card p-12 text-center">
-          <Package size={40} className="mx-auto text-slate-500 mb-4" />
-          <h3 className="text-lg font-semibold mb-2">No products yet</h3>
-          <p className="text-slate-400 text-sm mb-6">Start adding products to your catalog</p>
-          <button onClick={openAddModal} className="btn-primary">
-            <Plus size={16} /> Add Your First Product
+        <div className="glass-card p-16 text-center">
+          <div className="w-20 h-20 rounded-3xl bg-white/5 flex items-center justify-center mx-auto mb-8 border border-white/10 opacity-40">
+            <Package size={32} className="text-[#a8908a]" />
+          </div>
+          <h3 className="text-2xl font-black text-white mb-3">Collection is Empty</h3>
+          <p className="text-[#a8908a] font-bold text-sm mb-10">Start curating your unique pieces to present them to the world.</p>
+          <button onClick={openAddModal} className="btn-primary px-10">
+            <Plus size={20} /> Add Your First Piece
           </button>
         </div>
-      ) : (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+      ) : viewMode === 'grid' ? (
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
           {filtered.map((product) => (
-            <div key={product.id} className="product-card">
-              <div className="aspect-square bg-white/5 relative overflow-hidden">
+            <div key={product.id} className="glass-card !p-0 overflow-hidden group hover:border-[#dc143c]/50 transition-all duration-500">
+              <div className="aspect-square bg-[#0a0a0a] relative overflow-hidden">
                 {product.images?.[0] ? (
-                  <img src={product.images[0]} alt={product.name} className="w-full h-full object-cover" />
+                  <img src={product.images[0]} alt={product.name} className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110" />
                 ) : (
                   <div className="w-full h-full flex items-center justify-center">
-                    <ImageIcon size={40} className="text-slate-600" />
+                    <ImageIcon size={40} className="text-white/5" />
                   </div>
                 )}
-                {product.featured && (
-                  <div className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-amber-500/20 border border-amber-500/30 flex items-center gap-1">
-                    <Star size={12} className="text-amber-400 fill-amber-400" />
-                    <span className="text-xs text-amber-300 font-medium">Featured</span>
+                <div className="absolute top-4 left-4 flex flex-col gap-2">
+                   {product.featured && (
+                    <div className="px-3 py-1.5 rounded-full bg-[#daa520] text-[10px] font-black text-[#0d0404] flex items-center gap-1 shadow-lg">
+                      <Star size={10} className="fill-current" />
+                      FEATURED
+                    </div>
+                  )}
+                   <div className="px-3 py-1.5 rounded-full bg-black/60 backdrop-blur-md text-[10px] font-black text-white border border-white/10">
+                    STOCK: {product.stock || 0}
                   </div>
-                )}
+                </div>
               </div>
-              <div className="p-4">
-                <h3 className="font-semibold mb-1 truncate">{product.name}</h3>
-                <div className="flex items-center gap-2 mb-3">
-                  <span className="text-lg font-bold text-indigo-400">₹{product.discountPrice || product.price}</span>
+              <div className="p-6">
+                <h3 className="text-lg font-black text-white mb-2 truncate">{product.name}</h3>
+                <div className="flex items-center gap-3 mb-6">
+                  <span className="text-xl font-black text-[#dc143c]">₹{product.discountPrice || product.price}</span>
                   {product.discountPrice > 0 && product.discountPrice < product.price && (
-                    <span className="text-sm text-slate-500 line-through">₹{product.price}</span>
+                    <span className="text-sm font-bold text-[#a8908a] line-through opacity-50">₹{product.price}</span>
                   )}
                 </div>
-                <div className="flex items-center gap-2 text-xs text-slate-400 mb-4">
-                  <span>Stock: {product.stock || 0}</span>
-                  {product.colors?.length > 0 && <span>• {product.colors.length} colors</span>}
-                  {product.sizes?.length > 0 && <span>• {product.sizes.length} sizes</span>}
-                </div>
-                <div className="flex gap-2">
+                
+                <div className="flex gap-3">
                   <button
                     onClick={() => openEditModal(product)}
-                    className="flex-1 flex items-center justify-center gap-2 py-2 rounded-lg bg-white/5 hover:bg-white/10 text-sm transition-colors"
+                    className="flex-1 flex items-center justify-center gap-2 py-3 rounded-xl bg-white/[0.03] border border-white/5 hover:bg-white/[0.08] hover:border-white/20 text-xs font-black uppercase tracking-widest transition-all"
                   >
                     <Edit3 size={14} /> Edit
                   </button>
                   <button
                     onClick={() => handleDelete(product.id)}
-                    className="flex items-center justify-center gap-2 py-2 px-3 rounded-lg bg-red-500/10 hover:bg-red-500/20 text-red-400 text-sm transition-colors"
+                    className="w-12 flex items-center justify-center rounded-xl bg-red-500/5 border border-red-500/10 hover:bg-red-500/20 hover:border-red-500/30 text-red-500 transition-all"
                   >
-                    <Trash2 size={14} />
+                    <Trash2 size={16} />
                   </button>
                 </div>
               </div>
             </div>
           ))}
         </div>
+      ) : (
+        <div className="space-y-3">
+           {filtered.map((product) => (
+             <div key={product.id} className="glass-card flex items-center gap-6 p-4 group hover:border-[#dc143c]/40 transition-all">
+                <div className="w-20 h-20 rounded-xl overflow-hidden bg-[#0a0a0a] shrink-0">
+                   {product.images?.[0] ? (
+                    <img src={product.images[0]} alt="" className="w-full h-full object-cover" />
+                  ) : (
+                    <div className="w-full h-full flex items-center justify-center"><ImageIcon size={20} className="opacity-10" /></div>
+                  )}
+                </div>
+                <div className="flex-1 min-w-0">
+                   <h3 className="font-black text-white text-lg truncate mb-1">{product.name}</h3>
+                   <div className="flex items-center gap-3">
+                      <span className="font-black text-[#dc143c]">₹{product.discountPrice || product.price}</span>
+                      <span className="text-xs font-bold text-[#a8908a] uppercase tracking-widest">Stock: {product.stock || 0}</span>
+                   </div>
+                </div>
+                <div className="flex items-center gap-3 shrink-0">
+                   <button onClick={() => openEditModal(product)} className="w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center hover:bg-white/10 transition-all"><Edit3 size={16} /></button>
+                   <button onClick={() => handleDelete(product.id)} className="w-10 h-10 rounded-xl bg-red-500/5 flex items-center justify-center hover:bg-red-500/10 text-red-500 transition-all"><Trash2 size={16} /></button>
+                </div>
+             </div>
+           ))}
+        </div>
       )}
 
       {/* ── Add/Edit Product Modal ── */}
       {showModal && (
-        <div className="modal-overlay" onClick={() => setShowModal(false)}>
+        <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6 overflow-hidden">
+          <div className="absolute inset-0 bg-[#0d0404]/90 backdrop-blur-xl animate-in fade-in duration-300" onClick={() => setShowModal(false)} />
           <div
-            className="w-full max-w-2xl max-h-[90vh] overflow-y-auto bg-[#12122a] border border-white/10 rounded-2xl p-6 sm:p-8 m-4"
+            className="relative w-full max-w-3xl max-h-full overflow-y-auto bg-[#0d0404] border border-[#dc143c]/10 rounded-[2.5rem] p-8 sm:p-12 shadow-3xl animate-in zoom-in-95 slide-in-from-bottom-10 duration-500 no-scrollbar"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center justify-between mb-6">
-              <h2 className="text-xl font-bold">{editingId ? 'Edit Product' : 'Add Product'}</h2>
-              <button onClick={() => setShowModal(false)} className="text-slate-400 hover:text-white">
-                <X size={20} />
+            <div className="flex items-center justify-between mb-12">
+              <div className="space-y-1">
+                <p className="text-[10px] font-black uppercase tracking-[0.3em] text-[#dc143c]">Curation Protocol</p>
+                <h2 className="text-3xl font-black text-white">{editingId ? 'Refine Piece' : 'Add New Piece'}</h2>
+              </div>
+              <button onClick={() => setShowModal(false)} className="w-12 h-12 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-white/10 transition-all">
+                <X size={24} />
               </button>
             </div>
 
-            <div className="space-y-5">
+            <div className="space-y-10">
               {/* Images */}
               <div>
-                <label className="block text-sm font-medium text-slate-300 mb-2">Product Images</label>
-                <div className="flex flex-wrap gap-3">
+                <p className="text-[10px] font-black uppercase tracking-[0.2em] text-[#dc143c] mb-4">Visual Assets</p>
+                <div className="flex flex-wrap gap-4">
                   {form.images.map((img, i) => (
-                    <div key={i} className="relative w-20 h-20 rounded-xl overflow-hidden group">
+                    <div key={i} className="relative w-24 h-24 rounded-2xl overflow-hidden group shadow-xl">
                       <img src={img} alt="" className="w-full h-full object-cover" />
                       <button
                         onClick={() => removeImage(i)}
-                        className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity"
+                        className="absolute inset-0 bg-red-600/60 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-all backdrop-blur-sm"
                       >
-                        <X size={16} className="text-white" />
+                        <Trash2 size={20} className="text-white" />
                       </button>
                     </div>
                   ))}
                   <div
                     onClick={() => fileRef.current?.click()}
-                    className="w-20 h-20 rounded-xl border-2 border-dashed border-white/10 flex items-center justify-center cursor-pointer hover:border-indigo-500/30 transition-colors"
+                    className="w-24 h-24 rounded-2xl border-2 border-dashed border-white/10 flex flex-col items-center justify-center cursor-pointer hover:border-[#dc143c]/50 hover:bg-[#dc143c]/5 transition-all group"
                   >
                     {uploadingImage ? (
-                      <Loader2 size={18} className="text-indigo-400 animate-spin" />
+                      <Loader2 size={24} className="text-[#dc143c] animate-spin" />
                     ) : (
-                      <Upload size={18} className="text-slate-500" />
+                      <>
+                        <Upload size={24} className="text-white/20 group-hover:text-[#dc143c] transition-colors" />
+                        <span className="text-[8px] font-black uppercase tracking-widest mt-2 text-white/20 group-hover:text-[#dc143c]">Upload</span>
+                      </>
                     )}
                   </div>
                 </div>
@@ -350,121 +414,129 @@ export default function ProductsPage() {
                 />
               </div>
 
-              {/* Name */}
-              <div>
-                <label className="block text-sm font-medium text-slate-300 mb-2">Product Name</label>
-                <input
-                  type="text"
-                  value={form.name}
-                  onChange={(e) => setForm(prev => ({ ...prev, name: e.target.value }))}
-                  placeholder="Product name"
-                  className="input-field"
-                />
-              </div>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                  {/* Name */}
+                  <div className="md:col-span-2">
+                    <label className="block text-[10px] font-black text-[#dc143c] mb-3 uppercase tracking-[0.2em]">Product Identity</label>
+                    <input
+                      type="text"
+                      value={form.name}
+                      onChange={(e) => setForm(prev => ({ ...prev, name: e.target.value }))}
+                      placeholder="Ex. Velvet Midnight Blazer"
+                      className="input-field !bg-white/[0.02] border-white/5 font-bold"
+                    />
+                  </div>
 
-              {/* Price */}
-              <div className="grid grid-cols-2 gap-4">
-                <div>
-                  <label className="block text-sm font-medium text-slate-300 mb-2">Price (₹)</label>
-                  <input
-                    type="number"
-                    value={form.price}
-                    onChange={(e) => setForm(prev => ({ ...prev, price: e.target.value }))}
-                    placeholder="999"
-                    className="input-field"
-                  />
-                </div>
-                <div>
-                  <label className="block text-sm font-medium text-slate-300 mb-2">Discount Price (₹)</label>
-                  <input
-                    type="number"
-                    value={form.discountPrice}
-                    onChange={(e) => setForm(prev => ({ ...prev, discountPrice: e.target.value }))}
-                    placeholder="799"
-                    className="input-field"
-                  />
-                </div>
+                  {/* Price */}
+                  <div>
+                    <label className="block text-[10px] font-black text-[#dc143c] mb-3 uppercase tracking-[0.2em]">Bespoke Price (₹)</label>
+                    <input
+                      type="number"
+                      value={form.price}
+                      onChange={(e) => setForm(prev => ({ ...prev, price: e.target.value }))}
+                      placeholder="9999"
+                      className="input-field !bg-white/[0.02] border-white/5 font-bold"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-[10px] font-black text-[#dc143c] mb-3 uppercase tracking-[0.2em]">Exclusive Offer (₹)</label>
+                    <input
+                      type="number"
+                      value={form.discountPrice}
+                      onChange={(e) => setForm(prev => ({ ...prev, discountPrice: e.target.value }))}
+                      placeholder="7999"
+                      className="input-field !bg-white/[0.02] border-white/5 font-bold"
+                    />
+                  </div>
+
+                  {/* Stock */}
+                  <div>
+                    <label className="block text-[10px] font-black text-[#dc143c] mb-3 uppercase tracking-[0.2em]">Available Volume</label>
+                    <input
+                      type="number"
+                      value={form.stock}
+                      onChange={(e) => setForm(prev => ({ ...prev, stock: e.target.value }))}
+                      placeholder="50"
+                      className="input-field !bg-white/[0.02] border-white/5 font-bold"
+                    />
+                  </div>
+
+                   {/* Featured Toggle */}
+                  <div className="flex items-center justify-between p-5 rounded-2xl bg-white/[0.03] border border-white/5">
+                    <div className="flex items-center gap-4">
+                      <div className="w-10 h-10 rounded-xl bg-[#daa520]/10 flex items-center justify-center border border-[#daa520]/20">
+                        <Star size={18} className="text-[#daa520]" />
+                      </div>
+                      <div>
+                        <p className="text-xs font-black uppercase tracking-widest text-white">Featured Piece</p>
+                        <p className="text-[10px] font-bold text-[#a8908a]">Promote on storefront</p>
+                      </div>
+                    </div>
+                    <div
+                      onClick={() => setForm(prev => ({ ...prev, featured: !prev.featured }))}
+                      className={`w-12 h-6 rounded-full p-1 cursor-pointer transition-all duration-500 ${form.featured ? 'bg-[#dc143c]' : 'bg-white/10'}`}
+                    >
+                      <div className={`w-4 h-4 rounded-full bg-white transition-all duration-500 ${form.featured ? 'translate-x-6' : 'translate-x-0'}`} />
+                    </div>
+                  </div>
               </div>
 
               {/* Description */}
               <div>
-                <label className="block text-sm font-medium text-slate-300 mb-2">Description</label>
+                <label className="block text-[10px] font-black text-[#dc143c] mb-3 uppercase tracking-[0.2em]">Story & Details</label>
                 <textarea
                   value={form.description}
                   onChange={(e) => setForm(prev => ({ ...prev, description: e.target.value }))}
-                  placeholder="Describe your product..."
-                  className="input-field min-h-[80px] resize-none"
-                  rows={3}
+                  placeholder="Craft a narrative for this piece..."
+                  className="input-field !bg-white/[0.02] border-white/5 font-bold min-h-[120px] resize-none"
+                  rows={4}
                 />
               </div>
 
-              {/* Colors */}
-              <div>
-                <label className="block text-sm font-medium text-slate-300 mb-2">Color Variants</label>
-                <div className="flex flex-wrap gap-2">
-                  {availableColors.map((color) => (
-                    <button
-                      key={color}
-                      onClick={() => toggleColor(color)}
-                      className={`color-swatch ${form.colors.includes(color) ? 'selected' : ''}`}
-                      style={{ backgroundColor: color }}
-                    />
-                  ))}
-                </div>
-              </div>
-
-              {/* Sizes */}
-              <div>
-                <label className="block text-sm font-medium text-slate-300 mb-2">Size Variants</label>
-                <div className="flex flex-wrap gap-2">
-                  {availableSizes.map((size) => (
-                    <button
-                      key={size}
-                      onClick={() => toggleSize(size)}
-                      className={`px-3 py-1.5 rounded-lg text-sm transition-all ${
-                        form.sizes.includes(size)
-                          ? 'bg-indigo-500/20 border-indigo-500/40 text-indigo-300 border'
-                          : 'bg-white/5 border border-white/10 text-slate-400 hover:bg-white/10'
-                      }`}
-                    >
-                      {size}
-                    </button>
-                  ))}
-                </div>
-              </div>
-
-              {/* Stock */}
-              <div>
-                <label className="block text-sm font-medium text-slate-300 mb-2">Stock Quantity</label>
-                <input
-                  type="number"
-                  value={form.stock}
-                  onChange={(e) => setForm(prev => ({ ...prev, stock: e.target.value }))}
-                  placeholder="100"
-                  className="input-field"
-                />
-              </div>
-
-              {/* Featured Toggle */}
-              <div className="flex items-center justify-between p-4 rounded-xl bg-white/5 border border-white/10">
-                <div className="flex items-center gap-3">
-                  <Star size={18} className="text-amber-400" />
+              {/* Variants */}
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
+                  {/* Colors */}
                   <div>
-                    <p className="text-sm font-medium">Featured Product</p>
-                    <p className="text-xs text-slate-400">Show this product prominently on your store</p>
+                    <label className="block text-[10px] font-black text-[#dc143c] mb-4 uppercase tracking-[0.2em]">Color Palette</label>
+                    <div className="flex flex-wrap gap-3">
+                      {availableColors.map((color) => (
+                        <button
+                          key={color}
+                          onClick={() => toggleColor(color)}
+                          className={`w-10 h-10 rounded-full border-2 transition-all p-0.5 ${form.colors.includes(color) ? 'border-[#dc143c] scale-110' : 'border-white/10'}`}
+                        >
+                          <div className="w-full h-full rounded-full" style={{ backgroundColor: color }} />
+                        </button>
+                      ))}
+                    </div>
                   </div>
-                </div>
-                <div
-                  onClick={() => setForm(prev => ({ ...prev, featured: !prev.featured }))}
-                  className={`toggle-switch ${form.featured ? 'active' : ''}`}
-                />
+
+                  {/* Sizes */}
+                  <div>
+                    <label className="block text-[10px] font-black text-[#dc143c] mb-4 uppercase tracking-[0.2em]">Size Spectrum</label>
+                    <div className="flex flex-wrap gap-2">
+                      {availableSizes.map((size) => (
+                        <button
+                          key={size}
+                          onClick={() => toggleSize(size)}
+                          className={`px-4 py-2.5 rounded-xl text-xs font-black transition-all border uppercase tracking-widest ${
+                            form.sizes.includes(size)
+                              ? 'bg-[#dc143c]/10 border-[#dc143c]/40 text-[#dc143c]'
+                              : 'bg-white/5 border-white/10 text-[#a8908a] hover:bg-white/10'
+                          }`}
+                        >
+                          {size}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
               </div>
 
               {/* Actions */}
-              <div className="flex gap-3 pt-4">
-                <button onClick={() => setShowModal(false)} className="btn-secondary flex-1">Cancel</button>
-                <button onClick={handleSave} className="btn-primary flex-1" disabled={saving}>
-                  {saving ? <Loader2 size={16} className="animate-spin" /> : editingId ? 'Update Product' : 'Add Product'}
+              <div className="flex flex-col sm:flex-row gap-4 pt-10 border-t border-white/5">
+                <button onClick={() => setShowModal(false)} className="btn-secondary flex-1 font-black uppercase tracking-widest text-xs py-5">Discard Changes</button>
+                <button onClick={handleSave} className="btn-primary flex-[2] font-black uppercase tracking-widest text-xs py-5" disabled={saving}>
+                  {saving ? <Loader2 size={24} className="animate-spin" /> : editingId ? 'Update Collection Piece' : 'Commit to Collection'}
                 </button>
               </div>
             </div>
