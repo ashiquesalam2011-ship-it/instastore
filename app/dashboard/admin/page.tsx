@@ -6,8 +6,11 @@ import { getAllStores, getAllOrders, getAllProducts, updateCoupon, addCoupon, de
 import { 
   Users, ShoppingBag, CreditCard, Shield, Search, 
   ChevronRight, ArrowUpRight, ArrowDownRight, Package,
-  Trash2, Plus, X, Loader2, Tag, RefreshCcw
+  Trash2, Plus, X, Loader2, Tag, RefreshCcw, Camera, Image as ImageIcon,
+  CheckCircle2, Settings2
 } from 'lucide-react';
+import { uploadFile } from '@/lib/store-operations';
+import { getPlatformSettings, updatePlatformSettings } from '@/lib/admin-operations';
 import toast from 'react-hot-toast';
 
 export default function AdminDashboard() {
@@ -22,6 +25,10 @@ export default function AdminDashboard() {
   const [showCouponModal, setShowCouponModal] = useState(false);
   const [savingCoupon, setSavingCoupon] = useState(false);
   const [couponForm, setCouponForm] = useState({ code: '', discountValue: '', discountType: 'percentage' as 'percentage' | 'fixed' });
+  const [platformSettings, setPlatformSettings] = useState<any>(null);
+  const [uploading, setUploading] = useState(false);
+  const [activeTab, setActiveTab] = useState<'overview' | 'settings'>('overview');
+  const [errorType, setErrorType] = useState<'none' | 'index' | 'auth' | 'other'>('none');
 
   useEffect(() => {
     if (isAdmin) {
@@ -32,18 +39,26 @@ export default function AdminDashboard() {
   const fetchData = async () => {
     setLoading(true);
     try {
-      const [storesData, ordersData, productsData, couponsData] = await Promise.all([
+      const [storesData, ordersData, productsData, couponsData, settingsData] = await Promise.all([
         getAllStores(),
         getAllOrders(),
         getAllProducts(),
-        getCoupons()
+        getCoupons(),
+        getPlatformSettings()
       ]);
       setStores(storesData);
       setOrders(ordersData);
       setProducts(productsData);
       setCoupons(couponsData);
-    } catch (err) {
+      setPlatformSettings(settingsData);
+      setErrorType('none');
+    } catch (err: any) {
       console.error("Admin Fetch Error:", err);
+      if (err.message?.includes('index') || err.code?.includes('failed-precondition')) {
+        setErrorType('index');
+      } else {
+        setErrorType('other');
+      }
       toast.error('Error loading admin data');
     }
     setLoading(false);
@@ -84,6 +99,21 @@ export default function AdminDashboard() {
     }
   };
 
+  const handleUploadPreview = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    setUploading(true);
+    try {
+      const url = await uploadFile('platform', file);
+      await updatePlatformSettings({ dashboardPreview: url });
+      setPlatformSettings(prev => ({ ...prev, dashboardPreview: url }));
+      toast.success('Preview image updated!');
+    } catch (err) {
+      toast.error('Failed to upload image');
+    }
+    setUploading(false);
+  };
+
   if (loading) {
     return (
       <div className="flex flex-col items-center justify-center py-20 space-y-4">
@@ -113,6 +143,12 @@ export default function AdminDashboard() {
           <p className="text-xs md:text-sm font-medium text-[#a8908a] mt-1">Platform management overview</p>
         </div>
         <div className="flex gap-2 w-full sm:w-auto">
+          <button 
+            onClick={() => setActiveTab(activeTab === 'overview' ? 'settings' : 'overview')} 
+            className="btn-secondary flex-1 sm:flex-none flex items-center justify-center gap-2 px-4 py-3 text-xs"
+          >
+            {activeTab === 'overview' ? <><Settings2 size={16} /> Platform Settings</> : <><Layout size={16} /> Overview</>}
+          </button>
           <button onClick={() => setShowCouponModal(true)} className="btn-secondary flex-1 sm:flex-none flex items-center justify-center gap-2 px-4 py-3 text-xs">
             <Tag size={16} /> Coupons
           </button>
@@ -122,7 +158,9 @@ export default function AdminDashboard() {
         </div>
       </div>
 
-      {/* Stats Grid - 2 per line on mobile */}
+      {activeTab === 'overview' ? (
+        <>
+          {/* Stats Grid - 2 per line on mobile */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-6 mb-10">
         {[
           { label: 'Total Stores', value: stores.length, icon: Users, color: 'text-blue-400', bg: 'bg-blue-400/10' },
@@ -141,6 +179,26 @@ export default function AdminDashboard() {
           </div>
         ))}
       </div>
+
+      {errorType === 'index' && (
+        <div className="glass-card p-6 md:p-10 border-[#dc143c]/30 bg-[#dc143c]/5 mb-10 animate-in slide-in-from-top-4 duration-500">
+           <div className="flex flex-col md:flex-row items-center gap-6 text-center md:text-left">
+              <div className="w-16 h-16 rounded-3xl bg-[#dc143c]/20 flex items-center justify-center shrink-0">
+                 <Shield size={32} className="text-[#dc143c]" />
+              </div>
+              <div>
+                 <h2 className="text-xl font-black text-white mb-2">Setup Required: Firebase Indexes</h2>
+                 <p className="text-sm text-[#a8908a] font-medium leading-relaxed max-w-2xl">
+                    To show global stats (Total Stores, Orders, etc.), Firebase requires specific "Collection Group Indexes". 
+                    Please check your **Browser Console (F12)** — you will see a direct link from Firebase. Click it and click "Create" to fix this view.
+                 </p>
+              </div>
+              <button onClick={fetchData} className="btn-primary px-8 py-4 whitespace-nowrap">
+                 Retry Now
+              </button>
+           </div>
+        </div>
+      )}
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 md:gap-8">
         {/* Recent Stores */}
@@ -200,7 +258,52 @@ export default function AdminDashboard() {
             ))}
           </div>
         </div>
-      </div>
+      ) : (
+        <div className="max-w-2xl animate-in slide-in-from-right duration-500">
+           <div className="glass-card p-6 md:p-10">
+              <div className="flex items-center gap-4 mb-8">
+                 <div className="w-12 h-12 rounded-2xl bg-[#dc143c]/10 flex items-center justify-center">
+                    <ImageIcon size={24} className="text-[#dc143c]" />
+                 </div>
+                 <div>
+                    <h2 className="text-xl font-black text-white">Dashboard Preview</h2>
+                    <p className="text-xs text-[#a8908a] font-medium mt-1">This image will be shown on the landing page</p>
+                 </div>
+              </div>
+
+              <div className="space-y-8">
+                 <div className="relative aspect-video rounded-3xl overflow-hidden bg-white/5 border border-white/10 group">
+                    {platformSettings?.dashboardPreview ? (
+                      <img src={platformSettings.dashboardPreview} className="w-full h-full object-cover" />
+                    ) : (
+                      <div className="absolute inset-0 flex flex-col items-center justify-center text-[#a8908a]">
+                         <ImageIcon size={48} className="mb-4 opacity-20" />
+                         <p className="text-xs font-bold uppercase tracking-widest">No preview image</p>
+                      </div>
+                    )}
+                    <label className="absolute inset-0 bg-black/60 backdrop-blur-sm opacity-0 group-hover:opacity-100 transition-all flex flex-col items-center justify-center cursor-pointer">
+                       <Camera size={32} className="text-white mb-2" />
+                       <span className="text-xs font-black text-white uppercase tracking-widest">Change Photo</span>
+                       <input type="file" className="hidden" accept="image/*" onChange={handleUploadPreview} disabled={uploading} />
+                    </label>
+                    {uploading && (
+                      <div className="absolute inset-0 bg-black/40 backdrop-blur-md flex items-center justify-center">
+                         <Loader2 size={32} className="text-white animate-spin" />
+                      </div>
+                    )}
+                 </div>
+
+                 <div className="p-6 rounded-3xl bg-green-500/5 border border-green-500/10 flex items-start gap-4">
+                    <CheckCircle2 size={20} className="text-green-500 shrink-0 mt-1" />
+                    <div>
+                       <p className="text-sm font-bold text-white mb-1">Live Preview Enabled</p>
+                       <p className="text-xs text-[#a8908a] font-medium leading-relaxed">Your dashboard screenshot will appear in the "Platform Showcase" section of the landing page to attract new creators.</p>
+                    </div>
+                 </div>
+              </div>
+           </div>
+        </div>
+      )}
 
       {/* Coupon Modal - Full width on mobile */}
       {showCouponModal && (

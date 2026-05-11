@@ -4,6 +4,7 @@ import {
   collectionGroup,
   doc,
   setDoc,
+  getDoc,
   getDocs,
   deleteDoc,
   query,
@@ -61,6 +62,18 @@ export async function deleteCoupon(id: string) {
 export async function updateCoupon(id: string, data: Partial<CouponData>) {
   const couponRef = doc(db, 'coupons', id);
   await setDoc(couponRef, data, { merge: true });
+}
+
+export async function getPlatformSettings() {
+  const snap = await getDoc(doc(db, 'platform_settings', 'main'));
+  return snap.exists() ? snap.data() : null;
+}
+
+export async function updatePlatformSettings(data: any) {
+  await setDoc(doc(db, 'platform_settings', 'main'), {
+    ...data,
+    updatedAt: serverTimestamp()
+  }, { merge: true });
 }
 
 export async function validateCoupon(code: string) {

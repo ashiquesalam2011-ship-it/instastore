@@ -9,6 +9,7 @@ import {
   Eye, Monitor, Smartphone, Layers, Package
 } from 'lucide-react';
 import { useState, useEffect } from 'react';
+import { getPlatformSettings } from '@/lib/admin-operations';
 
 const features = [
   { icon: Globe, title: 'Store Link', desc: 'Professional link for your bio.' },
@@ -56,6 +57,16 @@ export default function LandingPage() {
   const [openFaq, setOpenFaq] = useState<number | null>(null);
   const [mobileMenu, setMobileMenu] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+
+  const [platformSettings, setPlatformSettings] = useState<any>(null);
+
+  useEffect(() => {
+    const fetchSettings = async () => {
+      const data = await getPlatformSettings();
+      setPlatformSettings(data);
+    };
+    fetchSettings();
+  }, []);
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 20);
@@ -188,7 +199,7 @@ export default function LandingPage() {
                  <div className="relative glass-card p-1.5 md:p-4 border-white/10 shadow-3xl overflow-hidden rounded-[1.5rem] md:rounded-[2.5rem]">
                     <div className="bg-[#0d0404] rounded-[1.2rem] md:rounded-[2rem] overflow-hidden border border-white/5 relative aspect-[16/10]">
                        <Image 
-                          src="/premium_saas_dashboard_mockup_1778509028504.png" 
+                          src={platformSettings?.dashboardPreview || "/premium_saas_dashboard_mockup_1778509028504.png"} 
                           alt="Dashboard Preview" 
                           fill 
                           className="object-cover"

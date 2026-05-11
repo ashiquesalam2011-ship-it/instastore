@@ -275,20 +275,20 @@ export default function BillingPage() {
         <div className="glass-card !p-4 md:!p-6 mb-10 relative overflow-hidden group">
           <div className="absolute top-0 right-0 w-32 h-32 bg-[#dc143c]/5 blur-3xl -mr-16 -mt-16 group-hover:bg-[#dc143c]/10 transition-colors" />
           <div className="flex flex-col sm:flex-row items-center justify-between gap-6 relative z-10">
-            <div className="flex flex-col sm:flex-row items-center gap-4 text-center sm:text-left">
-              <div className={`w-14 h-14 md:w-16 md:h-16 rounded-2xl flex items-center justify-center shadow-2xl ${getPlanColor()}`}>
+            <div className="flex flex-col sm:flex-row items-center gap-4 sm:gap-6 w-full sm:w-auto">
+              <div className={`w-14 h-14 sm:w-16 sm:h-16 rounded-2xl flex items-center justify-center shadow-2xl shrink-0 ${getPlanColor()}`}>
                 {getPlanIcon()}
               </div>
-              <div>
-                <div className="flex items-center justify-center sm:justify-start gap-2 mb-1">
-                  <h3 className="text-lg md:text-xl font-black tracking-tight">{getPlanName()}</h3>
+              <div className="flex flex-col items-center sm:items-start text-center sm:text-left min-w-0 flex-1">
+                <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2 mb-1.5 w-full">
+                  <h3 className="text-lg md:text-xl font-black tracking-tight truncate">{getPlanName()}</h3>
                   {currentPlan !== 'none' && (
-                    <span className="px-2 py-0.5 rounded-md bg-green-500/10 border border-green-500/20 text-[8px] text-green-400 font-bold uppercase tracking-wider">
+                    <span className="px-2 py-0.5 rounded-md bg-green-500/10 border border-green-500/20 text-[8px] text-green-400 font-bold uppercase tracking-wider shrink-0">
                       Active
                     </span>
                   )}
                 </div>
-                <p className="text-xs text-[#a8908a] font-medium">{getPlanDesc()}</p>
+                <p className="text-[10px] md:text-xs text-[#a8908a] font-medium leading-tight">{getPlanDesc()}</p>
               </div>
             </div>
             {currentPlan === 'none' && (
