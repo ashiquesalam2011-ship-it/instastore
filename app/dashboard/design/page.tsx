@@ -10,9 +10,13 @@ import {
 } from 'lucide-react';
 import toast from 'react-hot-toast';
 
-const fontOptions = [
-  'Inter', 'Outfit', 'Roboto', 'Poppins', 'Playfair Display',
-  'Nunito', 'Lato', 'Open Sans', 'Montserrat', 'Raleway',
+const fonts = [
+  { name: 'Outfit (Modern)', value: 'Outfit' },
+  { name: 'Playfair (Luxury Serif)', value: 'Playfair Display' },
+  { name: 'Cormorant (Elegant Serif)', value: 'Cormorant Garamond' },
+  { name: 'Inter (Clean)', value: 'Inter' },
+  { name: 'Montserrat (Classic)', value: 'Montserrat' },
+  { name: 'Manrope (Sophisticated)', value: 'Manrope' },
 ];
 
 interface ColorField {
@@ -175,14 +179,15 @@ export default function StoreDesignPage() {
             <div>
               <label className="block text-xs font-bold text-[#dc143c] mb-3 uppercase tracking-widest">Select Font</label>
               <div className="grid grid-cols-2 gap-3">
-                {fontOptions.map(font => (
+                {fonts.map(font => (
                   <button
-                    key={font}
-                    onClick={() => setStore(prev => prev ? { ...prev, fontFamily: font } as StoreData : null)}
-                    className={`p-3 rounded-xl border text-sm font-medium transition-all text-left ${store.fontFamily === font ? 'bg-[#dc143c]/10 border-[#dc143c] text-white' : 'bg-white/5 border-white/5 text-[#a8908a] hover:border-white/10'}`}
-                    style={{ fontFamily: font }}
+                    key={font.value}
+                    onClick={() => setStore(prev => prev ? { ...prev, fontFamily: font.value } as StoreData : null)}
+                    className={`p-4 rounded-2xl border text-sm font-black transition-all text-left flex flex-col gap-1 ${store.fontFamily === font.value ? 'bg-[#dc143c]/10 border-[#dc143c] text-white shadow-[0_0_20px_rgba(220,20,60,0.15)]' : 'bg-white/5 border-white/5 text-[#a8908a] hover:border-white/10'}`}
+                    style={{ fontFamily: font.value }}
                   >
-                    {font}
+                    <span className="text-xs opacity-40 uppercase tracking-tighter">{font.name.split(' (')[0]}</span>
+                    <span className="text-lg tracking-tight">{font.value}</span>
                   </button>
                 ))}
               </div>
@@ -224,75 +229,98 @@ export default function StoreDesignPage() {
 
         {/* ── Live Preview ── */}
         <div className="sticky top-12">
-          <div className="glass-card !p-0 overflow-hidden border-white/10">
+          <div className="glass-card !p-0 overflow-hidden border-white/10 shadow-2xl">
             <div className="p-4 border-b border-white/5 flex items-center justify-between bg-white/[0.02]">
               <div className="flex items-center gap-2">
                 <Eye size={16} className="text-[#dc143c]" />
-                <span className="text-xs font-bold text-white">Live Preview</span>
+                <span className="text-xs font-black uppercase tracking-widest text-white">Live Preview</span>
               </div>
-              <div className="flex gap-1">
-                <div className="w-2 h-2 rounded-full bg-red-500/20" />
-                <div className="w-2 h-2 rounded-full bg-amber-500/20" />
-                <div className="w-2 h-2 rounded-full bg-green-500/20" />
+              <div className="flex gap-1.5">
+                <div className="w-2.5 h-2.5 rounded-full bg-red-500/20" />
+                <div className="w-2.5 h-2.5 rounded-full bg-amber-500/20" />
+                <div className="w-2.5 h-2.5 rounded-full bg-green-500/20" />
               </div>
             </div>
 
             <div
-              className="relative aspect-[9/16] max-h-[700px] overflow-y-auto no-scrollbar transition-all duration-500"
+              className="relative aspect-[9/16] max-h-[750px] overflow-y-auto no-scrollbar transition-all duration-700"
               style={{
                 backgroundColor: store.backgroundColor,
                 fontFamily: store.fontFamily,
-                color: store.backgroundColor === '#ffffff' || store.backgroundColor?.startsWith('#f') ? '#0d0404' : '#ffffff',
+                color: getContrastColor(store.backgroundColor || '#000000'),
               }}
             >
               {/* Preview Content */}
-              <div className="relative pt-8 px-5 pb-16">
-                 {/* Header */}
-                 <div className="flex flex-col items-center text-center mb-8">
-                    <div className="w-16 h-16 rounded-2xl bg-white/[0.05] border border-white/10 flex items-center justify-center mb-4">
-                      {store.logo ? (
-                        <img src={store.logo} alt="" className="w-full h-full rounded-2xl object-cover" />
-                      ) : (
-                        <ShoppingBag size={24} />
-                      )}
+              <div className="relative">
+                 {/* Navigation Preview */}
+                 <div className="sticky top-0 z-10 px-4 py-4 flex items-center justify-between backdrop-blur-3xl bg-white/[0.03] border-b border-white/5">
+                    <div className="flex items-center gap-2">
+                       <div className="w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center">
+                          {store.logo ? <img src={store.logo} className="w-full h-full rounded-lg object-cover" /> : <ShoppingBag size={14} />}
+                       </div>
+                       <span className="text-[10px] font-black tracking-tighter truncate max-w-[80px]">{store.name || 'Store'}</span>
                     </div>
-                    <h3 className="text-2xl font-bold tracking-tight mb-1">{store.name || 'Store Name'}</h3>
-                    <p className="text-[10px] font-medium opacity-40 uppercase tracking-widest">{store.tagline || 'Tagline goes here'}</p>
+                    <div className="flex gap-2">
+                       <div className="w-7 h-7 rounded-lg bg-white/5 flex items-center justify-center"><Share2 size={12} /></div>
+                       <div className="w-7 h-7 rounded-lg bg-white/5 flex items-center justify-center"><ShoppingBag size={12} /></div>
+                    </div>
                  </div>
 
-                 {/* Banner */}
-                 {store.showBanner && (
-                   <div className="aspect-[16/9] rounded-2xl bg-gradient-to-br mb-8 relative overflow-hidden"
-                    style={{ background: `linear-gradient(135deg, ${store.primaryColor}30, ${store.secondaryColor}30)` }}>
-                      <div className="absolute inset-0 flex items-center justify-center text-[10px] font-bold uppercase tracking-widest opacity-20">Banner Image</div>
-                   </div>
-                 )}
-
-                 {/* Products */}
-                 <div className="space-y-4">
-                    <div className="flex items-center justify-between">
-                       <span className="text-base font-bold">New Arrivals</span>
+                 <div className="p-5">
+                    {/* Hero Preview */}
+                    <div className="relative h-48 rounded-[2.5rem] overflow-hidden mb-12 flex items-center justify-center text-center px-4">
+                       <div className="absolute inset-0 opacity-40" style={{ 
+                          background: `radial-gradient(circle at 20% 30%, ${store.primaryColor}40 0%, transparent 50%), radial-gradient(circle at 80% 70%, ${store.secondaryColor}40 0%, transparent 50%)` 
+                       }} />
+                       <div className="relative">
+                          <p className="text-[6px] font-black uppercase tracking-[0.4em] opacity-40 mb-2">Exclusive</p>
+                          <h4 className="text-3xl font-black tracking-tighter leading-none mb-3">{store.name || 'The Collection'}</h4>
+                          <p className="text-[8px] font-medium opacity-40 max-w-[150px] mx-auto leading-relaxed">Elevating your digital lifestyle with curated artifacts.</p>
+                       </div>
                     </div>
-                    <div className="grid grid-cols-2 gap-3">
-                       {[1, 2, 3, 4].map(i => (
-                         <div key={i} className="space-y-2">
-                            <div className="aspect-square rounded-xl bg-white/[0.05] border border-white/5 flex items-center justify-center">
-                               <ShoppingBag size={20} className="opacity-10" />
+
+                    {/* Products Grid Preview */}
+                    <div className="space-y-6">
+                       <div className="flex items-end justify-between">
+                          <h4 className="text-lg font-black tracking-tighter leading-none">Curated <br /> Pieces</h4>
+                          <Sparkles size={14} className="opacity-20" />
+                       </div>
+                       <div className="grid grid-cols-2 gap-6">
+                          {[1, 2, 3, 4].map(i => (
+                            <div key={i} className="group">
+                               <div className="aspect-[4/5] rounded-[1.5rem] bg-white/[0.03] border border-white/5 mb-3 relative overflow-hidden">
+                                  <div className="absolute inset-0 flex items-center justify-center">
+                                     <ImageIcon size={24} className="opacity-5" />
+                                  </div>
+                                  <div className="absolute inset-x-2 bottom-2 p-2 rounded-xl glass border border-white/5 opacity-0 group-hover:opacity-100 transition-all">
+                                     <div className="w-full h-4 rounded-lg flex items-center justify-center" style={{ backgroundColor: store.buttonColor }}>
+                                        <ArrowRight size={10} style={{ color: getContrastColor(store.buttonColor || '#000000') }} />
+                                     </div>
+                                  </div>
+                               </div>
+                               <div className="px-1">
+                                  <div className="h-2 w-2/3 rounded-full bg-white/10 mb-2" />
+                                  <div className="h-3 w-1/3 rounded-full" style={{ backgroundColor: store.primaryColor }} />
+                               </div>
                             </div>
-                            <div>
-                               <div className="h-2 w-2/3 rounded-full bg-white/10 mb-1.5" />
-                               <div className="h-3 w-1/3 rounded-full mb-3" style={{ backgroundColor: store.primaryColor }} />
-                               <div className="w-full h-8 rounded-lg" style={{ backgroundColor: store.buttonColor }} />
-                            </div>
-                         </div>
-                       ))}
+                          ))}
+                       </div>
+                    </div>
+
+                    {/* Footer Preview */}
+                    <div className="mt-16 pt-10 border-t border-white/5 text-center">
+                       <div className="flex items-center justify-center gap-2 mb-6">
+                          <div className="w-6 h-6 rounded-lg bg-white/10" />
+                          <span className="text-[8px] font-black tracking-tighter">INSTANT STORE</span>
+                       </div>
+                       <p className="text-[6px] font-black opacity-20 uppercase tracking-[0.3em]">All Rights Reserved © 2026</p>
                     </div>
                  </div>
               </div>
 
-              {/* Floating Button */}
+              {/* Floating Button Preview */}
               {store.showWhatsappButton && (
-                <div className="fixed bottom-6 right-6 w-12 h-12 rounded-full bg-[#25D366] flex items-center justify-center shadow-lg">
+                <div className="fixed bottom-6 right-6 w-12 h-12 rounded-full bg-[#25D366] flex items-center justify-center shadow-xl">
                   <MessageCircle size={20} className="text-white" />
                 </div>
               )}
