@@ -33,6 +33,7 @@ export default function AdminDashboard() {
   const [uploading, setUploading] = useState(false);
   const [activeTab, setActiveTab] = useState<'overview' | 'settings'>('overview');
   const [errorType, setErrorType] = useState<'none' | 'index' | 'auth' | 'other'>('none');
+  const [fetchErrors, setFetchErrors] = useState<string[]>([]);
 
   useEffect(() => {
     if (isAdmin) {
@@ -42,28 +43,64 @@ export default function AdminDashboard() {
 
   const fetchData = async () => {
     setLoading(true);
+    setFetchErrors([]);
+    let storesData = [];
+    let ordersData = [];
+    let productsData = [];
+    let couponsData = [];
+    let settingsData = { dashboardPreview: null };
+
     try {
-      const [storesData, ordersData, productsData, couponsData, settingsData] = await Promise.all([
-        getAllStores(),
-        getAllOrders(),
-        getAllProducts(),
-        getCoupons(),
-        getPlatformSettings()
-      ]);
-      setStores(storesData);
-      setOrders(ordersData);
-      setProducts(productsData);
-      setCoupons(couponsData);
-      setPlatformSettings(settingsData);
+      try {
+        storesData = await getAllStores();
+        setStores(storesData);
+      } catch (e: any) { 
+        console.error("Stores Fetch Fail:", e); 
+        setFetchErrors(prev => [...prev, `Stores: ${e.message || 'Unknown error'}`]);
+      }
+
+      try {
+        ordersData = await getAllOrders();
+        setOrders(ordersData);
+      } catch (e: any) { 
+        console.error("Orders Fetch Fail:", e); 
+        setFetchErrors(prev => [...prev, `Orders: ${e.message || 'Unknown error'}`]);
+      }
+
+      try {
+        productsData = await getAllProducts();
+        setProducts(productsData);
+      } catch (e: any) { 
+        console.error("Products Fetch Fail:", e); 
+        setFetchErrors(prev => [...prev, `Products: ${e.message || 'Unknown error'}`]);
+      }
+
+      try {
+        couponsData = await getCoupons();
+        setCoupons(couponsData);
+      } catch (e: any) { 
+        console.error("Coupons Fetch Fail:", e); 
+        setFetchErrors(prev => [...prev, `Coupons: ${e.message || 'Unknown error'}`]);
+      }
+
+      try {
+        const rawSettings: any = await getPlatformSettings();
+        settingsData = rawSettings;
+        setPlatformSettings(settingsData);
+      } catch (e: any) { 
+        console.error("Settings Fetch Fail:", e); 
+        setFetchErrors(prev => [...prev, `Settings: ${e.message || 'Unknown error'}`]);
+      }
+
       setErrorType('none');
     } catch (err: any) {
-      console.error("Admin Fetch Error:", err);
+      console.error("Admin Global Error:", err);
       if (err.message?.includes('index') || err.code?.includes('failed-precondition')) {
         setErrorType('index');
       } else {
         setErrorType('other');
+        toast.error('Partial error loading admin data');
       }
-      toast.error('Error loading admin data');
     }
     setLoading(false);
   };
@@ -183,18 +220,28 @@ export default function AdminDashboard() {
                 ))}
               </div>
 
-              {errorType === 'index' && (
+              {(errorType === 'index' || fetchErrors.length > 0) && (
                 <div className="glass-card p-6 md:p-10 border-[#dc143c]/30 bg-[#dc143c]/5 animate-in slide-in-from-top-4 duration-500">
                    <div className="flex flex-col md:flex-row items-center gap-6 text-center md:text-left">
                       <div className="w-16 h-16 rounded-3xl bg-[#dc143c]/20 flex items-center justify-center shrink-0">
                          <Shield size={32} className="text-[#dc143c]" />
                       </div>
-                      <div>
-                         <h2 className="text-xl font-black text-white mb-2">Setup Required: Firebase Indexes</h2>
+                      <div className="flex-1">
+                         <h2 className="text-xl font-black text-white mb-2">
+                           {errorType === 'index' ? 'Setup Required: Firebase Indexes' : 'Platform Synchronization Issues'}
+                         </h2>
                          <p className="text-sm text-[#a8908a] font-medium leading-relaxed max-w-2xl">
-                            To show global stats (Total Stores, Orders, etc.), Firebase requires specific "Collection Group Indexes". 
-                            Please check your **Browser Console (F12)** — you will see a direct link from Firebase. Click it and click "Create" to fix this view.
+                            {errorType === 'index' 
+                              ? 'To show global stats, Firebase requires specific "Collection Group Indexes". Click the link in your Browser Console (F12) to fix this.'
+                              : 'We encountered issues fetching some platform data. This is usually due to database permissions or missing configuration.'}
                          </p>
+                         {fetchErrors.length > 0 && (
+                          <div className="mt-4 p-4 rounded-xl bg-black/20 space-y-1">
+                            {fetchErrors.map((err, i) => (
+                              <p key={i} className="text-[10px] font-mono text-[#dc143c] opacity-80">▸ {err}</p>
+                            ))}
+                          </div>
+                        )}
                       </div>
                       <button onClick={fetchData} className="btn-primary px-8 py-4 whitespace-nowrap">
                          Retry Now

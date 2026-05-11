@@ -89,8 +89,12 @@ export async function updateCoupon(id: string, data: Partial<CouponData>) {
 }
 
 export async function getPlatformSettings() {
-  const snap = await getDoc(doc(db, 'platform_settings', 'main'));
-  return snap.exists() ? snap.data() : null;
+  const docRef = doc(db, 'platform_settings', 'global');
+  const snap = await getDoc(docRef);
+  if (!snap.exists()) {
+    return { dashboardPreview: null };
+  }
+  return snap.data();
 }
 
 export async function updatePlatformSettings(data: any) {
