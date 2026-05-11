@@ -240,28 +240,28 @@ export default function BillingPage() {
       <Script src="https://checkout.razorpay.com/v1/checkout.js" strategy="afterInteractive" />
 
       <div>
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
+        <div className="flex flex-col gap-6 mb-10">
           <div>
-            <h1 className="text-2xl sm:text-3xl font-bold">Billing</h1>
-            <p className="text-zinc-400 text-sm mt-1">Manage your subscription and plan</p>
+            <h1 className="text-2xl sm:text-3xl font-black text-white tracking-tight">Billing</h1>
+            <p className="text-[#a8908a] text-[10px] md:text-sm font-medium mt-1 uppercase tracking-widest">Subscription & Credits</p>
           </div>
           
-          {/* Term Selector */}
-          <div className="w-full sm:w-auto flex items-center gap-1 bg-zinc-900 p-1 rounded-2xl border border-white/5 overflow-x-auto no-scrollbar scroll-smooth">
+          {/* Term Selector - Horizontal scroll on mobile */}
+          <div className="w-full flex items-center gap-1 bg-white/5 p-1 rounded-2xl border border-white/5 overflow-x-auto no-scrollbar scroll-smooth">
             {terms.map((term) => (
               <button
                 key={term.value}
                 onClick={() => setSelectedTerm(term)}
-                className={`px-4 py-2.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all flex items-center flex-col sm:flex-row gap-0.5 sm:gap-1.5 ${
+                className={`px-4 py-3 rounded-xl text-[10px] font-black whitespace-nowrap transition-all flex items-center gap-2 ${
                   selectedTerm.value === term.value 
-                    ? 'bg-indigo-600 text-white shadow-lg shadow-indigo-500/20' 
-                    : 'text-zinc-500 hover:text-white hover:bg-white/5'
+                    ? 'bg-[#dc143c] text-white shadow-lg shadow-crimson-900/20' 
+                    : 'text-[#a8908a] hover:text-white hover:bg-white/5'
                 }`}
               >
                 <span>{term.label}</span>
                 {term.discount > 0 && (
-                  <span className={`text-[9px] font-black uppercase px-1.5 py-0.5 rounded-md ${
-                    selectedTerm.value === term.value ? 'bg-white/20 text-white' : 'bg-indigo-500/10 text-indigo-400'
+                  <span className={`text-[8px] font-black uppercase px-1.5 py-0.5 rounded-md ${
+                    selectedTerm.value === term.value ? 'bg-white/20 text-white' : 'bg-[#dc143c]/20 text-[#dc143c]'
                   }`}>
                     -{term.discount}%
                   </span>
@@ -272,29 +272,29 @@ export default function BillingPage() {
         </div>
 
         {/* Current Plan Card */}
-        <div className="glass-card p-5 sm:p-6 mb-8 relative overflow-hidden group">
-          <div className="absolute top-0 right-0 w-32 h-32 bg-indigo-600/5 blur-3xl -mr-16 -mt-16 group-hover:bg-indigo-600/10 transition-colors" />
-          <div className="flex flex-col sm:flex-row items-center sm:items-center justify-between gap-6 relative z-10">
+        <div className="glass-card !p-4 md:!p-6 mb-10 relative overflow-hidden group">
+          <div className="absolute top-0 right-0 w-32 h-32 bg-[#dc143c]/5 blur-3xl -mr-16 -mt-16 group-hover:bg-[#dc143c]/10 transition-colors" />
+          <div className="flex flex-col sm:flex-row items-center justify-between gap-6 relative z-10">
             <div className="flex flex-col sm:flex-row items-center gap-4 text-center sm:text-left">
-              <div className={`w-16 h-16 rounded-2xl flex items-center justify-center shadow-2xl ${getPlanColor()}`}>
+              <div className={`w-14 h-14 md:w-16 md:h-16 rounded-2xl flex items-center justify-center shadow-2xl ${getPlanColor()}`}>
                 {getPlanIcon()}
               </div>
               <div>
                 <div className="flex items-center justify-center sm:justify-start gap-2 mb-1">
-                  <h3 className="text-xl font-black tracking-tight">{getPlanName()}</h3>
+                  <h3 className="text-lg md:text-xl font-black tracking-tight">{getPlanName()}</h3>
                   {currentPlan !== 'none' && (
-                    <span className="px-2 py-0.5 rounded-md bg-green-500/10 border border-green-500/20 text-[10px] text-green-400 font-bold uppercase tracking-wider">
+                    <span className="px-2 py-0.5 rounded-md bg-green-500/10 border border-green-500/20 text-[8px] text-green-400 font-bold uppercase tracking-wider">
                       Active
                     </span>
                   )}
                 </div>
-                <p className="text-sm text-zinc-400 font-medium">{getPlanDesc()}</p>
+                <p className="text-xs text-[#a8908a] font-medium">{getPlanDesc()}</p>
               </div>
             </div>
             {currentPlan === 'none' && (
-              <div className="px-5 py-2.5 rounded-2xl bg-amber-500/10 border border-amber-500/20 flex items-center gap-3">
-                <div className="w-2 h-2 rounded-full bg-amber-500 animate-pulse" />
-                <span className="text-xs text-amber-500 font-bold uppercase tracking-widest">Setup Required</span>
+              <div className="px-4 py-2 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center gap-2">
+                <div className="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse" />
+                <span className="text-[10px] text-amber-500 font-bold uppercase tracking-widest">Setup Required</span>
               </div>
             )}
           </div>

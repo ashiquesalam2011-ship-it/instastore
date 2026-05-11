@@ -7,7 +7,8 @@ import { getStoreBySlug, getProducts, StoreData, ProductData, createOrder } from
 import Image from 'next/image';
 import {
   ShoppingBag, MessageCircle, X, Star, ChevronLeft, ChevronRight,
-  Phone, Mail, MapPin, Heart, Share2, ExternalLink, Loader2, Sparkles, ShoppingCart
+  Phone, Mail, MapPin, Heart, Share2, ExternalLink, Loader2, Sparkles, ShoppingCart,
+  ArrowRight, CreditCard
 } from 'lucide-react';
 import toast, { Toaster } from 'react-hot-toast';
 
@@ -22,6 +23,7 @@ export default function StorefrontPage() {
   const [showCheckout, setShowCheckout] = useState(false);
   const [checkoutProduct, setCheckoutProduct] = useState<ProductData | null>(null);
   const [checkoutForm, setCheckoutForm] = useState({ name: '', phone: '', address: '' });
+  const [checkoutStep, setCheckoutStep] = useState(1);
   const [submitting, setSubmitting] = useState(false);
   const [ownerPlan, setOwnerPlan] = useState('none');
 
@@ -539,67 +541,98 @@ export default function StorefrontPage() {
                 </div>
             </div>
 
-            <div className="space-y-5">
-              <div>
-                <input
-                  type="text"
-                  value={checkoutForm.name}
-                  onChange={(e) => setCheckoutForm(prev => ({ ...prev, name: e.target.value }))}
-                  placeholder="Full Name"
-                  className="w-full px-6 py-4 rounded-2xl glass border border-white/10 text-sm font-bold outline-none focus:border-white/30 transition-all"
-                  style={{ color: textColor }}
-                />
-              </div>
-              <div>
-                <input
-                  type="tel"
-                  value={checkoutForm.phone}
-                  onChange={(e) => setCheckoutForm(prev => ({ ...prev, phone: e.target.value }))}
-                  placeholder="Phone Number"
-                  className="w-full px-6 py-4 rounded-2xl glass border border-white/10 text-sm font-bold outline-none focus:border-white/30 transition-all"
-                  style={{ color: textColor }}
-                />
-              </div>
-              <div>
-                <textarea
-                  value={checkoutForm.address}
-                  onChange={(e) => setCheckoutForm(prev => ({ ...prev, address: e.target.value }))}
-                  placeholder="Delivery Address"
-                  rows={3}
-                  className="w-full px-6 py-4 rounded-2xl glass border border-white/10 text-sm font-bold outline-none focus:border-white/30 transition-all resize-none"
-                  style={{ color: textColor }}
-                />
-              </div>
-
-              {store.upiId && (
-                <div className="p-6 rounded-3xl glass border border-white/10 text-center mb-4">
-                  <p className="text-xs font-black uppercase tracking-widest opacity-40 mb-4">Pay securely via UPI</p>
-                  <div className="w-40 h-40 rounded-3xl bg-white p-3 mx-auto mb-4 shadow-xl">
-                    <img
-                      src={`https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=upi://pay?pa=${store.upiId}&pn=${encodeURIComponent(store.name)}&am=${checkoutProduct.discountPrice || checkoutProduct.price}`}
-                      alt="UPI QR"
-                      className="w-full h-full"
+            <div className="space-y-6">
+              {checkoutStep === 1 ? (
+                <div className="space-y-5 animate-in fade-in slide-in-from-right duration-500">
+                  <div>
+                    <input
+                      type="text"
+                      value={checkoutForm.name}
+                      onChange={(e) => setCheckoutForm(prev => ({ ...prev, name: e.target.value }))}
+                      placeholder="Full Name"
+                      className="w-full px-6 py-4 rounded-2xl glass border border-white/10 text-sm font-bold outline-none focus:border-white/30 transition-all"
+                      style={{ color: textColor }}
                     />
                   </div>
-                  <p className="text-xs font-bold opacity-60">Scan to complete payment of ₹{checkoutProduct.discountPrice || checkoutProduct.price}</p>
+                  <div>
+                    <input
+                      type="tel"
+                      value={checkoutForm.phone}
+                      onChange={(e) => setCheckoutForm(prev => ({ ...prev, phone: e.target.value }))}
+                      placeholder="Phone Number"
+                      className="w-full px-6 py-4 rounded-2xl glass border border-white/10 text-sm font-bold outline-none focus:border-white/30 transition-all"
+                      style={{ color: textColor }}
+                    />
+                  </div>
+                  <div>
+                    <textarea
+                      value={checkoutForm.address}
+                      onChange={(e) => setCheckoutForm(prev => ({ ...prev, address: e.target.value }))}
+                      placeholder="Delivery Address"
+                      rows={3}
+                      className="w-full px-6 py-4 rounded-2xl glass border border-white/10 text-sm font-bold outline-none focus:border-white/30 transition-all resize-none"
+                      style={{ color: textColor }}
+                    />
+                  </div>
+                  <button
+                    onClick={() => {
+                      if (!checkoutForm.name || !checkoutForm.phone || !checkoutForm.address) {
+                        toast.error('Please fill all details');
+                        return;
+                      }
+                      setCheckoutStep(2);
+                    }}
+                    className="w-full py-5 rounded-[1.5rem] font-black text-white flex items-center justify-center gap-3 transition-all hover:scale-[1.02] active:scale-95 shadow-2xl"
+                    style={{ backgroundColor: buttonColor, boxShadow: `0 10px 40px ${buttonColor}40` }}
+                  >
+                    Proceed to Payment <ArrowRight size={18} />
+                  </button>
+                </div>
+              ) : (
+                <div className="space-y-6 animate-in fade-in slide-in-from-left duration-500">
+                  {store.upiId && (
+                    <div className="space-y-6">
+                      <div className="flex flex-col gap-3">
+                         {/* Mobile UPI Deep Link */}
+                         <a 
+                            href={`upi://pay?pa=${store.upiId}&pn=${encodeURIComponent(store.name)}&am=${checkoutProduct.discountPrice || checkoutProduct.price}&cu=INR`}
+                            className="md:hidden w-full py-5 rounded-2xl bg-indigo-600 text-white font-black text-sm flex items-center justify-center gap-3 shadow-xl active:scale-95 transition-all"
+                         >
+                            <CreditCard size={20} />
+                            Pay via UPI App
+                         </a>
+                         <p className="text-[10px] font-black text-center uppercase tracking-widest opacity-40">Or scan QR code</p>
+                         
+                         <div className="w-40 h-40 rounded-3xl bg-white p-3 mx-auto shadow-2xl">
+                           <img
+                             src={`https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=upi://pay?pa=${store.upiId}&pn=${encodeURIComponent(store.name)}&am=${checkoutProduct.discountPrice || checkoutProduct.price}`}
+                             alt="UPI QR"
+                             className="w-full h-full"
+                           />
+                         </div>
+                      </div>
+                      
+                      <div className="p-4 rounded-2xl bg-white/5 border border-white/5 text-center">
+                         <p className="text-xs font-bold opacity-60">Once payment is complete, click below to place your order.</p>
+                      </div>
+                    </div>
+                  )}
+
+                  <div className="flex flex-col gap-3">
+                    <button
+                      onClick={handleCheckout}
+                      className="w-full py-5 rounded-[1.5rem] font-black text-white flex items-center justify-center gap-3 transition-all hover:scale-[1.02] active:scale-95 shadow-2xl"
+                      style={{ backgroundColor: buttonColor, boxShadow: `0 10px 40px ${buttonColor}40` }}
+                      disabled={submitting}
+                    >
+                      {submitting ? <Loader2 size={24} className="animate-spin" /> : <>Complete Order <ShoppingBag size={18} /></>}
+                    </button>
+                    <button onClick={() => setCheckoutStep(1)} className="text-xs font-bold opacity-40 hover:opacity-100 transition-opacity">
+                       ← Back to details
+                    </button>
+                  </div>
                 </div>
               )}
-
-              <button
-                onClick={handleCheckout}
-                className="w-full py-5 rounded-[1.5rem] font-black text-white flex items-center justify-center gap-3 transition-all hover:scale-[1.02] active:scale-95 shadow-2xl"
-                style={{ backgroundColor: buttonColor, boxShadow: `0 10px 40px ${buttonColor}40` }}
-                disabled={submitting}
-              >
-                {submitting ? (
-                  <Loader2 size={24} className="animate-spin" />
-                ) : (
-                  <>
-                    <ExternalLink size={20} />
-                    Place Order Now
-                  </>
-                )}
-              </button>
             </div>
           </div>
         </div>

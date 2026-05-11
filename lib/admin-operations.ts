@@ -1,6 +1,7 @@
 import { db } from './firebase';
 import {
   collection,
+  collectionGroup,
   doc,
   setDoc,
   getDocs,
@@ -25,12 +26,12 @@ export async function getAllStores() {
 }
 
 export async function getAllOrders() {
-  const snap = await getDocs(collection(db, 'orders'));
+  const snap = await getDocs(collectionGroup(db, 'orders'));
   return snap.docs.map(doc => ({ id: doc.id, ...doc.data() }));
 }
 
 export async function getAllProducts() {
-  const snap = await getDocs(collection(db, 'products'));
+  const snap = await getDocs(collectionGroup(db, 'products'));
   return snap.docs.map(doc => ({ id: doc.id, ...doc.data() }));
 }
 
