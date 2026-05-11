@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { useParams } from 'next/navigation';
 import { getStoreBySlug, getProducts, StoreData, ProductData, createOrder } from '@/lib/store-operations';
@@ -597,14 +598,6 @@ export default function StorefrontPage() {
                   </>
                 )}
               </button>
-            </div>
-          </div>
-        </div>
-      )}
-    </div>
-  );
-}
-      </button>
             </div>
           </div>
         </div>

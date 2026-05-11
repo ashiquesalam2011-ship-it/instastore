@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { useAuth } from '@/lib/auth-context';
 import {
   Crown, Check, ArrowRight, Sparkles, Zap, Shield,
-  TrendingUp, X, Loader2, CreditCard
+  TrendingUp, X, Loader2, CreditCard, Tag
 } from 'lucide-react';
 import { db } from '@/lib/firebase';
 import { doc, updateDoc } from 'firebase/firestore';

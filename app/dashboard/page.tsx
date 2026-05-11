@@ -5,7 +5,7 @@ import { useEffect, useState } from 'react';
 import { getStore, getProducts, getOrders, StoreData } from '@/lib/store-operations';
 import {
   Package, ClipboardList, Link2, Crown, ExternalLink, Copy,
-  TrendingUp, ArrowRight, Store, Sparkles, Rocket
+  TrendingUp, ArrowRight, Store, Sparkles, Rocket, Palette
 } from 'lucide-react';
 import Link from 'next/link';
 import toast from 'react-hot-toast';
