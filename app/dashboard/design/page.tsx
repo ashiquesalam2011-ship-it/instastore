@@ -11,12 +11,12 @@ import {
 import toast from 'react-hot-toast';
 
 const fonts = [
-  { name: 'Outfit (Modern)', value: 'Outfit' },
-  { name: 'Playfair (Luxury Serif)', value: 'Playfair Display' },
-  { name: 'Cormorant (Elegant Serif)', value: 'Cormorant Garamond' },
-  { name: 'Inter (Clean)', value: 'Inter' },
-  { name: 'Montserrat (Classic)', value: 'Montserrat' },
-  { name: 'Manrope (Sophisticated)', value: 'Manrope' },
+  { name: 'Outfit (Modern & Bold)', value: 'Outfit' },
+  { name: 'Playfair (Luxury Editorial)', value: 'Playfair Display' },
+  { name: 'Cormorant (High-End Serif)', value: 'Cormorant Garamond' },
+  { name: 'Montserrat (Classic Premium)', value: 'Montserrat' },
+  { name: 'Manrope (Modern Minimalist)', value: 'Manrope' },
+  { name: 'Inter (System Clean)', value: 'Inter' },
 ];
 
 interface ColorField {
@@ -273,9 +273,13 @@ export default function StoreDesignPage() {
                           background: `radial-gradient(circle at 20% 30%, ${store.primaryColor}40 0%, transparent 50%), radial-gradient(circle at 80% 70%, ${store.secondaryColor}40 0%, transparent 50%)` 
                        }} />
                        <div className="relative">
-                          <p className="text-[6px] font-black uppercase tracking-[0.4em] opacity-40 mb-2">Exclusive</p>
-                          <h4 className="text-3xl font-black tracking-tighter leading-none mb-3">{store.name || 'The Collection'}</h4>
-                          <p className="text-[8px] font-medium opacity-40 max-w-[150px] mx-auto leading-relaxed">Elevating your digital lifestyle with curated artifacts.</p>
+                          <p className="text-[6px] font-black uppercase tracking-[0.4em] opacity-40 mb-2">Curated Intelligence</p>
+                          <h4 className="text-3xl font-black tracking-tighter leading-[0.8] mb-3 uppercase" style={{ 
+                            background: `linear-gradient(to bottom right, #fff, ${store.primaryColor}80)`,
+                            WebkitBackgroundClip: 'text',
+                            WebkitTextFillColor: 'transparent'
+                          }}>{store.name || 'The Collection'}</h4>
+                          <p className="text-[8px] font-medium opacity-40 max-w-[150px] mx-auto leading-relaxed">Redefining digital commerce through curated aesthetics.</p>
                        </div>
                     </div>
 
