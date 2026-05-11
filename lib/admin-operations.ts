@@ -44,9 +44,12 @@ export async function addCoupon(data: Partial<CouponData>) {
   const couponData = {
     ...data,
     id: couponRef.id,
-    createdAt: serverTimestamp(),
+    createdAt: new Date(), // Local date for immediate UI update
   };
-  await setDoc(couponRef, couponData);
+  await setDoc(couponRef, {
+    ...couponData,
+    createdAt: serverTimestamp(), // Server date for database consistency
+  });
   return couponData as CouponData;
 }
 

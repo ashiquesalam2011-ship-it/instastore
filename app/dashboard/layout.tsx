@@ -29,6 +29,17 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
   const [profileOpen, setProfileOpen] = useState(false);
 
   useEffect(() => {
+    if (sidebarOpen) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = 'unset';
+    }
+    return () => {
+      document.body.style.overflow = 'unset';
+    };
+  }, [sidebarOpen]);
+
+  useEffect(() => {
     if (!loading && !user) {
       router.push('/login');
     }
@@ -63,7 +74,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
       <div className="bg-mesh opacity-60" />
 
       {/* ── Sidebar (Desktop) ── */}
-      <aside className="sidebar-desktop fixed left-0 top-0 bottom-0 w-72 bg-[#1a0505]/60 backdrop-blur-3xl border-r border-white/5 flex flex-col z-40">
+      <aside className="hidden md:flex fixed left-0 top-0 bottom-0 w-72 bg-[#1a0505]/60 backdrop-blur-3xl border-r border-white/5 flex-col z-40">
         {/* Logo */}
         <div className="p-8 pb-12">
           <Link href="/" className="flex items-center gap-3 group">
@@ -127,7 +138,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
       </aside>
 
       {/* ── Mobile Header ── */}
-      <div className="md:hidden fixed top-0 left-0 right-0 h-16 bg-[#0d0404]/80 backdrop-blur-xl border-b border-white/5 flex items-center justify-between px-6 z-50">
+      <div className="md:hidden fixed top-0 left-0 right-0 h-16 bg-[#0d0404]/80 backdrop-blur-xl border-b border-white/5 flex items-center justify-between px-6 z-[90]">
           <Link href="/" className="flex items-center gap-3">
              <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-[#dc143c] to-[#a00020] flex items-center justify-center shadow-lg shadow-crimson-900/30">
                 <Rocket size={18} className="text-white" />
@@ -142,8 +153,8 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
       {/* ── Mobile Sidebar Overlay ── */}
       {sidebarOpen && (
         <>
-          <div className="md:hidden fixed inset-0 bg-black/90 backdrop-blur-sm z-40" onClick={() => setSidebarOpen(false)} />
-          <aside className="md:hidden fixed left-0 top-0 bottom-0 w-[85%] bg-[#0d0404] z-50 flex flex-col animate-in slide-in-from-left duration-500 border-r border-[#dc143c]/10">
+          <div className="md:hidden fixed inset-0 bg-black/90 backdrop-blur-sm z-[100]" onClick={() => setSidebarOpen(false)} />
+          <aside className="md:hidden fixed left-0 top-0 bottom-0 w-[85%] bg-[#0d0404] z-[101] flex flex-col animate-in slide-in-from-left duration-500 border-r border-[#dc143c]/10">
             <div className="p-8 pb-10 flex items-center justify-between">
               <Link href="/" className="flex items-center gap-3">
                 <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#dc143c] to-[#a00020] flex items-center justify-center shadow-lg shadow-crimson-900/30">

@@ -5,7 +5,8 @@ import Image from 'next/image';
 import {
   Zap, MessageCircle, CreditCard, Palette, ShoppingBag, ArrowRight,
   Check, ChevronDown, ChevronUp, Globe, BarChart3, Shield,
-  Star, Menu, X, Sparkles, Rocket, Users, TrendingUp
+  Star, Menu, X, Sparkles, Rocket, Users, TrendingUp, LayoutDashboard,
+  Eye, Monitor, Smartphone, Layers, Package
 } from 'lucide-react';
 import { useState, useEffect } from 'react';
 
@@ -64,7 +65,7 @@ export default function LandingPage() {
   }, []);
 
   return (
-    <div className="min-h-screen selection:bg-[#dc143c]/30 selection:text-white overflow-x-hidden">
+    <div className="min-h-screen selection:bg-[#dc143c]/30 selection:text-white overflow-x-hidden bg-[#0d0404]">
       {/* Background Effect */}
       <div className="bg-mesh opacity-70" />
 
@@ -80,7 +81,7 @@ export default function LandingPage() {
 
           {/* Desktop nav */}
           <div className="hidden md:flex items-center gap-10">
-            {['Features', 'Pricing', 'FAQ'].map((item) => (
+            {['Features', 'Dashboard', 'Pricing', 'FAQ'].map((item) => (
               <a 
                 key={item} 
                 href={`#${item.toLowerCase()}`} 
@@ -103,7 +104,7 @@ export default function LandingPage() {
         {/* Mobile menu */}
         {mobileMenu && (
           <div className="md:hidden fixed inset-0 top-[73px] bg-[#0d0404] backdrop-blur-3xl border-t border-white/5 p-8 flex flex-col gap-6 animate-in slide-in-from-right duration-500 z-[100]">
-            {['Features', 'Pricing', 'FAQ'].map((item) => (
+            {['Features', 'Dashboard', 'Pricing', 'FAQ'].map((item) => (
               <a 
                 key={item} 
                 href={`#${item.toLowerCase()}`} 
@@ -114,7 +115,7 @@ export default function LandingPage() {
               </a>
             ))}
             <div className="mt-auto flex flex-col gap-4">
-              <Link href="/login" className="text-center text-xl font-bold py-4 border border-white/10 rounded-2xl">Login</Link>
+              <Link href="/login" className="text-center text-xl font-bold py-4 border border-white/10 rounded-2xl text-white">Login</Link>
               <Link href="/signup" className="btn-primary w-full py-5 text-xl font-bold">Create Account</Link>
             </div>
           </div>
@@ -147,22 +148,63 @@ export default function LandingPage() {
               View Demo
             </Link>
           </div>
+        </div>
+      </section>
 
-          {/* Hero Visual */}
-          <div className="relative max-w-5xl mx-auto mt-16 p-4 rounded-[2rem] glass border border-white/10 shadow-3xl group overflow-hidden">
-            <div className="absolute -top-20 -left-20 w-80 h-80 bg-[#dc143c]/20 blur-[150px] rounded-full animate-pulse" />
-            <div className="absolute -bottom-20 -right-20 w-80 h-80 bg-[#daa520]/10 blur-[150px] rounded-full animate-pulse delay-1000" />
-            <div className="overflow-hidden rounded-xl aspect-[16/9] relative border border-white/5">
-               <Image 
-                src="/premium_saas_dashboard_mockup_1778509028504.png" 
-                alt="Dashboard Preview" 
-                fill 
-                className="object-cover"
-                priority
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#0d0404]/40 to-transparent" />
-            </div>
-          </div>
+      {/* ── Dashboard Preview (NEW) ── */}
+      <section id="dashboard" className="py-24 px-6 relative overflow-hidden">
+        <div className="max-w-7xl mx-auto">
+           <div className="text-center mb-16">
+              <h2 className="text-4xl sm:text-6xl font-black text-white mb-6 tracking-tight">Powerful <span className="text-accent-gradient">Merchant Dashboard</span></h2>
+              <p className="text-lg text-[#a8908a] font-medium max-w-2xl mx-auto">One place to manage your entire business. Control products, track orders, and design your store with ease.</p>
+           </div>
+
+           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+              {/* Dashboard Feature List */}
+              <div className="lg:col-span-4 space-y-4">
+                 {[
+                   { icon: LayoutDashboard, title: 'Overview', desc: 'Real-time sales and visitor tracking.' },
+                   { icon: Package, title: 'Inventory', desc: 'Manage unlimited products and variants.' },
+                   { icon: Palette, title: 'Store Design', desc: 'Change colors, fonts, and banners.' },
+                   { icon: CreditCard, title: 'Billing', desc: 'Simple plan management and upgrades.' }
+                 ].map((item, i) => (
+                   <div key={i} className="glass-card p-6 flex items-start gap-4 hover:border-[#dc143c]/40 transition-all cursor-default">
+                      <div className="w-10 h-10 rounded-xl bg-[#dc143c]/10 flex items-center justify-center shrink-0 border border-[#dc143c]/20">
+                         <item.icon size={18} className="text-[#dc143c]" />
+                      </div>
+                      <div>
+                         <h4 className="text-white font-bold mb-1">{item.title}</h4>
+                         <p className="text-xs text-[#a8908a] font-medium leading-relaxed">{item.desc}</p>
+                      </div>
+                   </div>
+                 ))}
+              </div>
+
+              {/* Dashboard Image Mockup */}
+              <div className="lg:col-span-8 relative group">
+                 <div className="absolute inset-0 bg-gradient-to-br from-[#dc143c]/20 to-transparent blur-[100px] opacity-0 group-hover:opacity-100 transition-opacity duration-1000" />
+                 <div className="relative glass-card p-2 sm:p-4 border-white/10 shadow-3xl overflow-hidden rounded-[2.5rem]">
+                    <div className="bg-[#0d0404] rounded-[2rem] overflow-hidden border border-white/5 relative aspect-[16/10]">
+                       <Image 
+                          src="/premium_saas_dashboard_mockup_1778509028504.png" 
+                          alt="Dashboard Preview" 
+                          fill 
+                          className="object-cover"
+                        />
+                        {/* Interactive HUD Elements */}
+                        <div className="absolute top-8 left-8 p-4 glass rounded-2xl border-white/10 hidden md:block animate-bounce shadow-2xl">
+                           <div className="flex items-center gap-3">
+                              <div className="w-8 h-8 rounded-lg bg-green-500/20 flex items-center justify-center"><TrendingUp size={16} className="text-green-400" /></div>
+                              <div>
+                                 <p className="text-[10px] font-black text-zinc-500 uppercase">Daily Growth</p>
+                                 <p className="text-sm font-bold text-white">+24.5%</p>
+                              </div>
+                           </div>
+                        </div>
+                    </div>
+                 </div>
+              </div>
+           </div>
         </div>
       </section>
 
@@ -190,17 +232,6 @@ export default function LandingPage() {
             ))}
           </div>
         </div>
-      </section>
-
-      {/* ── Social Proof ── */}
-      <section className="py-20 border-y border-white/5 bg-[#1a0a0a]/50">
-        <div className="max-w-7xl mx-auto px-6 flex flex-wrap items-center justify-center gap-12 md:gap-24 opacity-50 grayscale hover:grayscale-0 transition-all duration-700">
-             <div className="text-xl font-black text-white tracking-widest">MODERNA</div>
-             <div className="text-xl font-black text-white tracking-widest italic">VOGUE</div>
-             <div className="text-xl font-black text-white tracking-widest">LUMINA</div>
-             <div className="text-xl font-black text-white tracking-widest">AETHER</div>
-             <div className="text-xl font-black text-white tracking-widest italic">ELITE</div>
-          </div>
       </section>
 
       {/* ── Pricing ── */}
@@ -293,16 +324,6 @@ export default function LandingPage() {
               <Link href="/signup" className="btn-primary px-12 py-5 text-xl font-bold">
                 Get Your Store Link
               </Link>
-              <div className="flex -space-x-4">
-                {[1,2,3,4].map(i => (
-                  <div key={i} className="w-12 h-12 rounded-full border-2 border-background bg-[#1a0a0a] flex items-center justify-center text-[10px] font-bold text-white">
-                    USER
-                  </div>
-                ))}
-                <div className="w-12 h-12 rounded-full border-2 border-background bg-[#dc143c] flex items-center justify-center text-xs font-bold text-white">
-                  +2k
-                </div>
-              </div>
             </div>
           </div>
         </div>
@@ -328,6 +349,7 @@ export default function LandingPage() {
               <h4 className="text-white font-bold mb-6">Product</h4>
               <ul className="space-y-4">
                 <li><a href="#features" className="text-[#a8908a] hover:text-white transition-colors">Features</a></li>
+                <li><a href="#dashboard" className="text-[#a8908a] hover:text-white transition-colors">Dashboard</a></li>
                 <li><a href="#pricing" className="text-[#a8908a] hover:text-white transition-colors">Pricing</a></li>
                 <li><a href="#faq" className="text-[#a8908a] hover:text-white transition-colors">FAQ</a></li>
               </ul>
@@ -335,8 +357,8 @@ export default function LandingPage() {
             <div>
               <h4 className="text-white font-bold mb-6">Connect</h4>
               <ul className="space-y-4">
-                <li><a href="#" className="text-[#a8908a] hover:text-white transition-colors">Instagram</a></li>
-                <li><a href="#" className="text-[#a8908a] hover:text-white transition-colors">WhatsApp</a></li>
+                <li><a href="https://www.instagram.com/rozedar_dada/" target="_blank" className="text-[#a8908a] hover:text-white transition-colors">Instagram</a></li>
+                <li><a href="https://wa.me/917002386345" target="_blank" className="text-[#a8908a] hover:text-white transition-colors">WhatsApp</a></li>
               </ul>
             </div>
           </div>
