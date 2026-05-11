@@ -173,7 +173,12 @@ export default function AdminDashboard() {
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 mb-10">
         <div>
           <h1 className="text-2xl md:text-3xl font-black text-white tracking-tight">Admin Dashboard</h1>
-          <p className="text-xs md:text-sm font-medium text-[#a8908a] mt-1">Platform management overview</p>
+          <div className="flex items-center gap-2 mt-1">
+             <p className="text-xs md:text-sm font-medium text-[#a8908a]">Platform management overview</p>
+             <span className="text-[10px] px-2 py-0.5 rounded-full bg-white/5 border border-white/10 text-white/40 font-mono">
+                {user?.email}
+             </span>
+          </div>
         </div>
         <div className="flex gap-2 w-full sm:w-auto">
           <button 

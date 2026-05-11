@@ -3,37 +3,55 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
     
-    // Admin check function
+    // Admin check function - Supporting multiple aliases
     function isAdmin() {
-      return request.auth != null && request.auth.token.email == 'ashiquesalam2011@gmail.com';
+      return request.auth != null && (
+        request.auth.token.email == 'ashiquesalam2011@gmail.com' || 
+        request.auth.token.email == 'ashiqueesalam2011@gmail.com' ||
+        request.auth.token.email == 'ashiqesalam2011@gmail.com'
+      );
     }
     
-    // User profile: allow users to read and write their own profile
+    // User profile
     match /users/{userId} {
       allow read, write: if (request.auth != null && request.auth.uid == userId) || isAdmin();
     }
     
-    // Stores: public read, authenticated users can create, owners can update/delete
+    // Stores
     match /stores/{storeId} {
       allow read: if true;
       allow create: if request.auth != null;
       allow update, delete: if (request.auth != null && request.auth.uid == resource.data.ownerId) || isAdmin();
       
-      // Products: public read, only store owners can write
       match /products/{productId} {
         allow read: if true;
         allow write: if (request.auth != null && request.auth.uid == get(/databases/$(database)/documents/stores/$(storeId)).data.ownerId) || isAdmin();
       }
       
-      // Orders: customers can create, only store owners can read
       match /orders/{orderId} {
         allow create: if true;
-        allow read, update, delete: if (request.auth != null && request.auth.uid == get(/databases/$(database)/documents/stores/$(storeId)).data.ownerId) || isAdmin();
+        allow read, update, delete: if (request.auth != null && (resource == null || request.auth.uid == get(/databases/$(database)/documents/stores/$(storeId)).data.ownerId)) || isAdmin();
       }
     }
 
-    // Coupons: anyone can read (to validate), only admin can write
+    // Global Collection Group Rules for Admin
+    match /{path=**}/orders/{orderId} {
+      allow read: if isAdmin();
+    }
+    
+    match /{path=**}/products/{productId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // Coupons
     match /coupons/{couponId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // Platform Settings
+    match /platform_settings/{settingId} {
       allow read: if true;
       allow write: if isAdmin();
     }

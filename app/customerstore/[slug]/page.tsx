@@ -8,7 +8,7 @@ import Image from 'next/image';
 import {
   ShoppingBag, MessageCircle, X, Star, ChevronLeft, ChevronRight,
   Phone, Mail, MapPin, Heart, Share2, ExternalLink, Loader2, Sparkles, ShoppingCart,
-  ArrowRight, CreditCard
+  ArrowRight, CreditCard, ShieldCheck, Truck, RotateCcw
 } from 'lucide-react';
 import toast, { Toaster } from 'react-hot-toast';
 
@@ -101,230 +101,134 @@ export default function StorefrontPage() {
     setSubmitting(false);
   };
 
-  const shareStore = () => {
-    if (navigator.share) {
-      navigator.share({
-        title: store?.name,
-        text: store?.tagline,
-        url: window.location.href,
-      });
-    } else {
-      navigator.clipboard.writeText(window.location.href);
-      toast.success('Link copied!');
-    }
-  };
-
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-black">
-        <div className="relative">
-          <div className="w-12 h-12 border-2 border-white/10 border-t-white rounded-full animate-spin" />
-          <div className="absolute inset-0 blur-lg bg-white/20 animate-pulse" />
-        </div>
+      <div className="min-h-screen bg-[#050505] flex items-center justify-center">
+        <div className="w-10 h-10 border-2 border-white/10 border-t-white rounded-full animate-spin" />
       </div>
     );
   }
 
   if (!store) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-[#050505]">
-        <div className="text-center p-12 glass-card max-w-sm mx-4">
-          <ShoppingBag size={48} className="mx-auto text-zinc-700 mb-6" />
-          <h1 className="text-2xl font-black text-white mb-3">Store Not Found</h1>
-          <p className="text-zinc-500 font-medium leading-relaxed mb-8">This store link is no longer active or has been moved.</p>
-          <Link href="/" className="btn-primary w-full">Create Your Own Store</Link>
-        </div>
+      <div className="min-h-screen bg-[#050505] flex flex-col items-center justify-center text-center p-6">
+        <X size={64} className="text-zinc-800 mb-6" />
+        <h1 className="text-2xl font-black text-white mb-2">Store Not Found</h1>
+        <p className="text-zinc-500 max-w-sm">The store you're looking for doesn't exist or has been removed.</p>
+        <Link href="/" className="mt-8 text-xs font-black uppercase tracking-widest text-white/40 hover:text-white transition-colors">
+          Return to platform
+        </Link>
       </div>
     );
   }
 
-  const primaryColor = store.primaryColor || '#8b5cf6';
-  const secondaryColor = store.secondaryColor || '#6366f1';
-  const buttonColor = store.buttonColor || '#8b5cf6';
-  const bgColor = store.backgroundColor || '#020617';
-  const fontFamily = store.fontFamily || 'Outfit';
-  const isDark = bgColor.toLowerCase() !== '#ffffff' && !bgColor.toLowerCase().startsWith('#f');
-  const textColor = isDark ? '#ffffff' : '#0f172a';
-  const subtextColor = isDark ? '#94a3b8' : '#64748b';
-  const cardBg = isDark ? 'rgba(255,255,255,0.03)' : 'rgba(255,255,255,0.8)';
-  const cardBorder = isDark ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.05)';
-
-  const featuredProducts = products.filter(p => p.featured);
-  const allProducts = products;
+  const primaryColor = store.primaryColor || '#ffffff';
+  const bgColor = store.backgroundColor || '#050505';
+  const textColor = '#ffffff';
+  const buttonColor = store.buttonColor || primaryColor;
 
   return (
-    <div
-      className="min-h-screen selection:bg-white/10 transition-colors duration-500"
-      style={{ backgroundColor: bgColor, fontFamily, color: textColor }}
-    >
-      <Toaster
-        position="top-center"
-        toastOptions={{
-          style: {
-            background: isDark ? '#1e1b4b' : '#ffffff',
-            color: textColor,
-            border: `1px solid ${cardBorder}`,
-            borderRadius: '16px',
-            fontSize: '14px',
-            fontWeight: '600',
-            backdropFilter: 'blur(10px)',
-          },
-        }}
-      />
-
-      {/* ── Premium Header ── */}
-      <header className="relative overflow-hidden pt-8 pb-12">
-         {/* Background Glow */}
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[150%] aspect-square -translate-y-1/2 rounded-full opacity-20 pointer-events-none"
-          style={{ background: `radial-gradient(circle, ${primaryColor} 0%, transparent 70%)` }}
-        />
-        
-        <div className="relative z-10 max-w-lg mx-auto px-6">
-          <div className="flex flex-col items-center text-center">
-             <div className="relative mb-6">
-                {store.logo ? (
-                  <div className="relative group">
-                    <div className="absolute inset-0 rounded-full blur-xl opacity-50 scale-110" style={{ background: primaryColor }} />
-                    <img src={store.logo} alt={store.name} className="relative w-24 h-24 rounded-full object-cover border-2 border-white/20 shadow-2xl transition-transform group-hover:scale-105" />
-                  </div>
-                ) : (
-                  <div className="w-20 h-20 rounded-3xl bg-white/5 flex items-center justify-center border border-white/10 shadow-xl">
-                    <ShoppingBag size={32} className="text-white" />
-                  </div>
-                )}
-             </div>
-             
-             <div className="space-y-2 mb-8">
-                <h1 className="text-3xl font-black tracking-tighter leading-none">{store.name}</h1>
-                {store.tagline && (
-                  <p className="text-sm font-bold tracking-widest uppercase opacity-60" style={{ color: primaryColor }}>
-                    {store.tagline}
-                  </p>
-                )}
-             </div>
-
-             <div className="flex items-center gap-3">
-                <button
-                  onClick={shareStore}
-                  className="px-6 py-2.5 rounded-full glass border border-white/10 flex items-center gap-2 text-sm font-bold hover:bg-white/5 transition-all"
-                >
-                  <Share2 size={16} />
-                  Share Store
-                </button>
-                {store.whatsapp && (
-                   <a
-                    href={`https://wa.me/${store.whatsapp.replace(/[^0-9]/g, '')}`}
-                    target="_blank"
-                    className="w-11 h-11 rounded-full glass border border-white/10 flex items-center justify-center hover:bg-white/5 transition-all"
-                   >
-                     <Phone size={18} />
-                   </a>
-                )}
-             </div>
-          </div>
+    <div className="min-h-screen font-sans selection:bg-white/10" style={{ backgroundColor: bgColor, color: textColor, fontFamily: store.fontFamily || 'Outfit' }}>
+      <Toaster position="top-center" />
+      
+      {/* ── Editorial Header ── */}
+      <header className="sticky top-0 z-40 w-full glass border-b border-white/5 py-4 px-6 md:px-12 flex items-center justify-between backdrop-blur-3xl">
+        <div className="flex items-center gap-4">
+           {store.logo && (
+             <img src={store.logo} alt={store.name} className="w-10 h-10 md:w-12 md:h-12 rounded-2xl object-cover shadow-xl border border-white/10" />
+           )}
+           <div className="flex flex-col">
+              <h1 className="text-lg md:text-xl font-black tracking-tighter leading-none">{store.name}</h1>
+              <p className="text-[10px] font-bold uppercase tracking-[0.2em] opacity-40 mt-1">Official Store</p>
+           </div>
+        </div>
+        <div className="flex items-center gap-2 md:gap-4">
+           <button className="w-10 h-10 md:w-12 md:h-12 rounded-full flex items-center justify-center hover:bg-white/5 transition-colors">
+              <Share2 size={18} />
+           </button>
+           <button className="relative w-10 h-10 md:w-12 md:h-12 rounded-full flex items-center justify-center hover:bg-white/5 transition-colors">
+              <ShoppingBag size={20} />
+              <span className="absolute top-2 right-2 w-2 h-2 rounded-full bg-red-500" />
+           </button>
         </div>
       </header>
 
-      {/* ── Banner ── */}
-      {store.showBanner && store.banner && (
-        <div className="max-w-lg mx-auto px-6 mb-12">
-          <div className="relative group overflow-hidden rounded-[2rem] shadow-2xl aspect-[16/9]">
-            <img
-              src={store.banner}
-              alt="Store Banner"
-              className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
-          </div>
-        </div>
-      )}
+      {/* ── Cinematic Hero ── */}
+      <section className="relative w-full aspect-[4/3] md:aspect-[21/9] overflow-hidden flex items-center justify-center">
+         {store.banner ? (
+           <img src={store.banner} className="absolute inset-0 w-full h-full object-cover" />
+         ) : (
+           <div className="absolute inset-0 bg-gradient-to-br from-[#1a1a1a] to-[#050505]" />
+         )}
+         <div className="absolute inset-0 bg-gradient-to-t from-[#050505] via-[#050505]/20 to-transparent" />
+         <div className="relative text-center px-6 mt-20">
+            <h2 className="text-4xl md:text-7xl font-black tracking-tight mb-4 drop-shadow-2xl">{store.name}</h2>
+            <p className="text-sm md:text-lg font-medium opacity-60 max-w-2xl mx-auto drop-shadow-md">{store.description || 'Welcome to our premium storefront'}</p>
+         </div>
+      </section>
 
-      {/* ── Featured Showcase ── */}
-      {featuredProducts.length > 0 && (
-        <section className="max-w-lg mx-auto mb-12">
-          <div className="px-6 flex items-center justify-between mb-6">
-            <div className="flex items-center gap-2">
-              <Sparkles size={18} style={{ color: primaryColor }} />
-              <h2 className="text-xl font-black tracking-tight">Handpicked</h2>
-            </div>
-            <div className="h-px flex-1 bg-white/5 ml-4" />
-          </div>
-          
-          <div className="flex gap-5 overflow-x-auto pb-4 -mx-6 px-6 snap-x no-scrollbar">
-            {featuredProducts.map((product) => (
-              <div
-                key={product.id}
-                onClick={() => { setSelectedProduct(product); setSelectedImageIndex(0); }}
-                className="snap-center shrink-0 w-64 group cursor-pointer"
-              >
-                <div className="relative aspect-[4/5] rounded-[2rem] overflow-hidden mb-4 shadow-xl border border-white/5">
-                  {product.images?.[0] ? (
-                    <img src={product.images[0]} alt={product.name} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" />
-                  ) : (
-                    <div className="w-full h-full flex items-center justify-center bg-zinc-900">
-                      <ShoppingBag size={32} className="text-zinc-800" />
-                    </div>
-                  )}
-                  <div className="absolute bottom-4 left-4 right-4 p-4 rounded-2xl glass border border-white/10 translate-y-2 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300">
-                     <p className="text-xs font-black uppercase tracking-widest text-center text-white">View Details</p>
-                  </div>
-                </div>
-                <div className="px-2">
-                  <h3 className="font-bold text-lg mb-1 truncate">{product.name}</h3>
-                  <p className="text-xl font-black" style={{ color: primaryColor }}>₹{product.discountPrice || product.price}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </section>
-      )}
-
-      {/* ── All Products Grid ── */}
-      <section className="max-w-lg mx-auto px-6 pb-24">
-        <div className="flex items-center gap-2 mb-8">
-           <ShoppingCart size={18} className="opacity-50" />
-           <h2 className="text-xl font-black tracking-tight">Collection</h2>
-           <span className="text-xs font-bold px-2 py-1 rounded-md bg-white/5 ml-2 opacity-50">{allProducts.length}</span>
+      {/* ── Product Collection ── */}
+      <section className="max-w-7xl mx-auto px-6 md:px-12 py-20 md:py-32">
+        <div className="flex items-end justify-between mb-12 md:mb-20">
+           <div>
+              <p className="text-[10px] font-black uppercase tracking-[0.4em] text-white/30 mb-4">The Collection</p>
+              <h2 className="text-3xl md:text-5xl font-black tracking-tighter">Featured Artifacts</h2>
+           </div>
+           <div className="hidden md:flex gap-4">
+              <div className="px-6 py-3 rounded-full glass border border-white/10 text-xs font-black uppercase tracking-widest cursor-pointer hover:bg-white/5">Newest</div>
+              <div className="px-6 py-3 rounded-full glass border border-white/10 text-xs font-black uppercase tracking-widest cursor-pointer hover:bg-white/5">Trending</div>
+           </div>
         </div>
 
-        {allProducts.length === 0 ? (
-          <div className="text-center py-24 glass-card">
-            <ShoppingBag size={40} className="mx-auto mb-4 opacity-20" />
-            <p className="font-bold opacity-30">No pieces available yet.</p>
+        {products.length === 0 ? (
+          <div className="py-20 text-center opacity-20">
+            <ShoppingBag size={48} className="mx-auto mb-4" />
+            <p className="text-xs font-black uppercase tracking-widest">Collection currently empty</p>
           </div>
         ) : (
-          <div className="grid grid-cols-2 gap-4">
-            {allProducts.map((product) => (
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-10">
+            {products.map((product) => (
               <div
                 key={product.id}
                 onClick={() => { setSelectedProduct(product); setSelectedImageIndex(0); }}
                 className="group cursor-pointer"
               >
-                <div className="relative aspect-square rounded-[1.5rem] overflow-hidden mb-4 border border-white/5 shadow-lg">
+                <div className="relative aspect-[3/4] rounded-[2rem] overflow-hidden mb-6 border border-white/5 shadow-2xl bg-zinc-900/50">
                   {product.images?.[0] ? (
                     <img src={product.images[0]} alt={product.name} className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
                   ) : (
-                    <div className="w-full h-full flex items-center justify-center bg-zinc-900">
-                      <ShoppingBag size={24} className="text-zinc-800" />
+                    <div className="w-full h-full flex items-center justify-center">
+                      <ShoppingBag size={24} className="text-white/10" />
                     </div>
                   )}
+                  
+                  {/* Hover Quick View Overlay */}
+                  <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center backdrop-blur-[2px]">
+                     <div className="w-12 h-12 rounded-full bg-white text-black flex items-center justify-center scale-75 group-hover:scale-100 transition-transform duration-500 shadow-2xl">
+                        <ArrowRight size={20} />
+                     </div>
+                  </div>
+
                   {product.discountPrice > 0 && product.discountPrice < product.price && (
-                    <div className="absolute top-3 left-3 px-2 py-1 rounded-lg text-[10px] font-black text-white bg-red-500 shadow-lg">
+                    <div className="absolute top-4 left-4 px-3 py-1 rounded-full text-[10px] font-black text-white bg-red-600 shadow-xl">
                       -{Math.round((1 - product.discountPrice / product.price) * 100)}%
                     </div>
                   )}
                 </div>
-                <div className="px-1">
-                  <h3 className="font-bold text-sm mb-1 truncate leading-tight">{product.name}</h3>
-                  <div className="flex items-center gap-2">
-                    <span className="font-black text-base" style={{ color: primaryColor }}>
-                      ₹{product.discountPrice || product.price}
-                    </span>
-                    {product.discountPrice > 0 && product.discountPrice < product.price && (
-                      <span className="text-xs line-through opacity-40">
-                        ₹{product.price}
-                      </span>
-                    )}
+                <div className="px-2">
+                  <div className="flex items-start justify-between gap-4">
+                     <div className="min-w-0">
+                        <h3 className="font-bold text-base mb-1 truncate group-hover:text-white/80 transition-colors">{product.name}</h3>
+                        <p className="text-[10px] font-black uppercase tracking-widest opacity-30">Category • Stock</p>
+                     </div>
+                     <div className="text-right">
+                        <p className="font-black text-lg" style={{ color: primaryColor }}>
+                          ₹{product.discountPrice || product.price}
+                        </p>
+                        {product.discountPrice > 0 && product.discountPrice < product.price && (
+                          <p className="text-xs line-through opacity-30 font-bold">₹{product.price}</p>
+                        )}
+                     </div>
                   </div>
                 </div>
               </div>
@@ -333,22 +237,60 @@ export default function StorefrontPage() {
         )}
       </section>
 
-      {/* ── Premium Footer ── */}
-      <footer className="max-w-lg mx-auto px-6 pb-12">
-         <div className="glass-card p-10 text-center relative overflow-hidden">
-            <div className="absolute inset-0 bg-gradient-to-br from-white/[0.02] to-transparent pointer-events-none" />
-            <p className="text-xs font-bold uppercase tracking-[0.3em] opacity-40 mb-6">Secured Shopping</p>
-            <div className="flex flex-col gap-6">
-               <div className="flex items-center justify-center gap-8">
-                  {store.whatsapp && <Phone size={20} className="opacity-40 hover:opacity-100 transition-opacity cursor-pointer" />}
-                  {store.email && <Mail size={20} className="opacity-40 hover:opacity-100 transition-opacity cursor-pointer" />}
-                  {store.address && <MapPin size={20} className="opacity-40 hover:opacity-100 transition-opacity cursor-pointer" />}
+      {/* ── Features Section ── */}
+      <section className="max-w-7xl mx-auto px-6 md:px-12 py-20 border-y border-white/5">
+         <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
+            {[
+               { icon: Truck, title: 'Express Delivery', desc: 'Ships within 24-48 hours globally' },
+               { icon: ShieldCheck, title: 'Secure Checkout', desc: 'Fully encrypted payment gateway' },
+               { icon: RotateCcw, title: 'Easy Returns', desc: '14-day hassle free return policy' },
+            ].map((feature, i) => (
+               <div key={i} className="flex flex-col items-center text-center">
+                  <div className="w-16 h-16 rounded-3xl bg-white/5 border border-white/10 flex items-center justify-center mb-6">
+                     <feature.icon size={24} className="text-white/40" />
+                  </div>
+                  <h3 className="text-lg font-black mb-2">{feature.title}</h3>
+                  <p className="text-sm font-medium opacity-40 leading-relaxed max-w-[200px]">{feature.desc}</p>
                </div>
-                <p className="text-[10px] font-bold opacity-30 leading-loose flex items-center justify-center gap-2">
-                   Professional commerce infrastructure by <br />
-                   <Image src="/instantstore logo.png" alt="" width={16} height={16} className="opacity-50" />
-                   <span className="text-white/60">INSTANT STORE</span>
-                </p>
+            ))}
+         </div>
+      </section>
+
+      {/* ── Premium Footer ── */}
+      <footer className="max-w-7xl mx-auto px-6 md:px-12 py-20">
+         <div className="glass-card p-12 md:p-20 text-center relative overflow-hidden rounded-[3rem]">
+            <div className="absolute inset-0 bg-gradient-to-br from-white/[0.03] to-transparent pointer-events-none" />
+            <div className="relative z-10">
+               <div className="flex items-center justify-center gap-3 mb-10">
+                  <Image src="/instantstore logo.png" alt="" width={32} height={32} className="opacity-80" />
+                  <span className="text-xl font-black tracking-tighter text-white">INSTANT STORE</span>
+               </div>
+               
+               <div className="flex flex-wrap justify-center gap-12 mb-16">
+                  {store.whatsapp && (
+                    <div className="flex flex-col items-center gap-2 group cursor-pointer">
+                       <Phone size={20} className="opacity-40 group-hover:opacity-100 group-hover:text-green-500 transition-all" />
+                       <span className="text-[10px] font-black uppercase tracking-widest opacity-20 group-hover:opacity-60 transition-opacity">WhatsApp</span>
+                    </div>
+                  )}
+                  {store.email && (
+                    <div className="flex flex-col items-center gap-2 group cursor-pointer">
+                       <Mail size={20} className="opacity-40 group-hover:opacity-100 group-hover:text-blue-500 transition-all" />
+                       <span className="text-[10px] font-black uppercase tracking-widest opacity-20 group-hover:opacity-60 transition-opacity">Support</span>
+                    </div>
+                  )}
+                  {store.address && (
+                    <div className="flex flex-col items-center gap-2 group cursor-pointer">
+                       <MapPin size={20} className="opacity-40 group-hover:opacity-100 group-hover:text-red-500 transition-all" />
+                       <span className="text-[10px] font-black uppercase tracking-widest opacity-20 group-hover:opacity-60 transition-opacity">Location</span>
+                    </div>
+                  )}
+               </div>
+
+               <p className="text-[10px] font-bold opacity-30 leading-loose">
+                  All rights reserved • {store.name} © {new Date().getFullYear()} <br />
+                  <span className="opacity-40 uppercase tracking-[0.2em] mt-4 block">Powered by the Instant Store Elite Infrastructure</span>
+               </p>
             </div>
          </div>
       </footer>
@@ -358,24 +300,24 @@ export default function StorefrontPage() {
         <a
           href={`https://wa.me/${store.whatsapp.replace(/[^0-9]/g, '')}`}
           target="_blank"
-          className="fixed bottom-8 right-8 w-16 h-16 rounded-full bg-[#25D366] flex items-center justify-center shadow-2xl z-40 hover:scale-110 active:scale-95 transition-all duration-300 group"
+          className="fixed bottom-8 right-8 w-16 h-16 md:w-20 md:h-20 rounded-full bg-[#25D366] flex items-center justify-center shadow-2xl z-40 hover:scale-110 active:scale-95 transition-all duration-300 group"
         >
           <div className="absolute inset-0 rounded-full animate-ping bg-[#25D366] opacity-20" />
-          <MessageCircle size={28} className="text-white group-hover:rotate-12 transition-transform" />
+          <MessageCircle size={32} className="text-white group-hover:rotate-12 transition-transform" />
         </a>
       )}
 
       {/* ── Editorial Product Detail Modal ── */}
       {selectedProduct && (
         <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-6">
-          <div className="absolute inset-0 bg-black/90 backdrop-blur-md animate-in fade-in duration-300" onClick={() => setSelectedProduct(null)} />
+          <div className="absolute inset-0 bg-black/90 backdrop-blur-md animate-in fade-in duration-500" onClick={() => setSelectedProduct(null)} />
           <div
-            className="relative w-full max-w-lg max-h-[95vh] overflow-y-auto bg-[#050505] rounded-t-[2.5rem] sm:rounded-[2.5rem] shadow-2xl border-t border-white/10 animate-in slide-in-from-bottom-10 duration-500 no-scrollbar"
+            className="relative w-full max-w-5xl max-h-[95vh] overflow-hidden bg-[#050505] rounded-t-[3rem] sm:rounded-[3rem] shadow-2xl border-t border-white/10 animate-in slide-in-from-bottom-10 duration-700 flex flex-col md:flex-row"
             style={{ backgroundColor: bgColor }}
             onClick={(e) => e.stopPropagation()}
           >
             {/* Gallery Section */}
-            <div className="relative aspect-square sm:aspect-[4/5]">
+            <div className="relative w-full md:w-[55%] aspect-square md:aspect-auto overflow-hidden bg-zinc-900">
               {selectedProduct.images?.length > 0 ? (
                 <img
                   src={selectedProduct.images[selectedImageIndex]}
@@ -383,39 +325,39 @@ export default function StorefrontPage() {
                   className="w-full h-full object-cover"
                 />
               ) : (
-                <div className="w-full h-full flex items-center justify-center bg-zinc-900">
-                  <ShoppingBag size={64} className="text-zinc-800" />
+                <div className="w-full h-full flex items-center justify-center">
+                  <ShoppingBag size={64} className="text-white/5" />
                 </div>
               )}
               
               <button
                 onClick={() => setSelectedProduct(null)}
-                className="absolute top-6 right-6 w-12 h-12 rounded-full glass border border-white/20 flex items-center justify-center text-white z-20 hover:bg-black/50 transition-all"
+                className="absolute top-6 right-6 w-12 h-12 rounded-full glass border border-white/10 flex items-center justify-center text-white z-20 hover:bg-black/50 transition-all md:hidden"
               >
                 <X size={20} />
               </button>
 
               {selectedProduct.images?.length > 1 && (
                 <>
-                  <div className="absolute inset-y-0 left-0 right-0 flex items-center justify-between px-4 pointer-events-none">
+                  <div className="absolute inset-y-0 left-0 right-0 flex items-center justify-between px-6 pointer-events-none">
                     <button
                       onClick={() => setSelectedImageIndex(i => Math.max(0, i - 1))}
-                      className="w-10 h-10 rounded-full glass border border-white/10 flex items-center justify-center text-white pointer-events-auto hover:bg-black/40 transition-all"
+                      className="w-12 h-12 rounded-full glass border border-white/10 flex items-center justify-center text-white pointer-events-auto hover:bg-black/40 transition-all"
                     >
-                      <ChevronLeft size={18} />
+                      <ChevronLeft size={20} />
                     </button>
                     <button
                       onClick={() => setSelectedImageIndex(i => Math.min(selectedProduct.images.length - 1, i + 1))}
-                      className="w-10 h-10 rounded-full glass border border-white/10 flex items-center justify-center text-white pointer-events-auto hover:bg-black/40 transition-all"
+                      className="w-12 h-12 rounded-full glass border border-white/10 flex items-center justify-center text-white pointer-events-auto hover:bg-black/40 transition-all"
                     >
-                      <ChevronRight size={18} />
+                      <ChevronRight size={20} />
                     </button>
                   </div>
-                  <div className="absolute bottom-6 left-1/2 -translate-x-1/2 flex gap-2 p-2 rounded-full glass border border-white/10">
+                  <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex gap-3 p-2.5 rounded-full glass border border-white/10">
                     {selectedProduct.images.map((_, i) => (
                       <div
                         key={i}
-                        className={`w-1.5 h-1.5 rounded-full transition-all duration-300 ${i === selectedImageIndex ? 'w-6 bg-white' : 'bg-white/40'}`}
+                        className={`w-1.5 h-1.5 rounded-full transition-all duration-500 cursor-pointer ${i === selectedImageIndex ? 'w-8 bg-white' : 'bg-white/30'}`}
                         onClick={() => setSelectedImageIndex(i)}
                       />
                     ))}
@@ -425,18 +367,26 @@ export default function StorefrontPage() {
             </div>
 
             {/* Information Section */}
-            <div className="p-8 pb-12">
-              <div className="flex flex-col gap-2 mb-8">
-                <h2 className="text-3xl font-black tracking-tight leading-tight">{selectedProduct.name}</h2>
-                <div className="flex items-center gap-4">
-                  <span className="text-3xl font-black" style={{ color: primaryColor }}>
+            <div className="w-full md:w-[45%] p-8 md:p-16 overflow-y-auto no-scrollbar relative">
+              <button
+                onClick={() => setSelectedProduct(null)}
+                className="absolute top-12 right-12 hidden md:flex w-10 h-10 rounded-full border border-white/5 hover:bg-white/5 transition-colors items-center justify-center opacity-40 hover:opacity-100"
+              >
+                <X size={20} />
+              </button>
+
+              <div className="flex flex-col gap-4 mb-10">
+                <p className="text-[10px] font-black uppercase tracking-[0.4em] text-white/30">Limited Edition</p>
+                <h2 className="text-4xl md:text-5xl font-black tracking-tighter leading-none">{selectedProduct.name}</h2>
+                <div className="flex items-center gap-6 mt-4">
+                  <span className="text-4xl font-black" style={{ color: primaryColor }}>
                     ₹{selectedProduct.discountPrice || selectedProduct.price}
                   </span>
                   {selectedProduct.discountPrice > 0 && selectedProduct.discountPrice < selectedProduct.price && (
-                    <div className="flex items-center gap-3">
-                      <span className="text-xl line-through opacity-30">₹{selectedProduct.price}</span>
-                      <span className="px-3 py-1 rounded-full text-[10px] font-black text-white bg-red-500 uppercase tracking-widest">
-                        Save {Math.round((1 - selectedProduct.discountPrice / selectedProduct.price) * 100)}%
+                    <div className="flex items-center gap-4">
+                      <span className="text-2xl line-through opacity-20">₹{selectedProduct.price}</span>
+                      <span className="px-4 py-1.5 rounded-full text-[10px] font-black text-white bg-red-600 uppercase tracking-[0.2em]">
+                        -{Math.round((1 - selectedProduct.discountPrice / selectedProduct.price) * 100)}% Off
                       </span>
                     </div>
                   )}
@@ -444,23 +394,23 @@ export default function StorefrontPage() {
               </div>
 
               {selectedProduct.description && (
-                <div className="mb-10">
-                   <p className="text-xs font-black uppercase tracking-[0.2em] opacity-40 mb-4">Description</p>
-                   <p className="text-sm font-medium leading-relaxed opacity-70">
+                <div className="mb-12">
+                   <p className="text-[10px] font-black uppercase tracking-[0.3em] opacity-30 mb-6">The Narrative</p>
+                   <p className="text-base font-medium leading-relaxed opacity-60">
                     {selectedProduct.description}
                    </p>
                 </div>
               )}
 
               {/* Attributes */}
-              <div className="grid grid-cols-2 gap-8 mb-12">
+              <div className="space-y-12 mb-16">
                   {selectedProduct.colors?.length > 0 && (
                     <div>
-                      <p className="text-xs font-black uppercase tracking-[0.2em] opacity-40 mb-4">Palette</p>
-                      <div className="flex flex-wrap gap-3">
+                      <p className="text-[10px] font-black uppercase tracking-[0.3em] opacity-30 mb-6">Available Palette</p>
+                      <div className="flex flex-wrap gap-4">
                         {selectedProduct.colors.map((color, i) => (
-                          <div key={i} className="w-8 h-8 rounded-full border-2 border-white/10 p-0.5">
-                             <div className="w-full h-full rounded-full" style={{ backgroundColor: color }} />
+                          <div key={i} className="w-10 h-10 rounded-2xl border border-white/10 p-1 bg-white/5">
+                             <div className="w-full h-full rounded-xl shadow-inner" style={{ backgroundColor: color }} />
                           </div>
                         ))}
                       </div>
@@ -469,12 +419,12 @@ export default function StorefrontPage() {
 
                   {selectedProduct.sizes?.length > 0 && (
                     <div>
-                      <p className="text-xs font-black uppercase tracking-[0.2em] opacity-40 mb-4">Size Guide</p>
-                      <div className="flex flex-wrap gap-2">
+                      <p className="text-[10px] font-black uppercase tracking-[0.3em] opacity-30 mb-6">Size Selection</p>
+                      <div className="flex flex-wrap gap-3">
                         {selectedProduct.sizes.map((size, i) => (
                           <div
                             key={i}
-                            className="px-4 py-2 rounded-xl text-xs font-black border border-white/10 glass"
+                            className="px-6 py-3 rounded-2xl text-xs font-black border border-white/10 glass hover:bg-white/5 transition-all cursor-pointer"
                           >
                             {size}
                           </div>
@@ -488,20 +438,20 @@ export default function StorefrontPage() {
               <div className="flex flex-col gap-4">
                 <button
                   onClick={() => handleWhatsAppBuy(selectedProduct)}
-                  className="w-full py-5 rounded-[1.25rem] font-black text-white flex items-center justify-center gap-3 transition-all hover:scale-[1.02] active:scale-95 shadow-2xl shadow-green-500/20"
+                  className="w-full py-6 rounded-3xl font-black text-white flex items-center justify-center gap-4 transition-all hover:scale-[1.02] active:scale-95 shadow-2xl shadow-green-500/10 text-sm uppercase tracking-widest"
                   style={{ backgroundColor: '#25D366' }}
                 >
-                  <MessageCircle size={20} />
-                  Order via WhatsApp
+                  <MessageCircle size={22} />
+                  Secure via WhatsApp
                 </button>
                 {ownerPlan === 'pro' && (
                   <button
                     onClick={() => handleBuyNow(selectedProduct)}
-                    className="w-full py-5 rounded-[1.25rem] font-black text-white flex items-center justify-center gap-3 transition-all hover:scale-[1.02] active:scale-95 shadow-2xl"
-                    style={{ backgroundColor: buttonColor, boxShadow: `0 10px 40px ${buttonColor}30` }}
+                    className="w-full py-6 rounded-3xl font-black text-white flex items-center justify-center gap-4 transition-all hover:scale-[1.02] active:scale-95 shadow-2xl text-sm uppercase tracking-widest"
+                    style={{ backgroundColor: buttonColor, boxShadow: `0 20px 40px ${buttonColor}20` }}
                   >
-                    <ShoppingBag size={20} />
-                    Secure Checkout
+                    <ShoppingBag size={22} />
+                    Direct Purchase
                   </button>
                 )}
               </div>
@@ -513,122 +463,123 @@ export default function StorefrontPage() {
       {/* ── Refined Checkout Drawer ── */}
       {showCheckout && checkoutProduct && (
         <div className="fixed inset-0 z-[60] flex items-end justify-center">
-          <div className="absolute inset-0 bg-black/80 backdrop-blur-md" onClick={() => setShowCheckout(false)} />
+          <div className="absolute inset-0 bg-black/90 backdrop-blur-xl animate-in fade-in duration-500" onClick={() => setShowCheckout(false)} />
           <div
-            className="relative w-full max-w-lg bg-[#050505] rounded-t-[3rem] p-8 pb-12 shadow-2xl border-t border-white/10 animate-in slide-in-from-bottom-full duration-500"
+            className="relative w-full max-w-xl bg-[#050505] rounded-t-[3.5rem] p-8 md:p-12 pb-16 shadow-2xl border-t border-white/10 animate-in slide-in-from-bottom-full duration-700"
             style={{ backgroundColor: bgColor }}
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center justify-between mb-8">
+            <div className="flex items-center justify-between mb-12">
                <div>
-                  <p className="text-xs font-black uppercase tracking-widest opacity-40 mb-1">Final Step</p>
-                  <h2 className="text-2xl font-black tracking-tight">Checkout</h2>
+                  <p className="text-[10px] font-black uppercase tracking-[0.4em] text-white/30 mb-2">Finalization</p>
+                  <h2 className="text-3xl font-black tracking-tighter">Checkout Flow</h2>
                </div>
-               <button onClick={() => setShowCheckout(false)} className="w-12 h-12 rounded-full glass border border-white/10 flex items-center justify-center">
+               <button onClick={() => setShowCheckout(false)} className="w-12 h-12 rounded-full glass border border-white/5 flex items-center justify-center opacity-40 hover:opacity-100 transition-all">
                  <X size={20} />
                </button>
             </div>
 
-            <div className="flex items-center gap-4 p-5 rounded-3xl glass border border-white/10 mb-8">
+            <div className="flex items-center gap-6 p-6 rounded-[2.5rem] glass border border-white/5 mb-12">
                 {checkoutProduct.images?.[0] && (
-                  <img src={checkoutProduct.images[0]} alt="" className="w-20 h-20 rounded-2xl object-cover shadow-lg" />
+                  <img src={checkoutProduct.images[0]} alt="" className="w-24 h-24 rounded-3xl object-cover shadow-2xl border border-white/10" />
                 )}
-                <div>
-                  <p className="font-bold text-lg leading-tight mb-1">{checkoutProduct.name}</p>
-                  <p className="font-black text-xl" style={{ color: primaryColor }}>
-                    ₹{checkoutProduct.discountPrice || checkoutProduct.price}
-                  </p>
+                <div className="min-w-0">
+                  <p className="font-bold text-xl leading-tight mb-2 truncate">{checkoutProduct.name}</p>
+                  <div className="flex items-center gap-3">
+                     <p className="font-black text-2xl" style={{ color: primaryColor }}>
+                       ₹{checkoutProduct.discountPrice || checkoutProduct.price}
+                     </p>
+                     <span className="text-[10px] font-black uppercase tracking-widest opacity-30">Tax Incl.</span>
+                  </div>
                 </div>
             </div>
 
-            <div className="space-y-6">
+            <div className="space-y-8">
               {checkoutStep === 1 ? (
-                <div className="space-y-5 animate-in fade-in slide-in-from-right duration-500">
-                  <div>
+                <div className="space-y-6 animate-in fade-in slide-in-from-right duration-700">
+                  <div className="space-y-4">
                     <input
                       type="text"
                       value={checkoutForm.name}
                       onChange={(e) => setCheckoutForm(prev => ({ ...prev, name: e.target.value }))}
-                      placeholder="Full Name"
-                      className="w-full px-6 py-4 rounded-2xl glass border border-white/10 text-sm font-bold outline-none focus:border-white/30 transition-all"
+                      placeholder="Recipient Full Name"
+                      className="w-full px-8 py-5 rounded-2xl glass border border-white/5 text-sm font-bold outline-none focus:border-white/20 transition-all placeholder:opacity-30"
                       style={{ color: textColor }}
                     />
-                  </div>
-                  <div>
                     <input
                       type="tel"
                       value={checkoutForm.phone}
                       onChange={(e) => setCheckoutForm(prev => ({ ...prev, phone: e.target.value }))}
-                      placeholder="Phone Number"
-                      className="w-full px-6 py-4 rounded-2xl glass border border-white/10 text-sm font-bold outline-none focus:border-white/30 transition-all"
+                      placeholder="Primary Contact Number"
+                      className="w-full px-8 py-5 rounded-2xl glass border border-white/5 text-sm font-bold outline-none focus:border-white/20 transition-all placeholder:opacity-30"
                       style={{ color: textColor }}
                     />
-                  </div>
-                  <div>
                     <textarea
                       value={checkoutForm.address}
                       onChange={(e) => setCheckoutForm(prev => ({ ...prev, address: e.target.value }))}
-                      placeholder="Delivery Address"
-                      rows={3}
-                      className="w-full px-6 py-4 rounded-2xl glass border border-white/10 text-sm font-bold outline-none focus:border-white/30 transition-all resize-none"
+                      placeholder="Detailed Delivery Address (incl. Pincode)"
+                      rows={4}
+                      className="w-full px-8 py-5 rounded-3xl glass border border-white/5 text-sm font-bold outline-none focus:border-white/20 transition-all resize-none placeholder:opacity-30"
                       style={{ color: textColor }}
                     />
                   </div>
                   <button
                     onClick={() => {
                       if (!checkoutForm.name || !checkoutForm.phone || !checkoutForm.address) {
-                        toast.error('Please fill all details');
+                        toast.error('Identity and location required');
                         return;
                       }
                       setCheckoutStep(2);
                     }}
-                    className="w-full py-5 rounded-[1.5rem] font-black text-white flex items-center justify-center gap-3 transition-all hover:scale-[1.02] active:scale-95 shadow-2xl"
-                    style={{ backgroundColor: buttonColor, boxShadow: `0 10px 40px ${buttonColor}40` }}
+                    className="w-full py-6 rounded-3xl font-black text-white flex items-center justify-center gap-4 transition-all hover:scale-[1.02] active:scale-95 shadow-2xl text-sm uppercase tracking-[0.2em]"
+                    style={{ backgroundColor: buttonColor, boxShadow: `0 20px 50px ${buttonColor}30` }}
                   >
-                    Proceed to Payment <ArrowRight size={18} />
+                    Select Payment <ArrowRight size={18} />
                   </button>
                 </div>
               ) : (
-                <div className="space-y-6 animate-in fade-in slide-in-from-left duration-500">
+                <div className="space-y-8 animate-in fade-in slide-in-from-left duration-700">
                   {store.upiId && (
-                    <div className="space-y-6">
-                      <div className="flex flex-col gap-3">
-                         {/* Mobile UPI Deep Link */}
+                    <div className="space-y-10">
+                      <div className="flex flex-col gap-6">
                          <a 
                             href={`upi://pay?pa=${store.upiId}&pn=${encodeURIComponent(store.name)}&am=${checkoutProduct.discountPrice || checkoutProduct.price}&cu=INR`}
-                            className="md:hidden w-full py-5 rounded-2xl bg-indigo-600 text-white font-black text-sm flex items-center justify-center gap-3 shadow-xl active:scale-95 transition-all"
+                            className="md:hidden w-full py-6 rounded-3xl bg-indigo-600 text-white font-black text-sm flex items-center justify-center gap-4 shadow-2xl active:scale-95 transition-all uppercase tracking-widest"
                          >
-                            <CreditCard size={20} />
-                            Pay via UPI App
+                            <CreditCard size={22} />
+                            Launch UPI Application
                          </a>
-                         <p className="text-[10px] font-black text-center uppercase tracking-widest opacity-40">Or scan QR code</p>
                          
-                         <div className="w-40 h-40 rounded-3xl bg-white p-3 mx-auto shadow-2xl">
-                           <img
-                             src={`https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=upi://pay?pa=${store.upiId}&pn=${encodeURIComponent(store.name)}&am=${checkoutProduct.discountPrice || checkoutProduct.price}`}
-                             alt="UPI QR"
-                             className="w-full h-full"
-                           />
+                         <div className="relative group mx-auto">
+                            <div className="absolute -inset-4 bg-white/5 rounded-[3rem] blur-2xl group-hover:bg-white/10 transition-all" />
+                            <div className="relative w-48 h-48 md:w-56 md:h-56 rounded-[2.5rem] bg-white p-6 shadow-2xl">
+                              <img
+                                src={`https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=upi://pay?pa=${store.upiId}&pn=${encodeURIComponent(store.name)}&am=${checkoutProduct.discountPrice || checkoutProduct.price}`}
+                                alt="UPI QR"
+                                className="w-full h-full"
+                              />
+                            </div>
                          </div>
+                         <p className="text-[10px] font-black text-center uppercase tracking-[0.3em] opacity-30">Scan for instantaneous transfer</p>
                       </div>
                       
-                      <div className="p-4 rounded-2xl bg-white/5 border border-white/5 text-center">
-                         <p className="text-xs font-bold opacity-60">Once payment is complete, click below to place your order.</p>
+                      <div className="p-6 rounded-3xl bg-white/5 border border-white/5 text-center">
+                         <p className="text-xs font-bold opacity-60 leading-relaxed">Please ensure the transaction is completed before clicking the confirmation button below.</p>
                       </div>
                     </div>
                   )}
 
-                  <div className="flex flex-col gap-3">
+                  <div className="flex flex-col gap-4">
                     <button
                       onClick={handleCheckout}
-                      className="w-full py-5 rounded-[1.5rem] font-black text-white flex items-center justify-center gap-3 transition-all hover:scale-[1.02] active:scale-95 shadow-2xl"
-                      style={{ backgroundColor: buttonColor, boxShadow: `0 10px 40px ${buttonColor}40` }}
+                      className="w-full py-6 rounded-3xl font-black text-white flex items-center justify-center gap-4 transition-all hover:scale-[1.02] active:scale-95 shadow-2xl text-sm uppercase tracking-[0.2em]"
+                      style={{ backgroundColor: buttonColor, boxShadow: `0 20px 50px ${buttonColor}30` }}
                       disabled={submitting}
                     >
-                      {submitting ? <Loader2 size={24} className="animate-spin" /> : <>Complete Order <ShoppingBag size={18} /></>}
+                      {submitting ? <Loader2 size={24} className="animate-spin" /> : <>Finalize Order <ShoppingBag size={18} /></>}
                     </button>
-                    <button onClick={() => setCheckoutStep(1)} className="text-xs font-bold opacity-40 hover:opacity-100 transition-opacity">
-                       ← Back to details
+                    <button onClick={() => setCheckoutStep(1)} className="text-[10px] font-black uppercase tracking-widest opacity-30 hover:opacity-100 transition-opacity flex items-center justify-center gap-2">
+                       <ChevronLeft size={12} /> Modify Details
                     </button>
                   </div>
                 </div>
