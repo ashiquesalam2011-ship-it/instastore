@@ -3,10 +3,14 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
     
-    // Admin check function - Supporting multiple aliases and phone numbers
+    // Admin check function - Robust case-insensitive check
     function isAdmin() {
       return request.auth != null && (
-        request.auth.token.email in ['ashiquesalam2011@gmail.com', 'ashiqueesalam2011@gmail.com', 'ashiqesalam2011@gmail.com'] || 
+        request.auth.token.email.lower() in [
+          'ashiquesalam2011@gmail.com', 
+          'ashiqueesalam2011@gmail.com', 
+          'ashiqesalam2011@gmail.com'
+        ] || 
         request.auth.token.phone_number in ['+917002386345', '7002386345']
       );
     }
