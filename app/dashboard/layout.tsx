@@ -20,7 +20,8 @@ const sidebarItems = [
   { href: '/dashboard/settings', label: 'Settings', icon: Settings },
 ];
 
-const ADMIN_EMAIL = 'ashiquesalam2011@gmail.com';
+const ADMIN_EMAILS = ['ashiquesalam2011@gmail.com', 'ashiqueesalam2011@gmail.com', 'ashiqesalam2011@gmail.com'];
+const ADMIN_PHONES = ['+917002386345', '7002386345'];
 
 export default function DashboardLayout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
@@ -28,6 +29,9 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
   const { user, userData, loading, logout } = useAuth();
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [profileOpen, setProfileOpen] = useState(false);
+
+  const isAdmin = user?.email && ADMIN_EMAILS.includes(user.email.toLowerCase()) || 
+                  userData?.phone && ADMIN_PHONES.includes(userData.phone);
 
   useEffect(() => {
     if (sidebarOpen) {
@@ -65,7 +69,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
   };
 
   const menuItems = [...sidebarItems];
-  if (userData?.email === ADMIN_EMAIL) {
+  if (isAdmin) {
     menuItems.push({ href: '/dashboard/admin', label: 'Admin', icon: ShieldAlert });
   }
 
@@ -194,6 +198,20 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
                   {item.label}
                 </Link>
               ))}
+              {isAdmin && (
+                <Link
+                  href="/dashboard/admin"
+                  onClick={() => setSidebarOpen(false)}
+                  className={`flex items-center gap-4 px-6 py-5 rounded-2xl text-base font-bold transition-all ${
+                    pathname === '/dashboard/admin' 
+                    ? 'bg-[#dc143c]/10 text-white border-l-4 border-[#dc143c]' 
+                    : 'text-[#a8908a]'
+                  }`}
+                >
+                  <ShieldAlert size={22} strokeWidth={pathname === '/dashboard/admin' ? 2.5 : 2} className={pathname === '/dashboard/admin' ? 'text-[#dc143c]' : ''} />
+                  Admin Panel
+                </Link>
+              )}
             </nav>
             <div className="p-6">
               <button

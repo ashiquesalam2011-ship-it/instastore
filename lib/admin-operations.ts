@@ -27,13 +27,37 @@ export async function getAllStores() {
 }
 
 export async function getAllOrders() {
-  const snap = await getDocs(collectionGroup(db, 'orders'));
-  return snap.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+  try {
+    const snap = await getDocs(collectionGroup(db, 'orders'));
+    return snap.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+  } catch (err) {
+    console.warn("Orders collectionGroup failed, using fallback:", err);
+    // Fallback: Fetch from all stores (slower but safer)
+    const stores = await getAllStores();
+    const allOrders: any[] = [];
+    await Promise.all(stores.map(async (store) => {
+      const snap = await getDocs(collection(db, 'stores', store.id, 'orders'));
+      snap.docs.forEach(d => allOrders.push({ id: d.id, ...d.data(), storeId: store.id }));
+    }));
+    return allOrders;
+  }
 }
 
 export async function getAllProducts() {
-  const snap = await getDocs(collectionGroup(db, 'products'));
-  return snap.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+  try {
+    const snap = await getDocs(collectionGroup(db, 'products'));
+    return snap.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+  } catch (err) {
+    console.warn("Products collectionGroup failed, using fallback:", err);
+    // Fallback: Fetch from all stores
+    const stores = await getAllStores();
+    const allProducts: any[] = [];
+    await Promise.all(stores.map(async (store) => {
+      const snap = await getDocs(collection(db, 'stores', store.id, 'products'));
+      snap.docs.forEach(d => allProducts.push({ id: d.id, ...d.data(), storeId: store.id }));
+    }));
+    return allProducts;
+  }
 }
 
 export async function getCoupons() {

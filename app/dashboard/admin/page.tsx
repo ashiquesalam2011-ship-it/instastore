@@ -13,9 +13,13 @@ import { uploadFile } from '@/lib/store-operations';
 import { getPlatformSettings, updatePlatformSettings } from '@/lib/admin-operations';
 import toast from 'react-hot-toast';
 
+const ADMIN_EMAILS = ['ashiquesalam2011@gmail.com', 'ashiqueesalam2011@gmail.com', 'ashiqesalam2011@gmail.com'];
+const ADMIN_PHONES = ['+917002386345', '7002386345'];
+
 export default function AdminDashboard() {
-  const { user } = useAuth();
-  const isAdmin = user?.email === 'ashiquesalam2011@gmail.com';
+  const { user, userData } = useAuth();
+  const isAdmin = (user?.email && ADMIN_EMAILS.includes(user.email.toLowerCase())) || 
+                  (userData?.phone && ADMIN_PHONES.includes(userData.phone));
   
   const [stores, setStores] = useState<any[]>([]);
   const [orders, setOrders] = useState<any[]>([]);
@@ -114,14 +118,6 @@ export default function AdminDashboard() {
     setUploading(false);
   };
 
-  if (loading) {
-    return (
-      <div className="flex flex-col items-center justify-center py-20 space-y-4">
-        <div className="w-10 h-10 border-2 border-[#dc143c]/10 border-t-[#dc143c] rounded-full animate-spin" />
-      </div>
-    );
-  }
-
   if (!isAdmin) {
     return (
       <div className="flex flex-col items-center justify-center min-h-[60vh] text-center p-6">
@@ -152,162 +148,171 @@ export default function AdminDashboard() {
           <button onClick={() => setShowCouponModal(true)} className="btn-secondary flex-1 sm:flex-none flex items-center justify-center gap-2 px-4 py-3 text-xs">
             <Tag size={16} /> Coupons
           </button>
-          <button onClick={fetchData} className="btn-primary flex-1 sm:flex-none flex items-center justify-center gap-2 px-4 py-3 text-xs">
-            <RefreshCcw size={16} /> Refresh
+          <button onClick={fetchData} className="btn-primary flex-1 sm:flex-none flex items-center justify-center gap-2 px-4 py-3 text-xs" disabled={loading}>
+            {loading ? <Loader2 size={16} className="animate-spin" /> : <><RefreshCcw size={16} /> Refresh</>}
           </button>
         </div>
       </div>
 
-      {activeTab === 'overview' ? (
-        <div className="space-y-10">
-          {/* Stats Grid */}
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-6">
-            {[
-              { label: 'Total Stores', value: stores.length, icon: Users, color: 'text-blue-400', bg: 'bg-blue-400/10' },
-              { label: 'Total Orders', value: orders.length, icon: ShoppingBag, color: 'text-green-400', bg: 'bg-green-400/10' },
-              { label: 'Total Products', value: products.length, icon: Package, color: 'text-purple-400', bg: 'bg-purple-400/10' },
-              { label: 'Revenue', value: `₹${orders.reduce((acc, o) => acc + (o.amount || 0), 0).toLocaleString()}`, icon: CreditCard, color: 'text-[#dc143c]', bg: 'bg-[#dc143c]/10' },
-            ].map((stat, i) => (
-              <div key={i} className="glass-card p-4 md:p-6 text-center lg:text-left">
-                <div className="flex items-center justify-center lg:justify-start mb-3 md:mb-4">
-                  <div className={`w-10 h-10 md:w-12 md:h-12 rounded-xl ${stat.bg} flex items-center justify-center`}>
-                    <stat.icon size={18} className={stat.color} />
+      {loading ? (
+        <div className="flex flex-col items-center justify-center py-20">
+           <div className="w-10 h-10 border-2 border-[#dc143c]/10 border-t-[#dc143c] rounded-full animate-spin" />
+           <p className="text-[10px] font-black text-[#a8908a] uppercase tracking-widest mt-4 animate-pulse">Aggregating platform data...</p>
+        </div>
+      ) : (
+        <>
+          {activeTab === 'overview' ? (
+            <div className="space-y-10">
+              {/* Stats Grid */}
+              <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-6">
+                {[
+                  { label: 'Total Stores', value: stores.length, icon: Users, color: 'text-blue-400', bg: 'bg-blue-400/10' },
+                  { label: 'Total Orders', value: orders.length, icon: ShoppingBag, color: 'text-green-400', bg: 'bg-green-400/10' },
+                  { label: 'Total Products', value: products.length, icon: Package, color: 'text-purple-400', bg: 'bg-purple-400/10' },
+                  { label: 'Revenue', value: `₹${orders.reduce((acc, o) => acc + (o.amount || 0), 0).toLocaleString()}`, icon: CreditCard, color: 'text-[#dc143c]', bg: 'bg-[#dc143c]/10' },
+                ].map((stat, i) => (
+                  <div key={i} className="glass-card p-4 md:p-6 text-center lg:text-left">
+                    <div className="flex items-center justify-center lg:justify-start mb-3 md:mb-4">
+                      <div className={`w-10 h-10 md:w-12 md:h-12 rounded-xl ${stat.bg} flex items-center justify-center`}>
+                        <stat.icon size={18} className={stat.color} />
+                      </div>
+                    </div>
+                    <p className="text-[10px] font-black text-[#a8908a] uppercase tracking-widest truncate">{stat.label}</p>
+                    <h3 className="text-lg md:text-2xl font-black text-white mt-1">{stat.value}</h3>
+                  </div>
+                ))}
+              </div>
+
+              {errorType === 'index' && (
+                <div className="glass-card p-6 md:p-10 border-[#dc143c]/30 bg-[#dc143c]/5 animate-in slide-in-from-top-4 duration-500">
+                   <div className="flex flex-col md:flex-row items-center gap-6 text-center md:text-left">
+                      <div className="w-16 h-16 rounded-3xl bg-[#dc143c]/20 flex items-center justify-center shrink-0">
+                         <Shield size={32} className="text-[#dc143c]" />
+                      </div>
+                      <div>
+                         <h2 className="text-xl font-black text-white mb-2">Setup Required: Firebase Indexes</h2>
+                         <p className="text-sm text-[#a8908a] font-medium leading-relaxed max-w-2xl">
+                            To show global stats (Total Stores, Orders, etc.), Firebase requires specific "Collection Group Indexes". 
+                            Please check your **Browser Console (F12)** — you will see a direct link from Firebase. Click it and click "Create" to fix this view.
+                         </p>
+                      </div>
+                      <button onClick={fetchData} className="btn-primary px-8 py-4 whitespace-nowrap">
+                         Retry Now
+                      </button>
+                   </div>
+                </div>
+              )}
+
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 md:gap-8">
+                {/* Recent Stores */}
+                <div className="glass-card p-0 overflow-hidden">
+                  <div className="p-4 md:p-6 border-b border-white/5 flex items-center justify-between">
+                    <h2 className="text-base md:text-lg font-bold text-white">Recent Stores</h2>
+                    <span className="text-[10px] font-black text-[#dc143c] uppercase tracking-widest">{stores.length}</span>
+                  </div>
+                  <div className="divide-y divide-white/5 max-h-[400px] overflow-y-auto no-scrollbar">
+                    {stores.length === 0 ? (
+                      <div className="p-10 text-center text-[#a8908a] text-xs">No stores found</div>
+                    ) : stores.map((store) => (
+                      <div key={store.id} className="p-3 md:p-4 flex items-center justify-between hover:bg-white/[0.02] transition-colors">
+                        <div className="flex items-center gap-3">
+                          <div className="w-8 h-8 md:w-10 md:h-10 rounded-lg bg-white/5 flex items-center justify-center border border-white/10 shrink-0">
+                            {store.logo ? <img src={store.logo} className="w-full h-full rounded-lg object-cover" /> : <Users size={16} className="text-white/40" />}
+                          </div>
+                          <div className="min-w-0">
+                            <p className="font-bold text-white text-xs md:text-sm truncate">{store.name || 'Unnamed'}</p>
+                            <p className="text-[10px] text-[#a8908a] font-medium truncate">{store.email || 'No email'}</p>
+                          </div>
+                        </div>
+                        <div className="text-right shrink-0">
+                           <p className="text-[10px] md:text-xs font-bold text-[#dc143c]">/{store.slug}</p>
+                           <p className="text-[8px] md:text-[10px] text-[#a8908a] font-medium">{store.createdAt?.seconds ? new Date(store.createdAt.seconds * 1000).toLocaleDateString() : 'Recent'}</p>
+                        </div>
+                      </div>
+                    ))}
                   </div>
                 </div>
-                <p className="text-[10px] font-black text-[#a8908a] uppercase tracking-widest truncate">{stat.label}</p>
-                <h3 className="text-lg md:text-2xl font-black text-white mt-1">{stat.value}</h3>
-              </div>
-            ))}
-          </div>
 
-          {errorType === 'index' && (
-            <div className="glass-card p-6 md:p-10 border-[#dc143c]/30 bg-[#dc143c]/5 animate-in slide-in-from-top-4 duration-500">
-               <div className="flex flex-col md:flex-row items-center gap-6 text-center md:text-left">
-                  <div className="w-16 h-16 rounded-3xl bg-[#dc143c]/20 flex items-center justify-center shrink-0">
-                     <Shield size={32} className="text-[#dc143c]" />
+                {/* Recent Orders */}
+                <div className="glass-card p-0 overflow-hidden">
+                  <div className="p-4 md:p-6 border-b border-white/5 flex items-center justify-between">
+                    <h2 className="text-base md:text-lg font-bold text-white">Recent Orders</h2>
+                    <span className="text-[10px] font-black text-[#dc143c] uppercase tracking-widest">{orders.length}</span>
                   </div>
-                  <div>
-                     <h2 className="text-xl font-black text-white mb-2">Setup Required: Firebase Indexes</h2>
-                     <p className="text-sm text-[#a8908a] font-medium leading-relaxed max-w-2xl">
-                        To show global stats (Total Stores, Orders, etc.), Firebase requires specific "Collection Group Indexes". 
-                        Please check your **Browser Console (F12)** — you will see a direct link from Firebase. Click it and click "Create" to fix this view.
-                     </p>
+                  <div className="divide-y divide-white/5 max-h-[400px] overflow-y-auto no-scrollbar">
+                     {orders.length === 0 ? (
+                      <div className="p-10 text-center text-[#a8908a] text-xs">No orders found</div>
+                    ) : orders.map((order) => (
+                      <div key={order.id} className="p-3 md:p-4 flex items-center justify-between hover:bg-white/[0.02] transition-colors">
+                        <div className="flex items-center gap-3">
+                          <div className="w-8 h-8 md:w-10 md:h-10 rounded-lg bg-green-500/10 flex items-center justify-center border border-green-500/20 shrink-0">
+                            <ShoppingBag size={16} className="text-green-400" />
+                          </div>
+                          <div className="min-w-0">
+                            <p className="font-bold text-white text-xs md:text-sm truncate">{order.productName || 'Order'}</p>
+                            <p className="text-[10px] text-[#a8908a] font-medium truncate">To: {order.customerName}</p>
+                          </div>
+                        </div>
+                        <div className="text-right shrink-0">
+                           <p className="text-[10px] md:text-xs font-bold text-white">₹{order.amount}</p>
+                           <p className="text-[8px] md:text-[10px] text-green-400 font-black uppercase tracking-tighter">{order.paymentStatus}</p>
+                        </div>
+                      </div>
+                    ))}
                   </div>
-                  <button onClick={fetchData} className="btn-primary px-8 py-4 whitespace-nowrap">
-                     Retry Now
-                  </button>
+                </div>
+              </div>
+            </div>
+          ) : (
+            <div className="max-w-2xl animate-in slide-in-from-right duration-500">
+               <div className="glass-card p-6 md:p-10">
+                  <div className="flex items-center gap-4 mb-8">
+                     <div className="w-12 h-12 rounded-2xl bg-[#dc143c]/10 flex items-center justify-center">
+                        <ImageIcon size={24} className="text-[#dc143c]" />
+                     </div>
+                     <div>
+                        <h2 className="text-xl font-black text-white">Dashboard Preview</h2>
+                        <p className="text-xs text-[#a8908a] font-medium mt-1">This image will be shown on the landing page</p>
+                     </div>
+                  </div>
+
+                  <div className="space-y-8">
+                     <div className="relative aspect-video rounded-3xl overflow-hidden bg-white/5 border border-white/10 group">
+                        {platformSettings?.dashboardPreview ? (
+                          <img src={platformSettings.dashboardPreview} className="w-full h-full object-cover" />
+                        ) : (
+                          <div className="absolute inset-0 flex flex-col items-center justify-center text-[#a8908a]">
+                             <ImageIcon size={48} className="mb-4 opacity-20" />
+                             <p className="text-xs font-bold uppercase tracking-widest">No preview image</p>
+                          </div>
+                        )}
+                        <label className="absolute inset-0 bg-black/60 backdrop-blur-sm opacity-0 group-hover:opacity-100 transition-all flex flex-col items-center justify-center cursor-pointer">
+                           <Camera size={32} className="text-white mb-2" />
+                           <span className="text-xs font-black text-white uppercase tracking-widest">Change Photo</span>
+                           <input type="file" className="hidden" accept="image/*" onChange={handleUploadPreview} disabled={uploading} />
+                        </label>
+                        {uploading && (
+                          <div className="absolute inset-0 bg-black/40 backdrop-blur-md flex items-center justify-center">
+                             <Loader2 size={32} className="text-white animate-spin" />
+                          </div>
+                        )}
+                     </div>
+
+                     <div className="p-6 rounded-3xl bg-green-500/5 border border-green-500/10 flex items-start gap-4">
+                        <CheckCircle2 size={20} className="text-green-500 shrink-0 mt-1" />
+                        <div>
+                           <p className="text-sm font-bold text-white mb-1">Live Preview Enabled</p>
+                           <p className="text-xs text-[#a8908a] font-medium leading-relaxed">Your dashboard screenshot will appear in the "Platform Showcase" section of the landing page to attract new creators.</p>
+                        </div>
+                     </div>
+                  </div>
                </div>
             </div>
           )}
-
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 md:gap-8">
-            {/* Recent Stores */}
-            <div className="glass-card p-0 overflow-hidden">
-              <div className="p-4 md:p-6 border-b border-white/5 flex items-center justify-between">
-                <h2 className="text-base md:text-lg font-bold text-white">Recent Stores</h2>
-                <span className="text-[10px] font-black text-[#dc143c] uppercase tracking-widest">{stores.length}</span>
-              </div>
-              <div className="divide-y divide-white/5 max-h-[400px] overflow-y-auto no-scrollbar">
-                {stores.length === 0 ? (
-                  <div className="p-10 text-center text-[#a8908a] text-xs">No stores found</div>
-                ) : stores.map((store) => (
-                  <div key={store.id} className="p-3 md:p-4 flex items-center justify-between hover:bg-white/[0.02] transition-colors">
-                    <div className="flex items-center gap-3">
-                      <div className="w-8 h-8 md:w-10 md:h-10 rounded-lg bg-white/5 flex items-center justify-center border border-white/10 shrink-0">
-                        {store.logo ? <img src={store.logo} className="w-full h-full rounded-lg object-cover" /> : <Users size={16} className="text-white/40" />}
-                      </div>
-                      <div className="min-w-0">
-                        <p className="font-bold text-white text-xs md:text-sm truncate">{store.name || 'Unnamed'}</p>
-                        <p className="text-[10px] text-[#a8908a] font-medium truncate">{store.email || 'No email'}</p>
-                      </div>
-                    </div>
-                    <div className="text-right shrink-0">
-                       <p className="text-[10px] md:text-xs font-bold text-[#dc143c]">/{store.slug}</p>
-                       <p className="text-[8px] md:text-[10px] text-[#a8908a] font-medium">{store.createdAt?.seconds ? new Date(store.createdAt.seconds * 1000).toLocaleDateString() : 'Recent'}</p>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            {/* Recent Orders */}
-            <div className="glass-card p-0 overflow-hidden">
-              <div className="p-4 md:p-6 border-b border-white/5 flex items-center justify-between">
-                <h2 className="text-base md:text-lg font-bold text-white">Recent Orders</h2>
-                <span className="text-[10px] font-black text-[#dc143c] uppercase tracking-widest">{orders.length}</span>
-              </div>
-              <div className="divide-y divide-white/5 max-h-[400px] overflow-y-auto no-scrollbar">
-                 {orders.length === 0 ? (
-                  <div className="p-10 text-center text-[#a8908a] text-xs">No orders found</div>
-                ) : orders.map((order) => (
-                  <div key={order.id} className="p-3 md:p-4 flex items-center justify-between hover:bg-white/[0.02] transition-colors">
-                    <div className="flex items-center gap-3">
-                      <div className="w-8 h-8 md:w-10 md:h-10 rounded-lg bg-green-500/10 flex items-center justify-center border border-green-500/20 shrink-0">
-                        <ShoppingBag size={16} className="text-green-400" />
-                      </div>
-                      <div className="min-w-0">
-                        <p className="font-bold text-white text-xs md:text-sm truncate">{order.productName || 'Order'}</p>
-                        <p className="text-[10px] text-[#a8908a] font-medium truncate">To: {order.customerName}</p>
-                      </div>
-                    </div>
-                    <div className="text-right shrink-0">
-                       <p className="text-[10px] md:text-xs font-bold text-white">₹{order.amount}</p>
-                       <p className="text-[8px] md:text-[10px] text-green-400 font-black uppercase tracking-tighter">{order.paymentStatus}</p>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        </div>
-      ) : (
-        <div className="max-w-2xl animate-in slide-in-from-right duration-500">
-           <div className="glass-card p-6 md:p-10">
-              <div className="flex items-center gap-4 mb-8">
-                 <div className="w-12 h-12 rounded-2xl bg-[#dc143c]/10 flex items-center justify-center">
-                    <ImageIcon size={24} className="text-[#dc143c]" />
-                 </div>
-                 <div>
-                    <h2 className="text-xl font-black text-white">Dashboard Preview</h2>
-                    <p className="text-xs text-[#a8908a] font-medium mt-1">This image will be shown on the landing page</p>
-                 </div>
-              </div>
-
-              <div className="space-y-8">
-                 <div className="relative aspect-video rounded-3xl overflow-hidden bg-white/5 border border-white/10 group">
-                    {platformSettings?.dashboardPreview ? (
-                      <img src={platformSettings.dashboardPreview} className="w-full h-full object-cover" />
-                    ) : (
-                      <div className="absolute inset-0 flex flex-col items-center justify-center text-[#a8908a]">
-                         <ImageIcon size={48} className="mb-4 opacity-20" />
-                         <p className="text-xs font-bold uppercase tracking-widest">No preview image</p>
-                      </div>
-                    )}
-                    <label className="absolute inset-0 bg-black/60 backdrop-blur-sm opacity-0 group-hover:opacity-100 transition-all flex flex-col items-center justify-center cursor-pointer">
-                       <Camera size={32} className="text-white mb-2" />
-                       <span className="text-xs font-black text-white uppercase tracking-widest">Change Photo</span>
-                       <input type="file" className="hidden" accept="image/*" onChange={handleUploadPreview} disabled={uploading} />
-                    </label>
-                    {uploading && (
-                      <div className="absolute inset-0 bg-black/40 backdrop-blur-md flex items-center justify-center">
-                         <Loader2 size={32} className="text-white animate-spin" />
-                      </div>
-                    )}
-                 </div>
-
-                 <div className="p-6 rounded-3xl bg-green-500/5 border border-green-500/10 flex items-start gap-4">
-                    <CheckCircle2 size={20} className="text-green-500 shrink-0 mt-1" />
-                    <div>
-                       <p className="text-sm font-bold text-white mb-1">Live Preview Enabled</p>
-                       <p className="text-xs text-[#a8908a] font-medium leading-relaxed">Your dashboard screenshot will appear in the "Platform Showcase" section of the landing page to attract new creators.</p>
-                    </div>
-                 </div>
-              </div>
-           </div>
-        </div>
+        </>
       )}
 
-      {/* Coupon Modal - Full width on mobile */}
+      {/* Coupon Modal */}
       {showCouponModal && (
         <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 md:p-6 overflow-hidden">
           <div className="absolute inset-0 bg-[#0d0404]/90 backdrop-blur-sm animate-in fade-in duration-300" onClick={() => setShowCouponModal(false)} />
@@ -320,7 +325,6 @@ export default function AdminDashboard() {
              </div>
 
              <div className="space-y-6">
-                {/* Coupon List */}
                 <div className="space-y-2 max-h-[150px] md:max-h-[200px] overflow-y-auto no-scrollbar mb-6">
                    {coupons.length === 0 ? (
                      <p className="text-center text-[#a8908a] text-xs py-4">No coupons active</p>
