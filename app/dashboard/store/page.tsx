@@ -61,15 +61,15 @@ export default function MyStorePage() {
     try {
       const url = await uploadFile(`stores/${user?.uid}/${type}-${Date.now()}`, file);
       setStoreData(prev => ({ ...prev, [type]: url }));
-      toast.success(`${type === 'logo' ? 'Signature' : 'Backdrop'} manifested`);
+      toast.success(`${type === 'logo' ? 'Logo' : 'Banner'} uploaded!`);
     } catch {
-      toast.error('Manifestation failed');
+      toast.error('Upload failed');
     }
   };
 
   const handleSave = async () => {
     if (!storeData.name || !storeData.slug) {
-      toast.error('Store identity and coordinates are required');
+      toast.error('Store name and URL are required');
       return;
     }
     setSaving(true);
@@ -80,19 +80,18 @@ export default function MyStorePage() {
         await createStore(user.uid, storeData);
         window.location.reload();
       }
-      toast.success('Commercial parameters secured');
+      toast.success('Store details saved!');
     } catch (err: unknown) {
       const error = err as { message?: string };
-      toast.error(error.message || 'Securing failed');
+      toast.error(error.message || 'Failed to save');
     }
     setSaving(false);
   };
 
   if (loading) {
     return (
-      <div className="flex flex-col items-center justify-center py-32 space-y-4">
-        <div className="w-12 h-12 border-2 border-[#dc143c]/10 border-t-[#dc143c] rounded-full animate-spin" />
-        <p className="text-[10px] font-black uppercase tracking-[0.3em] text-[#dc143c] animate-pulse">Establishing Connection</p>
+      <div className="flex flex-col items-center justify-center py-20 space-y-4">
+        <div className="w-10 h-10 border-2 border-[#dc143c]/10 border-t-[#dc143c] rounded-full animate-spin" />
       </div>
     );
   }
@@ -100,71 +99,67 @@ export default function MyStorePage() {
   return (
     <div className="max-w-7xl mx-auto pb-20">
       {/* ── Header ── */}
-      <div className="flex flex-col sm:flex-row items-start sm:items-end justify-between gap-6 mb-12">
-        <div className="space-y-1">
-          <p className="text-[10px] font-black uppercase tracking-[0.4em] text-[#dc143c]">Empire Coordinates</p>
-          <h1 className="text-4xl font-black text-white tracking-tight">Store Identity</h1>
-          <p className="text-xs font-bold text-[#a8908a] mt-2">Establish the fundamental parameters of your digital presence.</p>
+      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 mb-10">
+        <div>
+          <h1 className="text-3xl font-bold text-white tracking-tight">My Store</h1>
+          <p className="text-sm font-medium text-[#a8908a] mt-1">Manage your store details and contact info</p>
         </div>
-        <button onClick={handleSave} className="btn-primary flex items-center gap-2 group w-full sm:w-auto" disabled={saving}>
+        <button onClick={handleSave} className="btn-primary flex items-center gap-2 w-full sm:w-auto" disabled={saving}>
           {saving ? <Loader2 size={18} className="animate-spin" /> : <Save size={18} />}
-          <span className="font-black uppercase tracking-widest text-xs">Secure Identity</span>
+          <span className="font-bold">Save Changes</span>
         </button>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
         {/* Store Details */}
         <div className="glass-card p-8">
-          <div className="flex items-center gap-4 mb-10">
-            <div className="w-12 h-12 rounded-2xl bg-[#dc143c]/10 flex items-center justify-center border border-[#dc143c]/20">
-              <Globe size={22} className="text-[#dc143c]" />
+          <div className="flex items-center gap-3 mb-8">
+            <div className="w-10 h-10 rounded-xl bg-[#dc143c]/10 flex items-center justify-center border border-[#dc143c]/20">
+              <Store size={18} className="text-[#dc143c]" />
             </div>
-            <div>
-              <h2 className="text-xl font-black text-white">Foundation</h2>
-              <p className="text-[10px] font-bold text-[#a8908a] uppercase tracking-widest">General Identity</p>
-            </div>
+            <h2 className="text-lg font-bold text-white">Basic Info</h2>
           </div>
-          <div className="space-y-6">
+          <div className="space-y-5">
             <div>
-              <label className="block text-[10px] font-black text-[#dc143c] mb-3 uppercase tracking-[0.2em]">Store Nomenclature</label>
+              <label className="block text-xs font-bold text-[#dc143c] mb-2 uppercase tracking-widest">Store Name</label>
               <input
                 type="text"
                 value={storeData.name}
                 onChange={(e) => handleChange('name', e.target.value)}
-                placeholder="Ex. The Sterling Collection"
-                className="input-field !bg-white/[0.02] border-white/5 font-bold"
+                placeholder="Ex. My Awesome Store"
+                className="input-field !bg-white/[0.02] border-white/5"
               />
             </div>
             <div>
-              <label className="block text-[10px] font-black text-[#dc143c] mb-3 uppercase tracking-[0.2em]">Digital Coordinates (Slug)</label>
+              <label className="block text-xs font-bold text-[#dc143c] mb-2 uppercase tracking-widest">Store URL (Slug)</label>
               <div className="flex flex-col gap-2">
                 <input
                   type="text"
                   value={storeData.slug}
                   onChange={(e) => handleChange('slug', e.target.value)}
-                  placeholder="sterling-collection"
-                  className="input-field !bg-white/[0.02] border-white/5 font-bold"
+                  placeholder="my-awesome-store"
+                  className="input-field !bg-white/[0.02] border-white/5"
                 />
-                <p className="text-[10px] font-bold text-[#a8908a] opacity-60">Your store will live at: <span className="text-white">instant-store.in/customerstore/{storeData.slug}</span></p>
+                <p className="text-[10px] font-medium text-[#a8908a]">Your store link: <span className="text-white">instant-store.in/customerstore/{storeData.slug}</span></p>
               </div>
             </div>
             <div>
-              <label className="block text-[10px] font-black text-[#dc143c] mb-3 uppercase tracking-[0.2em]">Brand Tagline</label>
+              <label className="block text-xs font-bold text-[#dc143c] mb-2 uppercase tracking-widest">Tagline</label>
               <input
                 type="text"
                 value={storeData.tagline}
                 onChange={(e) => handleChange('tagline', e.target.value)}
-                placeholder="Ex. Curated Excellence for the Modern Era"
-                className="input-field !bg-white/[0.02] border-white/5 font-bold"
+                placeholder="A short catchphrase for your store"
+                className="input-field !bg-white/[0.02] border-white/5"
               />
             </div>
             <div>
-              <label className="block text-[10px] font-black text-[#dc143c] mb-3 uppercase tracking-[0.2em]">Brand Narrative</label>
+              <label className="block text-xs font-bold text-[#dc143c] mb-2 uppercase tracking-widest">Description</label>
               <textarea
                 value={storeData.description}
                 onChange={(e) => handleChange('description', e.target.value)}
-                placeholder="Express the ethos of your brand..."
-                className="input-field !bg-white/[0.02] border-white/5 font-bold min-h-[120px] resize-none"
+                placeholder="Tell customers about your brand..."
+                className="input-field !bg-white/[0.02] border-white/5 min-h-[100px] resize-none"
                 rows={4}
               />
             </div>
@@ -173,34 +168,31 @@ export default function MyStorePage() {
 
         {/* Branding */}
         <div className="glass-card p-8">
-           <div className="flex items-center gap-4 mb-10">
-            <div className="w-12 h-12 rounded-2xl bg-[#daa520]/10 flex items-center justify-center border border-[#daa520]/20">
-              <ImageIcon size={22} className="text-[#daa520]" />
+           <div className="flex items-center gap-3 mb-8">
+            <div className="w-10 h-10 rounded-xl bg-[#daa520]/10 flex items-center justify-center border border-[#daa520]/20">
+              <ImageIcon size={18} className="text-[#daa520]" />
             </div>
-            <div>
-              <h2 className="text-xl font-black text-white">Visual Assets</h2>
-              <p className="text-[10px] font-bold text-[#a8908a] uppercase tracking-widest">Brand Markings</p>
-            </div>
+            <h2 className="text-lg font-bold text-white">Images</h2>
           </div>
-          <div className="space-y-8">
+          <div className="space-y-6">
             {/* Logo Upload */}
             <div>
-              <label className="block text-[10px] font-black text-[#dc143c] mb-4 uppercase tracking-[0.2em]">Signature Mark (Logo)</label>
+              <label className="block text-xs font-bold text-[#dc143c] mb-3 uppercase tracking-widest">Store Logo</label>
               <div
                 onClick={() => logoRef.current?.click()}
-                className="group relative aspect-square max-w-[200px] mx-auto rounded-[2.5rem] border-2 border-dashed border-white/10 flex flex-col items-center justify-center cursor-pointer hover:border-[#dc143c]/50 hover:bg-[#dc143c]/5 transition-all overflow-hidden"
+                className="group relative aspect-square max-w-[150px] mx-auto rounded-2xl border-2 border-dashed border-white/10 flex flex-col items-center justify-center cursor-pointer hover:border-[#dc143c]/50 transition-all overflow-hidden"
               >
                 {storeData.logo ? (
                   <div className="relative w-full h-full">
-                    <img src={storeData.logo} alt="Signature" className="w-full h-full object-cover" />
-                    <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-all backdrop-blur-sm">
-                       <p className="text-[10px] font-black text-white uppercase tracking-widest">Refine Mark</p>
+                    <img src={storeData.logo} alt="Logo" className="w-full h-full object-cover" />
+                    <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-all">
+                       <p className="text-[10px] font-bold text-white uppercase tracking-widest">Change</p>
                     </div>
                   </div>
                 ) : (
                   <>
-                    <Upload size={32} className="text-white/20 group-hover:text-[#dc143c] transition-colors mb-3" />
-                    <p className="text-[10px] font-black text-white/20 uppercase tracking-widest group-hover:text-[#dc143c]">Upload Signature</p>
+                    <Upload size={24} className="text-[#a8908a] mb-2" />
+                    <p className="text-[10px] font-bold text-[#a8908a] uppercase tracking-widest">Upload Logo</p>
                   </>
                 )}
               </div>
@@ -214,22 +206,22 @@ export default function MyStorePage() {
             </div>
             {/* Banner Upload */}
             <div>
-              <label className="block text-[10px] font-black text-[#dc143c] mb-4 uppercase tracking-[0.2em]">Atmospheric Backdrop (Banner)</label>
+              <label className="block text-xs font-bold text-[#dc143c] mb-3 uppercase tracking-widest">Banner Image</label>
               <div
                 onClick={() => bannerRef.current?.click()}
-                className="group relative aspect-[21/9] rounded-[2rem] border-2 border-dashed border-white/10 flex flex-col items-center justify-center cursor-pointer hover:border-[#dc143c]/50 hover:bg-[#dc143c]/5 transition-all overflow-hidden"
+                className="group relative aspect-[21/9] rounded-xl border-2 border-dashed border-white/10 flex flex-col items-center justify-center cursor-pointer hover:border-[#dc143c]/50 transition-all overflow-hidden"
               >
                 {storeData.banner ? (
                   <div className="relative w-full h-full">
-                    <img src={storeData.banner} alt="Backdrop" className="w-full h-full object-cover" />
-                    <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-all backdrop-blur-sm">
-                       <p className="text-[10px] font-black text-white uppercase tracking-widest">Update Backdrop</p>
+                    <img src={storeData.banner} alt="Banner" className="w-full h-full object-cover" />
+                    <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-all">
+                       <p className="text-[10px] font-bold text-white uppercase tracking-widest">Change</p>
                     </div>
                   </div>
                 ) : (
                   <>
-                    <ImageIcon size={32} className="text-white/20 group-hover:text-[#dc143c] transition-colors mb-3" />
-                    <p className="text-[10px] font-black text-white/20 uppercase tracking-widest group-hover:text-[#dc143c]">Upload Backdrop</p>
+                    <ImageIcon size={24} className="text-[#a8908a] mb-2" />
+                    <p className="text-[10px] font-bold text-[#a8908a] uppercase tracking-widest">Upload Banner</p>
                   </>
                 )}
               </div>
@@ -246,43 +238,40 @@ export default function MyStorePage() {
 
         {/* Contact Info */}
         <div className="glass-card p-8">
-          <div className="flex items-center gap-4 mb-10">
-            <div className="w-12 h-12 rounded-2xl bg-indigo-500/10 flex items-center justify-center border border-indigo-500/20">
-              <MessageSquare size={22} className="text-indigo-400" />
+          <div className="flex items-center gap-3 mb-8">
+            <div className="w-10 h-10 rounded-xl bg-indigo-500/10 flex items-center justify-center border border-indigo-500/20">
+              <Phone size={18} className="text-indigo-400" />
             </div>
-            <div>
-              <h2 className="text-xl font-black text-white">Concierge Details</h2>
-              <p className="text-[10px] font-bold text-[#a8908a] uppercase tracking-widest">Communication Lines</p>
-            </div>
+            <h2 className="text-lg font-bold text-white">Contact Info</h2>
           </div>
-          <div className="space-y-6">
+          <div className="space-y-5">
             <div>
-              <label className="block text-[10px] font-black text-[#dc143c] mb-3 uppercase tracking-[0.2em]">WhatsApp Direct Line</label>
+              <label className="block text-xs font-bold text-[#dc143c] mb-2 uppercase tracking-widest">WhatsApp Number</label>
               <input
                 type="tel"
                 value={storeData.whatsapp}
                 onChange={(e) => handleChange('whatsapp', e.target.value)}
-                placeholder="+91 98765 43210"
-                className="input-field !bg-white/[0.02] border-white/5 font-bold"
+                placeholder="+91 00000 00000"
+                className="input-field !bg-white/[0.02] border-white/5"
               />
             </div>
             <div>
-              <label className="block text-[10px] font-black text-[#dc143c] mb-3 uppercase tracking-[0.2em]">Official Correspondence Email</label>
+              <label className="block text-xs font-bold text-[#dc143c] mb-2 uppercase tracking-widest">Email Address</label>
               <input
                 type="email"
                 value={storeData.email}
                 onChange={(e) => handleChange('email', e.target.value)}
-                placeholder="curator@brand.com"
-                className="input-field !bg-white/[0.02] border-white/5 font-bold"
+                placeholder="store@example.com"
+                className="input-field !bg-white/[0.02] border-white/5"
               />
             </div>
             <div>
-              <label className="block text-[10px] font-black text-[#dc143c] mb-3 uppercase tracking-[0.2em]">Physical Domain (Address)</label>
+              <label className="block text-xs font-bold text-[#dc143c] mb-2 uppercase tracking-widest">Store Address</label>
               <textarea
                 value={storeData.address}
                 onChange={(e) => handleChange('address', e.target.value)}
-                placeholder="Your primary commercial location..."
-                className="input-field !bg-white/[0.02] border-white/5 font-bold min-h-[100px] resize-none"
+                placeholder="Your store address..."
+                className="input-field !bg-white/[0.02] border-white/5 min-h-[100px] resize-none"
                 rows={3}
               />
             </div>
@@ -293,45 +282,42 @@ export default function MyStorePage() {
         <div className="glass-card p-8 relative overflow-hidden">
           {userData?.plan !== 'pro' && (
             <div className="absolute inset-0 bg-[#0d0404]/90 backdrop-blur-sm z-10 flex flex-col items-center justify-center p-8 text-center">
-               <div className="w-16 h-16 rounded-3xl bg-[#dc143c]/10 flex items-center justify-center border border-[#dc143c]/20 mb-6 animate-bounce">
-                  <Crown size={32} className="text-[#dc143c]" />
+               <div className="w-12 h-12 rounded-2xl bg-[#dc143c]/10 flex items-center justify-center border border-[#dc143c]/20 mb-4">
+                  <Crown size={24} className="text-[#dc143c]" />
                </div>
-               <h3 className="text-2xl font-black text-white mb-3">Elite Privilege Required</h3>
-               <p className="text-sm font-bold text-[#a8908a] mb-10 max-w-xs leading-relaxed">Upgrade to the APEX plan to activate seamless online payments and commercial intelligence.</p>
-               <Link href="/dashboard/billing" className="btn-primary px-10 py-4 font-black uppercase tracking-widest text-xs">Ascend to APEX</Link>
+               <h3 className="text-xl font-bold text-white mb-2">Pro Feature</h3>
+               <p className="text-xs font-medium text-[#a8908a] mb-8 max-w-xs">Upgrade to Pro to enable online UPI payments and order tracking.</p>
+               <Link href="/dashboard/billing" className="btn-primary px-8 py-3 text-xs">Upgrade to Pro</Link>
             </div>
           )}
-          <div className="flex items-center gap-4 mb-10">
-            <div className="w-12 h-12 rounded-2xl bg-green-500/10 flex items-center justify-center border border-green-500/20">
-              <CreditCard size={22} className="text-green-500" />
+          <div className="flex items-center gap-3 mb-8">
+            <div className="w-10 h-10 rounded-xl bg-green-500/10 flex items-center justify-center border border-green-500/20">
+              <CreditCard size={18} className="text-green-500" />
             </div>
-            <div>
-              <h2 className="text-xl font-black text-white">Commercial Settlements</h2>
-              <p className="text-[10px] font-bold text-[#a8908a] uppercase tracking-widest">Payment Infrastructure</p>
-            </div>
+            <h2 className="text-lg font-bold text-white">Payment Details</h2>
           </div>
-          <div className="space-y-8">
+          <div className="space-y-6">
             <div>
-              <label className="block text-[10px] font-black text-[#dc143c] mb-3 uppercase tracking-[0.2em]">Universal UPI Coordinates</label>
+              <label className="block text-xs font-bold text-[#dc143c] mb-2 uppercase tracking-widest">Your UPI ID</label>
               <input
                 type="text"
                 value={storeData.upiId}
                 onChange={(e) => handleChange('upiId', e.target.value)}
-                placeholder="youridentity@upi"
-                className="input-field !bg-white/[0.02] border-white/5 font-bold"
+                placeholder="yourname@upi"
+                className="input-field !bg-white/[0.02] border-white/5"
               />
             </div>
             {storeData.upiId && (
-              <div className="p-8 rounded-[2rem] bg-white flex flex-col items-center justify-center shadow-3xl">
-                <p className="text-[10px] font-black uppercase tracking-widest text-black/40 mb-6">Payment Artifact Preview</p>
-                <div className="w-48 h-48 rounded-2xl overflow-hidden border border-black/5">
+              <div className="p-6 rounded-2xl bg-white flex flex-col items-center justify-center shadow-lg">
+                <p className="text-[10px] font-bold uppercase tracking-widest text-black/40 mb-4">UPI QR Preview</p>
+                <div className="w-40 h-40 rounded-xl overflow-hidden border border-black/5">
                   <img
-                    src={`https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=upi://pay?pa=${storeData.upiId}&pn=${encodeURIComponent(storeData.name || 'Store')}`}
+                    src={`https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=upi://pay?pa=${storeData.upiId}&pn=${encodeURIComponent(storeData.name || 'Store')}`}
                     alt="UPI QR Code"
                     className="w-full h-full"
                   />
                 </div>
-                <p className="text-xs font-black text-black mt-6 uppercase tracking-widest">{storeData.upiId}</p>
+                <p className="text-xs font-bold text-black mt-4">{storeData.upiId}</p>
               </div>
             )}
           </div>
