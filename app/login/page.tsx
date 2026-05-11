@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { useAuth } from '@/lib/auth-context';
-import { Store, ArrowRight, Eye, EyeOff, Loader2 } from 'lucide-react';
+import { Rocket, ArrowRight, Eye, EyeOff, Loader2 } from 'lucide-react';
 import toast from 'react-hot-toast';
 
 export default function LoginPage() {
@@ -35,72 +35,77 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#0a0a1a] flex items-center justify-center p-4 relative">
-      <div className="absolute inset-0 overflow-hidden">
-        <div className="absolute top-1/3 right-1/4 w-80 h-80 bg-indigo-600/15 rounded-full blur-[120px]" />
-        <div className="absolute bottom-1/3 left-1/4 w-64 h-64 bg-purple-600/10 rounded-full blur-[100px]" />
-      </div>
+    <div className="min-h-screen flex items-center justify-center p-6 relative overflow-hidden">
+      {/* Background Effect */}
+      <div className="bg-mesh" />
 
       <div className="w-full max-w-md relative z-10">
-        <div className="text-center mb-8">
-          <Link href="/" className="inline-flex items-center gap-2 mb-6">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center">
-              <Store size={20} className="text-white" />
+        <div className="text-center mb-10">
+          <Link href="/" className="inline-flex items-center gap-3 mb-8 group">
+            <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-violet-600 to-indigo-600 flex items-center justify-center shadow-xl shadow-violet-500/20 group-hover:scale-110 transition-transform">
+              <Rocket size={24} className="text-white" />
             </div>
-            <span className="text-2xl font-bold text-white">Instant <span className="gradient-text">Store</span></span>
+            <span className="text-2xl font-black tracking-tight text-white">Instant Store</span>
           </Link>
-          <h1 className="text-2xl font-bold text-white mb-2">Welcome back</h1>
-          <p className="text-slate-400 text-sm">Login to manage your store</p>
+          <h1 className="text-3xl font-black text-white mb-2 tracking-tight">Welcome back</h1>
+          <p className="text-zinc-400 font-medium">Continue your commerce journey</p>
         </div>
 
-        <div className="glass-card p-8">
-          <form onSubmit={handleSubmit} className="space-y-5">
+        <div className="glass-card p-10">
+          <form onSubmit={handleSubmit} className="space-y-6">
             <div>
-              <label className="block text-sm font-medium text-slate-300 mb-2">Email</label>
+              <label className="block text-sm font-bold text-zinc-300 mb-2 uppercase tracking-widest">Email Address</label>
               <input
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder="you@example.com"
+                placeholder="name@company.com"
                 className="input-field"
                 id="login-email"
               />
             </div>
             <div>
-              <label className="block text-sm font-medium text-slate-300 mb-2">Password</label>
+              <div className="flex items-center justify-between mb-2">
+                <label className="block text-sm font-bold text-zinc-300 uppercase tracking-widest">Password</label>
+                <Link href="/forgot-password" title="Reset Password" className="text-xs font-bold text-violet-400 hover:text-violet-300 transition-colors uppercase tracking-wider">
+                  Forgot?
+                </Link>
+              </div>
               <div className="relative">
                 <input
                   type={showPassword ? 'text' : 'password'}
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  placeholder="Enter your password"
+                  placeholder="••••••••"
                   className="input-field pr-12"
                   id="login-password"
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-500 hover:text-slate-300"
+                  className="absolute right-4 top-1/2 -translate-y-1/2 text-zinc-500 hover:text-zinc-300 transition-colors"
                 >
                   {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
                 </button>
               </div>
-              <div className="text-right mt-2">
-                <Link href="/forgot-password" className="text-xs text-indigo-400 hover:text-indigo-300 transition-colors">
-                  Forgot password?
-                </Link>
-              </div>
             </div>
-            <button type="submit" className="btn-primary w-full !py-3.5" disabled={loading} id="login-submit">
-              {loading ? <Loader2 size={18} className="animate-spin" /> : <>Login <ArrowRight size={16} /></>}
+            <button type="submit" className="btn-primary w-full !py-4 group" disabled={loading} id="login-submit">
+              {loading ? (
+                <Loader2 size={20} className="animate-spin" />
+              ) : (
+                <>
+                  Access Dashboard 
+                  <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
+                </>
+              )}
             </button>
           </form>
 
-          <div className="mt-6 text-center">
-            <p className="text-sm text-slate-400">
-              Don&apos;t have an account?{' '}
-              <Link href="/signup" className="text-indigo-400 hover:text-indigo-300 font-medium transition-colors">
-                Sign up
+          <div className="mt-8 text-center">
+            <p className="text-zinc-400 font-medium">
+              New to the platform?{' '}
+              <Link href="/signup" className="text-white font-bold hover:text-violet-400 transition-colors">
+                Create Account
               </Link>
             </p>
           </div>

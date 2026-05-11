@@ -5,272 +5,257 @@ import Image from 'next/image';
 import {
   Zap, MessageCircle, CreditCard, Palette, ShoppingBag, ArrowRight,
   Check, ChevronDown, ChevronUp, Globe, BarChart3, Shield,
-  Star, Menu, X
+  Star, Menu, X, Sparkles, Rocket, Users
 } from 'lucide-react';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 
 const features = [
-  { icon: Globe, title: 'Instant Store Link', desc: 'Get a beautiful shareable link for your Instagram bio in seconds.' },
-  { icon: ShoppingBag, title: 'Product Catalog', desc: 'Add products with images, variants, and pricing to showcase to customers.' },
-  { icon: MessageCircle, title: 'WhatsApp Orders', desc: 'Customers can order directly via WhatsApp with auto-filled messages.' },
-  { icon: CreditCard, title: 'Online Payments', desc: 'Accept UPI payments directly from your store. Available on Pro plan.' },
-  { icon: Palette, title: 'Custom Branding', desc: 'Choose your colors, fonts, and upload your logo for a branded experience.' },
-  { icon: BarChart3, title: 'Order Dashboard', desc: 'Track all orders, payments, and customer details in one place.' },
+  { icon: Globe, title: 'Instant Store Link', desc: 'Get a professional, shareable link for your Instagram bio in seconds. No technical setup required.' },
+  { icon: ShoppingBag, title: 'Luxury Catalog', desc: 'Display your products with high-resolution imagery, variants, and dynamic pricing.' },
+  { icon: MessageCircle, title: 'WhatsApp Integration', desc: 'Direct-to-WhatsApp ordering flow with pre-filled customer details and product info.' },
+  { icon: CreditCard, title: 'Secure Payments', desc: 'Accept UPI and online payments directly. Fully integrated with your business bank account.' },
+  { icon: Palette, title: 'Brand Identity', desc: 'Total control over your store aesthetic. Upload logos, customize colors, and define your voice.' },
+  { icon: BarChart3, title: 'Insightful Analytics', desc: 'Monitor your growth with detailed order tracking, visitor stats, and revenue reports.' },
 ];
 
-const basicFeatures = [
-  'Store website link',
-  'Up to 20 products catalog',
-  'WhatsApp orders',
-  'Custom colors & branding',
-];
-
-const growthFeatures = [
-  'Everything in Basic',
-  'Up to 50 products catalog',
-  'Priority support',
-];
-
-const proFeatures = [
-  'Everything in Growth',
-  'Up to 100 products catalog',
-  'Online UPI payments',
-  'Order tracking system',
+const pricingPlans = [
+  {
+    name: 'Basic',
+    price: '499',
+    desc: 'For emerging sellers',
+    features: ['Store website link', 'Up to 20 products', 'WhatsApp orders', 'Standard branding'],
+    cta: 'Start Selling',
+    popular: false
+  },
+  {
+    name: 'Growth',
+    price: '1,499',
+    desc: 'Most popular choice',
+    features: ['Everything in Basic', 'Up to 50 products', 'Priority support', 'Advanced customization'],
+    cta: 'Scale Your Brand',
+    popular: true
+  },
+  {
+    name: 'Pro',
+    price: '3,499',
+    desc: 'For serious entrepreneurs',
+    features: ['Everything in Growth', 'Unlimited products', 'Online UPI payments', 'Order management CRM'],
+    cta: 'Go Professional',
+    popular: false
+  }
 ];
 
 const faqs = [
-  { q: 'How does Instant Store work?', a: 'Sign up, create your store, add products, customize your branding, and share your unique store link on Instagram or WhatsApp. Customers can browse and order directly!' },
-  { q: 'Do I need technical skills?', a: 'Not at all! Instant Store is designed for anyone. If you can use Instagram, you can create a store. No coding, no setup headaches.' },
-  { q: 'How do customers place orders?', a: 'On the Basic and Growth plans, customers click "Buy on WhatsApp" which opens a pre-filled WhatsApp message. On Pro, they can pay directly via UPI on your store.' },
-  { q: 'Can I customize my store design?', a: 'Yes! You can change colors, fonts, upload your logo and banner, and toggle various display options to match your brand.' },
-  { q: 'What payment methods are supported?', a: 'Pro plan supports UPI payments. Basic and Growth plans use WhatsApp-based ordering where you can arrange payment directly with customers.' },
+  { q: 'How quickly can I go live?', a: 'You can have your store up and running in under 60 seconds. Just sign up, add your first product, and share your link.' },
+  { q: 'Is it mobile friendly?', a: 'Absolutely. Every Instant Store is built with a mobile-first approach, ensuring a premium experience for your Instagram and WhatsApp customers.' },
+  { q: 'How do I handle payments?', a: 'On Basic and Growth plans, customers order via WhatsApp and you handle payments directly. On Pro, we provide integrated UPI payment support.' },
+  { q: 'Can I use my own domain?', a: 'Yes, Pro users can connect their custom domains for a fully branded white-label experience.' },
 ];
 
 export default function LandingPage() {
   const [openFaq, setOpenFaq] = useState<number | null>(null);
   const [mobileMenu, setMobileMenu] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => setScrolled(window.scrollY > 20);
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
 
   return (
-    <div className="min-h-screen bg-black text-white overflow-x-hidden">
+    <div className="min-h-screen selection:bg-violet-500/30 selection:text-white">
+      {/* Background Effect */}
+      <div className="bg-mesh" />
+
       {/* ── Navbar ── */}
-      <nav className="fixed top-0 left-0 right-0 z-50 bg-black/90 backdrop-blur-md border-b border-zinc-800">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between h-16">
-          <Link href="/" className="flex items-center gap-2">
-            <Image src="/logo.png" alt="Instant Store Logo" width={36} height={36} className="rounded-xl" />
-            <span className="text-xl font-bold tracking-tight">Instant Store</span>
+      <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${scrolled ? 'bg-background/80 backdrop-blur-xl border-b border-white/5 py-3' : 'bg-transparent py-5'}`}>
+        <div className="max-w-7xl mx-auto px-6 flex items-center justify-between">
+          <Link href="/" className="flex items-center gap-3 group">
+            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-violet-600 to-indigo-600 flex items-center justify-center shadow-lg shadow-violet-500/20 group-hover:scale-110 transition-transform">
+              <Rocket size={20} className="text-white" />
+            </div>
+            <span className="text-xl font-bold tracking-tight text-white">Instant Store</span>
           </Link>
+
           {/* Desktop nav */}
-          <div className="hidden md:flex items-center gap-8">
-            <a href="#features" className="text-sm text-zinc-400 hover:text-white transition-colors">Features</a>
-            <a href="#pricing" className="text-sm text-zinc-400 hover:text-white transition-colors">Pricing</a>
-            <a href="#faq" className="text-sm text-zinc-400 hover:text-white transition-colors">FAQ</a>
-            <Link href="/login" className="text-sm text-zinc-300 hover:text-white transition-colors font-medium">Login</Link>
-            <Link href="/signup" className="btn-primary !py-2 !px-4 !text-sm">Get Started <ArrowRight size={14} /></Link>
+          <div className="hidden md:flex items-center gap-10">
+            <a href="#features" className="text-sm font-medium text-zinc-400 hover:text-white transition-colors">Features</a>
+            <a href="#pricing" className="text-sm font-medium text-zinc-400 hover:text-white transition-colors">Pricing</a>
+            <a href="#faq" className="text-sm font-medium text-zinc-400 hover:text-white transition-colors">FAQ</a>
+            <div className="w-px h-4 bg-white/10 mx-2" />
+            <Link href="/login" className="text-sm font-semibold text-zinc-300 hover:text-white">Login</Link>
+            <Link href="/signup" className="btn-primary">Start Free Trial</Link>
           </div>
+
           {/* Mobile hamburger */}
-          <button className="md:hidden text-zinc-300 p-2" onClick={() => setMobileMenu(!mobileMenu)}>
+          <button className="md:hidden text-white p-2" onClick={() => setMobileMenu(!mobileMenu)}>
             {mobileMenu ? <X size={24} /> : <Menu size={24} />}
           </button>
         </div>
+
         {/* Mobile menu */}
         {mobileMenu && (
-          <div className="md:hidden border-t border-zinc-800 bg-black px-4 pb-6 pt-4 space-y-3">
-            <a href="#features" onClick={() => setMobileMenu(false)} className="block py-2 text-zinc-300 hover:text-white text-base">Features</a>
-            <a href="#pricing" onClick={() => setMobileMenu(false)} className="block py-2 text-zinc-300 hover:text-white text-base">Pricing</a>
-            <a href="#faq" onClick={() => setMobileMenu(false)} className="block py-2 text-zinc-300 hover:text-white text-base">FAQ</a>
-            <Link href="/login" className="block py-2 text-zinc-300 hover:text-white font-medium text-base">Login</Link>
-            <Link href="/signup" className="btn-primary w-full justify-center mt-4">Get Started <ArrowRight size={16} /></Link>
+          <div className="md:hidden absolute top-full left-0 right-0 bg-background/95 backdrop-blur-2xl border-b border-white/5 p-6 flex flex-col gap-4 animate-in slide-in-from-top-4 duration-300">
+            <a href="#features" onClick={() => setMobileMenu(false)} className="text-lg font-medium py-2">Features</a>
+            <a href="#pricing" onClick={() => setMobileMenu(false)} className="text-lg font-medium py-2">Pricing</a>
+            <a href="#faq" onClick={() => setMobileMenu(false)} className="text-lg font-medium py-2">FAQ</a>
+            <hr className="border-white/5" />
+            <Link href="/login" className="text-lg font-medium py-2">Login</Link>
+            <Link href="/signup" className="btn-primary w-full py-4 text-lg">Get Started</Link>
           </div>
         )}
       </nav>
 
       {/* ── Hero Section ── */}
-      <section className="relative min-h-[90vh] flex items-center justify-center pt-24 px-4">
-        <div className="relative z-10 text-center max-w-4xl mx-auto mt-4 sm:mt-10">
-          {/* Badge */}
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 sm:px-4 sm:py-2 rounded-full border border-zinc-700 bg-zinc-900/50 text-xs sm:text-sm text-zinc-300 mb-6 sm:mb-8">
-            <Globe size={14} className="text-zinc-400" />
-            <span>Built for Instagram, WhatsApp sellers & local resellers</span>
+      <section className="relative pt-32 pb-20 px-6 overflow-hidden">
+        <div className="max-w-7xl mx-auto text-center">
+          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass border border-white/10 text-xs sm:text-sm font-medium text-violet-300 mb-10 animate-fade-in">
+            <Sparkles size={14} />
+            <span>Empowering 2,000+ modern retailers worldwide</span>
           </div>
 
-          <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold leading-tight mb-4 sm:mb-6 tracking-tight">
-            Create your online store <span className="text-zinc-400 italic">in 60 seconds</span>
+          <h1 className="text-5xl sm:text-6xl md:text-8xl font-black text-white mb-8 tracking-tighter leading-[0.9]">
+            The <span className="text-accent-gradient">Luxury Standard</span> <br />
+            for Social Commerce
           </h1>
 
-          <p className="text-base sm:text-lg md:text-xl text-zinc-400 max-w-2xl mx-auto mb-8 sm:mb-10 leading-relaxed px-2">
-            Turn your followers into customers. Build a beautiful store,
-            add products, and share your link — no coding, no hassle.
+          <p className="text-lg sm:text-xl text-zinc-400 max-w-2xl mx-auto mb-12 leading-relaxed font-medium">
+            Transform your Instagram profile into a high-converting storefront in seconds. 
+            No technical debt. No design compromise. Just growth.
           </p>
 
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 px-4 sm:px-0 w-full">
-            <Link href="/signup" className="btn-primary w-full sm:w-auto !py-3 sm:!py-4 !px-6 sm:!px-8 !text-base">
-              Get Started Now <ArrowRight size={18} />
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-5 mb-20">
+            <Link href="/signup" className="btn-primary px-10 py-4 text-lg group">
+              Start Your Store <ArrowRight size={20} className="group-hover:translate-x-1 transition-transform" />
             </Link>
-            <Link href="/login" className="btn-secondary w-full sm:w-auto !py-3 sm:!py-4 !px-6 sm:!px-8 !text-base">
-              Login to Dashboard
+            <Link href="/login" className="btn-secondary px-10 py-4 text-lg">
+              View Demo
             </Link>
           </div>
 
-          {/* Social proof */}
-          <div className="mt-12 sm:mt-16 flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-6">
-            <div className="flex -space-x-3">
-              {[1,2,3,4,5].map(i => (
-                <div key={i} className="w-8 h-8 sm:w-10 sm:h-10 rounded-full border-2 border-black bg-white flex items-center justify-center text-black text-xs font-bold">
-                  {String.fromCharCode(64 + i)}
-                </div>
-              ))}
-            </div>
-            <div className="text-center sm:text-left">
-              <div className="flex items-center justify-center sm:justify-start gap-1 mb-1">
-                {[1,2,3,4,5].map(i => <Star key={i} size={14} className="text-white fill-white" />)}
-              </div>
-              <p className="text-xs sm:text-sm text-zinc-400">Trusted by <span className="text-white font-semibold">2,000+</span> resellers</p>
+          {/* Hero Visual */}
+          <div className="relative max-w-5xl mx-auto mt-10 p-4 rounded-3xl glass border border-white/10 shadow-2xl">
+            <div className="absolute -top-10 -left-10 w-40 h-40 bg-violet-600/20 blur-[100px] rounded-full" />
+            <div className="absolute -bottom-10 -right-10 w-40 h-40 bg-indigo-600/20 blur-[100px] rounded-full" />
+            <div className="overflow-hidden rounded-2xl aspect-[16/9] relative">
+               <Image 
+                src="/premium_saas_dashboard_mockup_1778509028504.png" 
+                alt="Instant Store Dashboard Mockup" 
+                fill 
+                className="object-cover"
+                priority
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-background/40 to-transparent" />
             </div>
           </div>
         </div>
       </section>
 
-      {/* ── Features Section ── */}
-      <section id="features" className="py-16 sm:py-24 px-4 bg-zinc-900/30">
-        <div className="max-w-6xl mx-auto">
-          <div className="text-center mb-12 sm:mb-16 px-2">
-            <span className="text-xs sm:text-sm text-zinc-400 font-semibold tracking-widest uppercase">Features</span>
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold mt-3 mb-4 tracking-tight">
-              Everything you need to <span className="text-zinc-400">sell online</span>
+      {/* ── Features Grid ── */}
+      <section id="features" className="py-32 px-6 relative">
+        <div className="max-w-7xl mx-auto">
+          <div className="text-left mb-20 max-w-3xl">
+            <h2 className="text-4xl sm:text-5xl font-black text-white mb-6 tracking-tight">
+              Engineered for <span className="text-accent-gradient">Excellence</span>
             </h2>
-            <p className="text-sm sm:text-base text-zinc-400 max-w-xl mx-auto">
-              From product catalogs to payment collection, we&apos;ve got you covered.
+            <p className="text-lg text-zinc-400 font-medium">
+              We provide the tools. You provide the vision. Together, we build your empire.
             </p>
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {features.map((f, i) => (
-              <div key={i} className="feature-card">
-                <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-xl sm:rounded-2xl bg-zinc-800 flex items-center justify-center mx-auto mb-4 sm:mb-5">
-                  <f.icon size={22} className="text-white" />
+              <div key={i} className="glass-card p-10 group">
+                <div className="w-14 h-14 rounded-2xl bg-white/5 flex items-center justify-center mb-8 border border-white/10 group-hover:bg-violet-600/10 group-hover:border-violet-500/30 transition-all duration-300">
+                  <f.icon size={26} className="text-violet-400 group-hover:text-violet-300" />
                 </div>
-                <h3 className="text-base sm:text-lg font-semibold mb-2">{f.title}</h3>
-                <p className="text-zinc-400 text-sm leading-relaxed">{f.desc}</p>
+                <h3 className="text-2xl font-bold text-white mb-4">{f.title}</h3>
+                <p className="text-zinc-400 leading-relaxed font-medium">{f.desc}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* ── Pricing Section ── */}
-      <section id="pricing" className="py-16 sm:py-24 px-4">
-        <div className="max-w-6xl mx-auto">
-          <div className="text-center mb-12 sm:mb-16 px-2">
-            <span className="text-xs sm:text-sm text-zinc-400 font-semibold tracking-widest uppercase">Pricing</span>
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold mt-3 mb-4 tracking-tight">
-              Simple, transparent pricing
-            </h2>
-            <p className="text-sm sm:text-base text-zinc-400 max-w-xl mx-auto">
-              Choose the right plan to grow your reselling business.
-            </p>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
-            {/* Basic */}
-            <div className="pricing-card">
-              <div className="mb-6">
-                <h3 className="text-lg sm:text-xl font-semibold mb-1">Basic</h3>
-                <p className="text-xs sm:text-sm text-zinc-400">Perfect for getting started</p>
-              </div>
-              <div className="mb-8">
-                <span className="text-3xl sm:text-4xl font-bold">₹499</span>
-                <span className="text-zinc-400 ml-1 text-xs sm:text-sm">/month</span>
-              </div>
-              <ul className="space-y-3 mb-8">
-                {basicFeatures.map((f, i) => (
-                  <li key={i} className="flex items-center gap-3 text-xs sm:text-sm text-zinc-300">
-                    <Check size={16} className="text-white shrink-0" />
-                    {f}
-                  </li>
-                ))}
-              </ul>
-              <Link href="/signup" className="btn-secondary w-full text-center block !py-3">
-                Get Started
-              </Link>
-            </div>
-            
-            {/* Growth */}
-            <div className="pricing-card popular">
-              <div className="absolute -top-3 left-1/2 -translate-x-1/2">
-                <span className="px-3 sm:px-4 py-1 sm:py-1.5 rounded-full bg-white text-black text-[10px] sm:text-xs font-bold tracking-wider uppercase">
-                  Most Popular
-                </span>
-              </div>
-              <div className="mb-6">
-                <h3 className="text-lg sm:text-xl font-semibold mb-1">Growth</h3>
-                <p className="text-xs sm:text-sm text-zinc-400">For growing sellers</p>
-              </div>
-              <div className="mb-8">
-                <span className="text-3xl sm:text-4xl font-bold">₹1,499</span>
-                <span className="text-zinc-400 ml-1 text-xs sm:text-sm">/month</span>
-              </div>
-              <ul className="space-y-3 mb-8">
-                {growthFeatures.map((f, i) => (
-                  <li key={i} className="flex items-center gap-3 text-xs sm:text-sm text-zinc-300">
-                    <Check size={16} className="text-white shrink-0" />
-                    {f}
-                  </li>
-                ))}
-              </ul>
-              <Link href="/signup" className="btn-primary w-full text-center block !py-3">
-                Start Growth Plan
-              </Link>
-            </div>
+      {/* ── Social Proof ── */}
+      <section className="py-20 border-y border-white/5 bg-white/[0.02]">
+        <div className="max-w-7xl mx-auto px-6 flex flex-wrap items-center justify-center gap-12 md:gap-24 opacity-50 grayscale hover:grayscale-0 transition-all duration-700">
+           {/* Mock Brand Logos */}
+           <div className="text-xl font-black text-white tracking-widest">MODERNA</div>
+           <div className="text-xl font-black text-white tracking-widest italic">VOGUE</div>
+           <div className="text-xl font-black text-white tracking-widest">LUMINA</div>
+           <div className="text-xl font-black text-white tracking-widest">AETHER</div>
+           <div className="text-xl font-black text-white tracking-widest italic">ELITE</div>
+        </div>
+      </section>
 
-            {/* Pro */}
-            <div className="pricing-card">
-              <div className="mb-6">
-                <h3 className="text-lg sm:text-xl font-semibold mb-1">Pro</h3>
-                <p className="text-xs sm:text-sm text-zinc-400">For serious resellers</p>
+      {/* ── Pricing ── */}
+      <section id="pricing" className="py-32 px-6">
+        <div className="max-w-7xl mx-auto">
+          <div className="text-center mb-20">
+            <h2 className="text-4xl sm:text-6xl font-black text-white mb-6 tracking-tight">Simple Pricing. <span className="text-zinc-500">No Hidden Fees.</span></h2>
+            <p className="text-lg text-zinc-400">Invest in your brand with plans that scale with you.</p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {pricingPlans.map((p, i) => (
+              <div key={i} className={`relative glass-card p-10 flex flex-col ${p.popular ? 'border-violet-500/50 shadow-2xl shadow-violet-500/10 scale-105 z-10' : ''}`}>
+                {p.popular && (
+                  <div className="absolute -top-4 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-violet-600 text-[10px] font-bold text-white uppercase tracking-widest">
+                    Best Value
+                  </div>
+                )}
+                <div className="mb-8">
+                  <h3 className="text-2xl font-bold text-white mb-2">{p.name}</h3>
+                  <p className="text-sm text-zinc-500 font-medium">{p.desc}</p>
+                </div>
+                <div className="mb-10">
+                  <div className="flex items-baseline gap-1">
+                    <span className="text-5xl font-black text-white">₹{p.price}</span>
+                    <span className="text-zinc-500 font-medium">/mo</span>
+                  </div>
+                </div>
+                <ul className="space-y-4 mb-12 flex-1">
+                  {p.features.map((f, fi) => (
+                    <li key={fi} className="flex items-center gap-3 text-zinc-300 font-medium text-sm">
+                      <div className="w-5 h-5 rounded-full bg-violet-500/10 flex items-center justify-center shrink-0">
+                        <Check size={12} className="text-violet-400" />
+                      </div>
+                      {f}
+                    </li>
+                  ))}
+                </ul>
+                <button className={p.popular ? 'btn-primary py-4' : 'btn-secondary py-4'}>
+                  {p.cta}
+                </button>
               </div>
-              <div className="mb-8">
-                <span className="text-3xl sm:text-4xl font-bold">₹3,499</span>
-                <span className="text-zinc-400 ml-1 text-xs sm:text-sm">/month</span>
-              </div>
-              <ul className="space-y-3 mb-8">
-                {proFeatures.map((f, i) => (
-                  <li key={i} className="flex items-center gap-3 text-xs sm:text-sm text-zinc-300">
-                    <Check size={16} className="text-white shrink-0" />
-                    {f}
-                  </li>
-                ))}
-              </ul>
-              <Link href="/signup" className="btn-secondary w-full text-center block !py-3">
-                Start Pro Plan
-              </Link>
-            </div>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* ── FAQ Section ── */}
-      <section id="faq" className="py-16 sm:py-24 px-4 bg-zinc-900/30">
+      {/* ── FAQ ── */}
+      <section id="faq" className="py-32 px-6">
         <div className="max-w-3xl mx-auto">
-          <div className="text-center mb-10 sm:mb-16">
-            <span className="text-xs sm:text-sm text-zinc-400 font-semibold tracking-widest uppercase">FAQ</span>
-            <h2 className="text-3xl sm:text-4xl font-bold mt-3 mb-4 tracking-tight">
-              Frequently asked questions
-            </h2>
-          </div>
-          <div className="space-y-3 sm:space-y-4">
+          <h2 className="text-4xl font-black text-white mb-12 text-center tracking-tight">Curiosities</h2>
+          <div className="space-y-4">
             {faqs.map((faq, i) => (
               <div
                 key={i}
-                className="bg-zinc-900 border border-zinc-800 rounded-lg cursor-pointer transition-colors hover:bg-zinc-800"
-                onClick={() => setOpenFaq(openFaq === i ? null : i)}
+                className="glass-card !bg-white/5 border-white/5 overflow-hidden transition-all duration-300"
               >
-                <div className="flex items-center justify-between p-4 sm:p-5">
-                  <span className="font-medium text-sm sm:text-base text-zinc-200 pr-4">{faq.q}</span>
-                  {openFaq === i
-                    ? <ChevronUp size={18} className="text-white shrink-0" />
-                    : <ChevronDown size={18} className="text-zinc-500 shrink-0" />
-                  }
-                </div>
+                <button
+                  className="w-full flex items-center justify-between p-8 text-left group"
+                  onClick={() => setOpenFaq(openFaq === i ? null : i)}
+                >
+                  <span className="text-lg font-bold text-zinc-200 group-hover:text-white transition-colors">{faq.q}</span>
+                  <div className={`transition-transform duration-300 ${openFaq === i ? 'rotate-180' : ''}`}>
+                    <ChevronDown size={20} className="text-zinc-500" />
+                  </div>
+                </button>
                 {openFaq === i && (
-                  <div className="px-4 sm:px-5 pb-4 sm:pb-5 text-xs sm:text-sm text-zinc-400 leading-relaxed border-t border-zinc-800 pt-3 sm:pt-4">
+                  <div className="px-8 pb-8 text-zinc-400 font-medium leading-relaxed animate-in fade-in slide-in-from-top-2">
                     {faq.a}
                   </div>
                 )}
@@ -280,61 +265,96 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* ── Footer ── */}
-      <footer className="border-t border-zinc-800 py-10 sm:py-12 px-4">
-        <div className="max-w-6xl mx-auto">
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
-            <div className="md:col-span-2">
-              <div className="flex items-center gap-2 mb-4">
-                <Image src="/logo.png" alt="Instant Store Logo" width={36} height={36} className="rounded-xl" />
-                <span className="text-lg font-bold">Instant Store</span>
+      {/* ── CTA Banner ── */}
+      <section className="py-20 px-6">
+        <div className="max-w-7xl mx-auto">
+          <div className="relative glass-card p-12 md:p-24 overflow-hidden text-center rounded-[3rem] border-violet-500/20">
+            <div className="absolute inset-0 bg-gradient-to-br from-violet-600/20 to-indigo-600/20 -z-10" />
+            <h2 className="text-4xl md:text-7xl font-black text-white mb-8 tracking-tighter leading-none">
+              Ready to <span className="text-accent-gradient">elevate</span> <br /> your brand?
+            </h2>
+            <p className="text-xl text-zinc-400 mb-12 max-w-2xl mx-auto font-medium">
+              Join thousands of sellers who have already transformed their social media profiles into high-performance sales engines.
+            </p>
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-6">
+              <Link href="/signup" className="btn-primary px-12 py-5 text-xl font-black">
+                Claim Your Link Now
+              </Link>
+              <div className="flex -space-x-4">
+                {[1,2,3,4].map(i => (
+                  <div key={i} className="w-12 h-12 rounded-full border-2 border-background bg-zinc-800 flex items-center justify-center text-[10px] font-bold text-white">
+                    USER
+                  </div>
+                ))}
+                <div className="w-12 h-12 rounded-full border-2 border-background bg-violet-600 flex items-center justify-center text-[10px] font-bold text-white">
+                  +2k
+                </div>
               </div>
-              <p className="text-sm text-zinc-500 leading-relaxed max-w-sm">
-                The easiest way for social sellers to build their online presence.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ── Footer ── */}
+      <footer className="py-20 px-6 border-t border-white/5">
+        <div className="max-w-7xl mx-auto">
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-16 mb-20">
+            <div className="col-span-1 md:col-span-2">
+               <Link href="/" className="flex items-center gap-3 mb-8">
+                <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-violet-600 to-indigo-600 flex items-center justify-center shadow-lg shadow-violet-500/20">
+                  <Rocket size={16} className="text-white" />
+                </div>
+                <span className="text-xl font-bold tracking-tight text-white">Instant Store</span>
+              </Link>
+              <p className="text-zinc-500 max-w-sm font-medium leading-relaxed">
+                The world&apos;s most sophisticated commerce infrastructure for social sellers.
+                Built in Assam, India for the global marketplace.
               </p>
             </div>
             <div>
-              <h4 className="font-semibold text-sm mb-4 text-zinc-300">Product</h4>
-              <ul className="space-y-3 sm:space-y-2.5">
-                <li><a href="#features" className="text-sm text-zinc-500 hover:text-white transition-colors">Features</a></li>
-                <li><a href="#pricing" className="text-sm text-zinc-500 hover:text-white transition-colors">Pricing</a></li>
-                <li><a href="#faq" className="text-sm text-zinc-500 hover:text-white transition-colors">FAQ</a></li>
+              <h4 className="text-white font-bold mb-6">Product</h4>
+              <ul className="space-y-4">
+                <li><a href="#features" className="text-zinc-500 hover:text-white transition-colors">Features</a></li>
+                <li><a href="#pricing" className="text-zinc-500 hover:text-white transition-colors">Pricing</a></li>
+                <li><a href="#faq" className="text-zinc-500 hover:text-white transition-colors">FAQ</a></li>
+              </ul>
+            </div>
+            <div>
+              <h4 className="text-white font-bold mb-6">Connect</h4>
+              <ul className="space-y-4">
+                <li><a href="#" className="text-zinc-500 hover:text-white transition-colors">Twitter</a></li>
+                <li><a href="#" className="text-zinc-500 hover:text-white transition-colors">Instagram</a></li>
+                <li><a href="#" className="text-zinc-500 hover:text-white transition-colors">WhatsApp</a></li>
               </ul>
             </div>
           </div>
-          <div className="border-t border-zinc-800 pt-6 sm:pt-8 flex flex-col sm:flex-row items-center justify-between gap-4">
-            <p className="text-xs sm:text-sm text-zinc-600">© 2026 Instant Store. All rights reserved.</p>
-            <div className="flex items-center gap-2">
-              <Shield size={14} className="text-zinc-500" />
-              <span className="text-xs sm:text-sm text-zinc-500">Secured with SSL</span>
+          <div className="pt-10 border-t border-white/5 flex flex-col md:flex-row items-center justify-between gap-6">
+            <p className="text-sm text-zinc-600">© 2026 Instant Store. Crafted with precision.</p>
+            <div className="flex items-center gap-8">
+              <span className="text-sm text-zinc-600 hover:text-zinc-400 cursor-pointer">Privacy Policy</span>
+              <span className="text-sm text-zinc-600 hover:text-zinc-400 cursor-pointer">Terms of Service</span>
             </div>
           </div>
         </div>
       </footer>
 
       {/* ── Owner Info Strip ── */}
-      <div className="border-t border-zinc-900 bg-black/60 backdrop-blur-sm py-6 px-4">
-        <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-6 text-center sm:text-left">
-          {/* Avatar / Badge */}
-          <div className="w-10 h-10 rounded-full bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center shrink-0 text-white font-bold text-sm shadow-lg shadow-indigo-500/20">
-            AS
-          </div>
-          {/* Info */}
-          <div className="space-y-0.5">
-            <p className="text-xs text-zinc-500 uppercase tracking-widest font-medium">Built &amp; Owned by</p>
-            <p className="text-white font-bold text-base tracking-tight">Ashique Salam</p>
-            <div className="flex flex-wrap items-center justify-center sm:justify-start gap-x-3 gap-y-1 mt-1">
-              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 text-[11px] font-medium">
-                🎓 Student
-              </span>
-              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-purple-500/10 border border-purple-500/20 text-purple-400 text-[11px] font-medium">
-                ⚡ CodeRoadMap Course
-              </span>
-              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-zinc-800 border border-zinc-700 text-zinc-400 text-[11px] font-medium">
-                📍 Goalpara, Assam
-              </span>
-            </div>
-          </div>
+      <div className="bg-white/[0.02] py-8 px-6 border-t border-white/5">
+        <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-center gap-8">
+           <div className="flex items-center gap-4">
+              <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center text-white font-black text-lg shadow-xl shadow-indigo-500/20">
+                AS
+              </div>
+              <div>
+                <p className="text-xs text-zinc-500 uppercase tracking-[0.2em] font-bold mb-1">Founder & CEO</p>
+                <p className="text-white font-black text-xl">Ashique Salam</p>
+              </div>
+           </div>
+           <div className="flex flex-wrap items-center justify-center gap-3">
+              <span className="badge-premium !bg-violet-500/5 !text-violet-400 !border-violet-500/10">🎓 Student Creator</span>
+              <span className="badge-premium !bg-indigo-500/5 !text-indigo-400 !border-indigo-500/10">⚡ CodeRoadMap Elite</span>
+              <span className="badge-premium !bg-zinc-800/30 !text-zinc-400 !border-zinc-700/50">📍 Goalpara, Assam</span>
+           </div>
         </div>
       </div>
     </div>

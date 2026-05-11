@@ -5,7 +5,7 @@ import { useEffect, useState } from 'react';
 import { getStore, getProducts, getOrders, StoreData } from '@/lib/store-operations';
 import {
   Package, ClipboardList, Link2, Crown, ExternalLink, Copy,
-  TrendingUp, ArrowRight, Store, Sparkles
+  TrendingUp, ArrowRight, Store, Sparkles, Rocket
 } from 'lucide-react';
 import Link from 'next/link';
 import toast from 'react-hot-toast';
@@ -51,134 +51,159 @@ export default function OverviewPage() {
 
   if (loading) {
     return (
-      <div className="flex items-center justify-center py-20">
-        <div className="w-10 h-10 border-3 border-indigo-500/30 border-t-indigo-500 rounded-full animate-spin" />
+      <div className="flex items-center justify-center py-32">
+        <div className="relative">
+          <div className="w-12 h-12 border-2 border-violet-500/20 border-t-violet-500 rounded-full animate-spin" />
+        </div>
       </div>
     );
   }
 
   return (
-    <div>
-      {/* Header */}
-      <div className="mb-8">
-        <h1 className="text-2xl sm:text-3xl font-bold mb-2">
-          Welcome back, <span className="gradient-text">{user?.displayName?.split(' ')[0] || 'there'}</span> 👋
-        </h1>
-        <p className="text-slate-400 text-sm">Here&apos;s what&apos;s happening with your store today.</p>
+    <div className="space-y-10 animate-in fade-in duration-700">
+      {/* Header Section */}
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+        <div>
+          <h1 className="text-4xl font-black tracking-tight mb-3">
+            Welcome back, <span className="text-gradient">{user?.displayName?.split(' ')[0] || 'Partner'}</span> 👋
+          </h1>
+          <p className="text-zinc-400 font-medium max-w-md">
+            Your commerce engine is running smoothly. Here is your performance overview.
+          </p>
+        </div>
+        {storeUrl && (
+           <div className="flex items-center gap-3">
+              <div className="px-5 py-3 rounded-2xl bg-white/5 border border-white/5 flex items-center gap-3">
+                 <div className="w-2 h-2 rounded-full bg-green-500 animate-pulse" />
+                 <span className="text-sm font-bold text-zinc-300">Store Live</span>
+              </div>
+           </div>
+        )}
       </div>
 
-      {/* No store yet */}
+      {/* No store yet - Premium CTA */}
       {!store && (
-        <div className="glass-card p-8 sm:p-12 text-center mb-8">
-          <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-indigo-500/20 to-purple-500/20 flex items-center justify-center mx-auto mb-5">
-            <Store size={28} className="text-indigo-400" />
+        <div className="glass-card p-10 sm:p-16 text-center relative overflow-hidden group">
+          <div className="absolute inset-0 bg-gradient-to-br from-violet-600/10 to-indigo-600/5 opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
+          <div className="relative z-10">
+            <div className="w-20 h-20 rounded-[2rem] bg-gradient-to-br from-violet-600 to-indigo-600 flex items-center justify-center mx-auto mb-8 shadow-2xl shadow-violet-500/20 group-hover:scale-110 transition-transform duration-500">
+              <Rocket size={32} className="text-white" />
+            </div>
+            <h2 className="text-3xl font-black mb-4 tracking-tight">Launch Your Empire</h2>
+            <p className="text-zinc-400 font-medium mb-10 max-w-lg mx-auto leading-relaxed">
+              You're just one step away from transforming your Instagram into a high-conversion automated storefront.
+            </p>
+            <Link href="/dashboard/store" className="btn-primary !px-10 !py-4 shadow-2xl shadow-violet-500/20">
+              Initialize Store <ArrowRight size={18} />
+            </Link>
           </div>
-          <h2 className="text-xl font-bold mb-2">Set up your store</h2>
-          <p className="text-slate-400 text-sm mb-6 max-w-md mx-auto">
-            You haven&apos;t created a store yet. Set up your store details to get your shareable link.
-          </p>
-          <Link href="/dashboard/store" className="btn-primary">
-            Create Store <ArrowRight size={16} />
-          </Link>
         </div>
       )}
 
       {/* Stats Grid */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8 stagger-children">
-        <div className="stat-card">
-          <div className="flex items-center justify-between mb-4">
-            <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-blue-500/20 to-cyan-500/20 flex items-center justify-center">
-              <Package size={20} className="text-blue-400" />
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="glass-card p-8 group hover:border-white/10 transition-colors">
+          <div className="flex items-center justify-between mb-6">
+            <div className="w-14 h-14 rounded-2xl bg-blue-500/10 flex items-center justify-center group-hover:scale-110 transition-transform">
+              <Package size={24} className="text-blue-400" />
             </div>
-            <TrendingUp size={16} className="text-green-400" />
+            <TrendingUp size={20} className="text-emerald-400 opacity-50" />
           </div>
-          <p className="text-2xl font-bold">{totalProducts}</p>
-          <p className="text-sm text-slate-400 mt-1">Total Products</p>
+          <p className="text-4xl font-black mb-2">{totalProducts}</p>
+          <p className="text-xs font-black uppercase tracking-[0.2em] text-zinc-500">Catalog Size</p>
         </div>
 
-        <div className="stat-card">
-          <div className="flex items-center justify-between mb-4">
-            <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-green-500/20 to-emerald-500/20 flex items-center justify-center">
-              <ClipboardList size={20} className="text-green-400" />
+        <div className="glass-card p-8 group hover:border-white/10 transition-colors">
+          <div className="flex items-center justify-between mb-6">
+            <div className="w-14 h-14 rounded-2xl bg-emerald-500/10 flex items-center justify-center group-hover:scale-110 transition-transform">
+              <ClipboardList size={24} className="text-emerald-400" />
             </div>
-            <TrendingUp size={16} className="text-green-400" />
+            <TrendingUp size={20} className="text-emerald-400 opacity-50" />
           </div>
-          <p className="text-2xl font-bold">{totalOrders}</p>
-          <p className="text-sm text-slate-400 mt-1">Total Orders</p>
+          <p className="text-4xl font-black mb-2">{totalOrders}</p>
+          <p className="text-xs font-black uppercase tracking-[0.2em] text-zinc-500">Total Sales</p>
         </div>
 
-        <div className="stat-card">
-          <div className="flex items-center justify-between mb-4">
-            <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-indigo-500/20 to-purple-500/20 flex items-center justify-center">
-              <Link2 size={20} className="text-indigo-400" />
+        <div className="glass-card p-8 group hover:border-white/10 transition-colors col-span-1 lg:col-span-1">
+          <div className="flex items-center justify-between mb-6">
+            <div className="w-14 h-14 rounded-2xl bg-indigo-500/10 flex items-center justify-center group-hover:scale-110 transition-transform">
+              <Link2 size={24} className="text-indigo-400" />
             </div>
             {storeUrl && userData?.plan !== 'none' && (
-              <button onClick={copyLink} className="text-slate-400 hover:text-white transition-colors">
-                <Copy size={16} />
+              <button onClick={copyLink} className="w-8 h-8 rounded-lg bg-white/5 flex items-center justify-center text-zinc-400 hover:text-white transition-colors">
+                <Copy size={14} />
               </button>
             )}
           </div>
-          <p className="text-sm font-medium truncate">
+          <div className="min-h-[3rem] flex flex-col justify-center">
             {userData?.plan === 'none' ? (
-              <Link href="/dashboard/billing" className="text-amber-400 hover:text-amber-300 text-xs">Activate plan to get link</Link>
+              <Link href="/dashboard/billing" className="text-amber-400 hover:text-amber-300 text-sm font-bold flex items-center gap-2">
+                 Upgrade to deploy <ArrowRight size={14} />
+              </Link>
             ) : storeUrl ? (
-              <a href={storeUrl} target="_blank" rel="noopener noreferrer" className="text-indigo-400 hover:text-indigo-300 flex items-center gap-1">
-                {store?.slug} <ExternalLink size={12} />
+              <a href={storeUrl} target="_blank" rel="noopener noreferrer" className="text-indigo-400 hover:text-indigo-300 font-bold flex items-center gap-2 group/link">
+                <span className="truncate max-w-[120px]">{store?.slug}</span>
+                <ExternalLink size={14} className="group-hover/link:translate-x-1 group-hover/link:-translate-y-1 transition-transform" />
               </a>
             ) : (
-              <span className="text-slate-500">Not created yet</span>
+              <span className="text-zinc-600 font-bold">Draft Mode</span>
             )}
-          </p>
-          <p className="text-sm text-slate-400 mt-1">Store Link</p>
+          </div>
+          <p className="text-xs font-black uppercase tracking-[0.2em] text-zinc-500 mt-2">Public Link</p>
         </div>
 
-        <div className="stat-card">
-          <div className="flex items-center justify-between mb-4">
-            <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-amber-500/20 to-yellow-500/20 flex items-center justify-center">
-              <Crown size={20} className="text-amber-400" />
+        <div className="glass-card p-8 group hover:border-white/10 transition-colors">
+          <div className="flex items-center justify-between mb-6">
+            <div className="w-14 h-14 rounded-2xl bg-amber-500/10 flex items-center justify-center group-hover:scale-110 transition-transform">
+              <Crown size={24} className="text-amber-400" />
             </div>
-            <Sparkles size={16} className="text-amber-400" />
+            <Sparkles size={20} className="text-amber-400/50" />
           </div>
-          <p className="text-lg font-bold capitalize">{userData?.plan || 'Starter'}</p>
-          <p className="text-sm text-slate-400 mt-1">Current Plan</p>
+          <p className="text-2xl font-black capitalize mb-2">{userData?.plan || 'Starter'}</p>
+          <p className="text-xs font-black uppercase tracking-[0.2em] text-zinc-500">Tier Status</p>
         </div>
       </div>
 
-      {/* Quick Actions */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-        <Link href="/dashboard/products" className="glass-card p-6 group">
-          <div className="flex items-center gap-4">
-            <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-indigo-500/20 to-purple-500/20 flex items-center justify-center group-hover:scale-110 transition-transform">
-              <Package size={22} className="text-indigo-400" />
+      {/* Quick Actions - High Impact Grid */}
+      <div>
+         <h3 className="text-sm font-black uppercase tracking-[0.3em] text-zinc-500 mb-6">Operations Center</h3>
+         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <Link href="/dashboard/products" className="glass-card p-8 group hover:-translate-y-2 transition-all duration-500">
+            <div className="flex flex-col gap-6">
+              <div className="w-14 h-14 rounded-[1.25rem] bg-gradient-to-br from-violet-600 to-indigo-600 flex items-center justify-center shadow-xl shadow-violet-500/10 group-hover:rotate-6 transition-transform">
+                <Package size={28} className="text-white" />
+              </div>
+              <div>
+                <h3 className="text-xl font-black mb-2 tracking-tight">Inventory</h3>
+                <p className="text-sm text-zinc-400 font-medium">Add, update, and manage your luxury product catalog.</p>
+              </div>
             </div>
-            <div>
-              <h3 className="font-semibold">Add Products</h3>
-              <p className="text-xs text-slate-400">Add products to your catalog</p>
+          </Link>
+
+          <Link href="/dashboard/design" className="glass-card p-8 group hover:-translate-y-2 transition-all duration-500">
+            <div className="flex flex-col gap-6">
+              <div className="w-14 h-14 rounded-[1.25rem] bg-gradient-to-br from-pink-600 to-rose-600 flex items-center justify-center shadow-xl shadow-rose-500/10 group-hover:rotate-6 transition-transform">
+                <Palette size={28} className="text-white" />
+              </div>
+              <div>
+                <h3 className="text-xl font-black mb-2 tracking-tight">Visuals</h3>
+                <p className="text-sm text-zinc-400 font-medium">Refine your brand aesthetic and storefront layout.</p>
+              </div>
             </div>
-          </div>
-        </Link>
-        <Link href="/dashboard/design" className="glass-card p-6 group">
-          <div className="flex items-center gap-4">
-            <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-pink-500/20 to-rose-500/20 flex items-center justify-center group-hover:scale-110 transition-transform">
-              <Sparkles size={22} className="text-pink-400" />
+          </Link>
+
+          <Link href="/dashboard/store" className="glass-card p-8 group hover:-translate-y-2 transition-all duration-500">
+            <div className="flex flex-col gap-6">
+              <div className="w-14 h-14 rounded-[1.25rem] bg-gradient-to-br from-emerald-600 to-teal-600 flex items-center justify-center shadow-xl shadow-emerald-500/10 group-hover:rotate-6 transition-transform">
+                <Store size={28} className="text-white" />
+              </div>
+              <div>
+                <h3 className="text-xl font-black mb-2 tracking-tight">Governance</h3>
+                <p className="text-sm text-zinc-400 font-medium">Control store credentials and global configurations.</p>
+              </div>
             </div>
-            <div>
-              <h3 className="font-semibold">Customize Design</h3>
-              <p className="text-xs text-slate-400">Personalize your store look</p>
-            </div>
-          </div>
-        </Link>
-        <Link href="/dashboard/store" className="glass-card p-6 group">
-          <div className="flex items-center gap-4">
-            <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-green-500/20 to-emerald-500/20 flex items-center justify-center group-hover:scale-110 transition-transform">
-              <Store size={22} className="text-green-400" />
-            </div>
-            <div>
-              <h3 className="font-semibold">Store Settings</h3>
-              <p className="text-xs text-slate-400">Update store information</p>
-            </div>
-          </div>
-        </Link>
+          </Link>
+        </div>
       </div>
     </div>
   );
