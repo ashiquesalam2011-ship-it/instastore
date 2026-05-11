@@ -2,20 +2,13 @@
 
 import { useAuth } from '@/lib/auth-context';
 import { useEffect, useState } from 'react';
-import { getAllStores, getAllOrders, getAllProducts, updateCoupon, addCoupon, deleteCoupon, getCoupons } from '@/lib/admin-operations';
+import { getAllStores, getAllOrders, getAllProducts, updateCoupon, addCoupon, deleteCoupon, getCoupons, CouponData } from '@/lib/admin-operations';
 import { 
   Users, ShoppingBag, CreditCard, Shield, Search, 
   ChevronRight, ArrowUpRight, ArrowDownRight, Package,
   Trash2, Plus, X, Loader2, Tag
 } from 'lucide-react';
 import toast from 'react-hot-toast';
-
-interface Coupon {
-  id: string;
-  code: string;
-  discount: number;
-  type: 'percentage' | 'fixed';
-}
 
 export default function AdminDashboard() {
   const { user } = useAuth();
@@ -24,11 +17,11 @@ export default function AdminDashboard() {
   const [stores, setStores] = useState<any[]>([]);
   const [orders, setOrders] = useState<any[]>([]);
   const [products, setProducts] = useState<any[]>([]);
-  const [coupons, setCoupons] = useState<Coupon[]>([]);
+  const [coupons, setCoupons] = useState<CouponData[]>([]);
   const [loading, setLoading] = useState(true);
   const [showCouponModal, setShowCouponModal] = useState(false);
   const [savingCoupon, setSavingCoupon] = useState(false);
-  const [couponForm, setCouponForm] = useState({ code: '', discount: '', type: 'percentage' as 'percentage' | 'fixed' });
+  const [couponForm, setCouponForm] = useState({ code: '', discountValue: '', discountType: 'percentage' as 'percentage' | 'fixed' });
 
   useEffect(() => {
     if (isAdmin) {
@@ -57,22 +50,20 @@ export default function AdminDashboard() {
   };
 
   const handleAddCoupon = async () => {
-    if (!couponForm.code || !couponForm.discount) {
+    if (!couponForm.code || !couponForm.discountValue) {
       toast.error('Please fill all fields');
       return;
     }
     setSavingCoupon(true);
     try {
-      console.log("Adding Coupon:", couponForm);
       const newCoupon = await addCoupon({
         code: couponForm.code.toUpperCase(),
-        discount: Number(couponForm.discount),
-        type: couponForm.type
+        discountValue: Number(couponForm.discountValue),
+        discountType: couponForm.discountType
       });
-      console.log("Coupon Added Successfully:", newCoupon);
       setCoupons(prev => [...prev, newCoupon]);
       setShowCouponModal(false);
-      setCouponForm({ code: '', discount: '', type: 'percentage' });
+      setCouponForm({ code: '', discountValue: '', discountType: 'percentage' });
       toast.success('Coupon created successfully!');
     } catch (err) {
       console.error("Coupon Creation Error:", err);
@@ -165,7 +156,7 @@ export default function AdminDashboard() {
                 </div>
                 <div className="text-right">
                    <p className="text-xs font-bold text-[#dc143c]">/{store.slug}</p>
-                   <p className="text-[10px] text-[#a8908a]">{new Date(store.createdAt?.seconds * 1000).toLocaleDateString()}</p>
+                   <p className="text-[10px] text-[#a8908a]">{store.createdAt?.seconds ? new Date(store.createdAt.seconds * 1000).toLocaleDateString() : 'Recent'}</p>
                 </div>
               </div>
             ))}
@@ -221,7 +212,7 @@ export default function AdminDashboard() {
                      <div key={coupon.id} className="flex items-center justify-between p-4 rounded-xl bg-white/5 border border-white/10">
                         <div>
                            <p className="font-bold text-white">{coupon.code}</p>
-                           <p className="text-xs text-[#a8908a]">{coupon.discount}{coupon.type === 'percentage' ? '%' : ' Fixed'} Off</p>
+                           <p className="text-xs text-[#a8908a]">{coupon.discountValue}{coupon.discountType === 'percentage' ? '%' : ' Fixed'} Off</p>
                         </div>
                         <button onClick={() => handleDeleteCoupon(coupon.id)} className="p-2 text-red-500 hover:bg-red-500/10 rounded-lg transition-colors">
                            <Trash2 size={16} />
@@ -247,8 +238,8 @@ export default function AdminDashboard() {
                          <label className="block text-[10px] font-bold text-[#dc143c] mb-2 uppercase tracking-widest">Discount</label>
                          <input
                            type="number"
-                           value={couponForm.discount}
-                           onChange={(e) => setCouponForm(prev => ({ ...prev, discount: e.target.value }))}
+                           value={couponForm.discountValue}
+                           onChange={(e) => setCouponForm(prev => ({ ...prev, discountValue: e.target.value }))}
                            placeholder="50"
                            className="input-field !bg-white/5"
                          />
@@ -259,8 +250,8 @@ export default function AdminDashboard() {
                             {['percentage', 'fixed'].map(t => (
                               <button
                                 key={t}
-                                onClick={() => setCouponForm(prev => ({ ...prev, type: t as any }))}
-                                className={`flex-1 py-2 rounded-xl text-xs font-bold capitalize transition-all border ${couponForm.type === t ? 'bg-[#dc143c] border-[#dc143c] text-white' : 'bg-white/5 border-white/5 text-[#a8908a]'}`}
+                                onClick={() => setCouponForm(prev => ({ ...prev, discountType: t as any }))}
+                                className={`flex-1 py-2 rounded-xl text-xs font-bold capitalize transition-all border ${couponForm.discountType === t ? 'bg-[#dc143c] border-[#dc143c] text-white' : 'bg-white/5 border-white/5 text-[#a8908a]'}`}
                               >
                                 {t}
                               </button>

@@ -72,7 +72,7 @@ export default function LoginPage() {
             <div>
               <div className="flex items-center justify-between mb-2">
                 <label className="block text-xs font-bold text-[#dc143c] uppercase tracking-widest">Password</label>
-                <Link href="/forgot-password" title="Reset Password" border-white/5 className="text-xs font-bold text-[#a8908a] hover:text-[#dc143c] transition-colors">
+                <Link href="/forgot-password" title="Reset Password" className="text-xs font-bold text-[#a8908a] hover:text-[#dc143c] transition-colors">
                   Forgot?
                 </Link>
               </div>

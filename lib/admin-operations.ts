@@ -3,9 +3,7 @@ import {
   collection,
   doc,
   setDoc,
-  getDoc,
   getDocs,
-  updateDoc,
   deleteDoc,
   query,
   where,
@@ -18,39 +16,52 @@ export interface CouponData {
   code: string;
   discountType: 'percentage' | 'fixed';
   discountValue: number;
-  expiresAt: Timestamp;
-  usageCount: number;
-  createdAt: Timestamp;
+  createdAt?: any;
 }
 
-export async function createCoupon(data: Partial<CouponData>) {
-  const couponRef = doc(collection(db, 'coupons'));
-  const couponData = {
-    ...data,
-    id: couponRef.id,
-    code: data.code?.toUpperCase(),
-    usageCount: 0,
-    createdAt: serverTimestamp(),
-  };
-  await setDoc(couponRef, couponData);
-  return couponRef.id;
+export async function getAllStores() {
+  const snap = await getDocs(collection(db, 'stores'));
+  return snap.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+}
+
+export async function getAllOrders() {
+  const snap = await getDocs(collection(db, 'orders'));
+  return snap.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+}
+
+export async function getAllProducts() {
+  const snap = await getDocs(collection(db, 'products'));
+  return snap.docs.map(doc => ({ id: doc.id, ...doc.data() }));
 }
 
 export async function getCoupons() {
   const snap = await getDocs(collection(db, 'coupons'));
-  return snap.docs.map(doc => doc.data() as CouponData);
+  return snap.docs.map(doc => ({ id: doc.id, ...doc.data() })) as CouponData[];
+}
+
+export async function addCoupon(data: Partial<CouponData>) {
+  const couponRef = doc(collection(db, 'coupons'));
+  const couponData = {
+    ...data,
+    id: couponRef.id,
+    createdAt: serverTimestamp(),
+  };
+  await setDoc(couponRef, couponData);
+  return couponData as CouponData;
 }
 
 export async function deleteCoupon(id: string) {
   await deleteDoc(doc(db, 'coupons', id));
 }
 
+export async function updateCoupon(id: string, data: Partial<CouponData>) {
+  const couponRef = doc(db, 'coupons', id);
+  await setDoc(couponRef, data, { merge: true });
+}
+
 export async function validateCoupon(code: string) {
   const q = query(collection(db, 'coupons'), where('code', '==', code.toUpperCase()));
   const snap = await getDocs(q);
   if (snap.empty) return null;
-  
-  const coupon = snap.docs[0].data() as CouponData;
-  // Check expiration if needed
-  return coupon;
+  return snap.docs[0].data() as CouponData;
 }
