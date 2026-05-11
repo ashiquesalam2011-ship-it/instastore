@@ -152,7 +152,7 @@ export default function BillingPage() {
         currency,
         name: 'Instant Store',
         description: `${selectedPlan.charAt(0).toUpperCase() + selectedPlan.slice(1)} Plan — ${selectedTerm.label}`,
-        image: '/logo.png',
+        image: '/instantstore logo.png',
         order_id: orderId,
         prefill: {
           name: user.displayName || '',

@@ -5,7 +5,7 @@ import Image from 'next/image';
 import {
   Zap, MessageCircle, CreditCard, Palette, ShoppingBag, ArrowRight,
   Check, ChevronDown, ChevronUp, Globe, BarChart3, Shield,
-  Star, Menu, X, Sparkles, Rocket, Users, TrendingUp, LayoutDashboard,
+  Star, Menu, X, Sparkles, Users, TrendingUp, LayoutDashboard,
   Eye, Monitor, Smartphone, Layers, Package
 } from 'lucide-react';
 import { useState, useEffect } from 'react';
@@ -72,9 +72,13 @@ export default function LandingPage() {
       <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${scrolled ? 'bg-[#0d0404]/90 backdrop-blur-2xl border-b border-[#dc143c]/10 py-2' : 'bg-transparent py-4 md:py-6'}`}>
         <div className="max-w-7xl mx-auto px-4 md:px-6 flex items-center justify-between">
           <Link href="/" className="flex items-center gap-2 group">
-            <div className="w-9 h-9 md:w-10 md:h-10 rounded-xl bg-gradient-to-br from-[#dc143c] to-[#800000] flex items-center justify-center shadow-lg shadow-crimson-900/40 group-hover:scale-110 transition-transform">
-              <Rocket size={18} className="text-white" />
-            </div>
+            <Image 
+              src="/instantstore logo.png" 
+              alt="Instant Store Logo" 
+              width={40} 
+              height={40} 
+              className="rounded-xl shadow-lg shadow-crimson-900/20 group-hover:scale-110 transition-transform"
+            />
             <span className="text-lg md:text-xl font-bold tracking-tight text-white">Instant Store</span>
           </Link>
 
@@ -312,9 +316,13 @@ export default function LandingPage() {
           <div className="grid grid-cols-1 md:grid-cols-4 gap-12 md:gap-16 mb-12 md:mb-20 text-center md:text-left">
             <div className="col-span-1 md:col-span-2">
                <Link href="/" className="flex items-center justify-center md:justify-start gap-3 mb-6">
-                <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-[#dc143c] to-[#a00020] flex items-center justify-center shadow-lg shadow-crimson-900/40">
-                  <Rocket size={16} className="text-white" />
-                </div>
+                <Image 
+                  src="/instantstore logo.png" 
+                  alt="Instant Store Logo" 
+                  width={32} 
+                  height={32} 
+                  className="rounded-lg shadow-lg shadow-crimson-900/20"
+                />
                 <span className="text-xl font-bold tracking-tight text-white">Instant Store</span>
               </Link>
               <p className="text-xs md:text-base text-[#a8908a] max-w-sm mx-auto md:mx-0 font-medium leading-relaxed">

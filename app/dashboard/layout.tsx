@@ -4,9 +4,10 @@ import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { useAuth } from '@/lib/auth-context';
 import { useEffect, useState } from 'react';
+import Image from 'next/image';
 import {
   Store, LayoutDashboard, ShoppingBag, Package, ClipboardList,
-  Palette, CreditCard, Settings, LogOut, Menu, X, ChevronDown, ShieldAlert, Rocket
+  Palette, CreditCard, Settings, LogOut, Menu, X, ChevronDown, ShieldAlert
 } from 'lucide-react';
 
 const sidebarItems = [
@@ -78,9 +79,13 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
         {/* Logo */}
         <div className="p-8 pb-12">
           <Link href="/" className="flex items-center gap-3 group">
-            <div className="w-11 h-11 rounded-[14px] bg-gradient-to-br from-[#dc143c] to-[#800000] flex items-center justify-center shadow-lg shadow-crimson-900/40 group-hover:rotate-6 transition-transform duration-500">
-              <Rocket size={22} className="text-white" />
-            </div>
+            <Image 
+              src="/instantstore logo.png" 
+              alt="Instant Store Logo" 
+              width={44} 
+              height={44} 
+              className="rounded-[14px] shadow-lg shadow-crimson-900/20 group-hover:rotate-6 transition-transform duration-500"
+            />
             <div className="flex flex-col">
               <span className="text-xl font-black tracking-tight leading-none text-white">Instant Store</span>
               <span className="text-[10px] font-black uppercase tracking-[0.3em] text-[#dc143c] mt-1.5">Commerce Elite</span>
@@ -137,12 +142,15 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
         </div>
       </aside>
 
-      {/* ── Mobile Header ── */}
       <div className="md:hidden fixed top-0 left-0 right-0 h-16 bg-[#0d0404]/80 backdrop-blur-xl border-b border-white/5 flex items-center justify-between px-6 z-[90]">
           <Link href="/" className="flex items-center gap-3">
-             <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-[#dc143c] to-[#a00020] flex items-center justify-center shadow-lg shadow-crimson-900/30">
-                <Rocket size={18} className="text-white" />
-             </div>
+             <Image 
+                src="/instantstore logo.png" 
+                alt="Instant Store Logo" 
+                width={32} 
+                height={32} 
+                className="rounded-lg shadow-lg shadow-crimson-900/20"
+             />
              <span className="text-lg font-black tracking-tight text-white">Instant Store</span>
           </Link>
         <button onClick={() => setSidebarOpen(!sidebarOpen)} className="w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center border border-white/5">
@@ -157,9 +165,13 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
           <aside className="md:hidden fixed left-0 top-0 bottom-0 w-[85%] bg-[#0d0404] z-[101] flex flex-col animate-in slide-in-from-left duration-500 border-r border-[#dc143c]/10">
             <div className="p-8 pb-10 flex items-center justify-between">
               <Link href="/" className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#dc143c] to-[#a00020] flex items-center justify-center shadow-lg shadow-crimson-900/30">
-                   <Rocket size={20} className="text-white" />
-                </div>
+                <Image 
+                  src="/instantstore logo.png" 
+                  alt="Instant Store Logo" 
+                  width={36} 
+                  height={36} 
+                  className="rounded-xl shadow-lg shadow-crimson-900/20"
+                />
                 <span className="text-xl font-black tracking-tight text-white">Instant Store</span>
               </Link>
               <button onClick={() => setSidebarOpen(false)} className="text-[#a8908a]">

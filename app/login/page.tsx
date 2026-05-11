@@ -3,8 +3,9 @@
 import Link from 'next/link';
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
+import Image from 'next/image';
 import { useAuth } from '@/lib/auth-context';
-import { Rocket, ArrowRight, Eye, EyeOff, Loader2, Sparkles } from 'lucide-react';
+import { ArrowRight, Eye, EyeOff, Loader2, Sparkles } from 'lucide-react';
 import toast from 'react-hot-toast';
 
 export default function LoginPage() {
@@ -45,9 +46,13 @@ export default function LoginPage() {
       <div className="w-full max-w-md relative z-10">
         <div className="text-center mb-10">
           <Link href="/" className="inline-flex items-center gap-3 mb-8 group">
-            <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#dc143c] to-[#800000] flex items-center justify-center shadow-xl shadow-crimson-900/40 group-hover:scale-110 transition-transform">
-              <Rocket size={24} className="text-white" />
-            </div>
+            <Image 
+              src="/instantstore logo.png" 
+              alt="Instant Store Logo" 
+              width={48} 
+              height={48} 
+              className="rounded-2xl shadow-xl shadow-crimson-900/40 group-hover:scale-110 transition-transform"
+            />
             <span className="text-2xl font-bold tracking-tight text-white">Instant Store</span>
           </Link>
           <div className="flex items-center justify-center gap-2 mb-2">

@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { useParams } from 'next/navigation';
 import { getStoreBySlug, getProducts, StoreData, ProductData, createOrder } from '@/lib/store-operations';
+import Image from 'next/image';
 import {
   ShoppingBag, MessageCircle, X, Star, ChevronLeft, ChevronRight,
   Phone, Mail, MapPin, Heart, Share2, ExternalLink, Loader2, Sparkles, ShoppingCart
@@ -341,10 +342,11 @@ export default function StorefrontPage() {
                   {store.email && <Mail size={20} className="opacity-40 hover:opacity-100 transition-opacity cursor-pointer" />}
                   {store.address && <MapPin size={20} className="opacity-40 hover:opacity-100 transition-opacity cursor-pointer" />}
                </div>
-               <p className="text-[10px] font-bold opacity-30 leading-loose">
-                  All rights reserved. Professional commerce infrastructure provided by <br />
-                  <span className="text-white/60">INSTANT STORE</span>
-               </p>
+                <p className="text-[10px] font-bold opacity-30 leading-loose flex items-center justify-center gap-2">
+                   Professional commerce infrastructure by <br />
+                   <Image src="/instantstore logo.png" alt="" width={16} height={16} className="opacity-50" />
+                   <span className="text-white/60">INSTANT STORE</span>
+                </p>
             </div>
          </div>
       </footer>
