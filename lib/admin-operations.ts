@@ -98,7 +98,7 @@ export async function getPlatformSettings() {
 }
 
 export async function updatePlatformSettings(data: any) {
-  await setDoc(doc(db, 'platform_settings', 'main'), {
+  await setDoc(doc(db, 'platform_settings', 'global'), {
     ...data,
     updatedAt: serverTimestamp()
   }, { merge: true });
