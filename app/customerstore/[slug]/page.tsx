@@ -4,11 +4,9 @@ import Link from 'next/link';
 import { useEffect, useState, useMemo } from 'react';
 import { useParams } from 'next/navigation';
 import { getStoreBySlug, getProducts, StoreData, ProductData, createOrder } from '@/lib/store-operations';
-import Image from 'next/image';
 import {
-  ShoppingBag, MessageCircle, X, Star, ChevronLeft, ChevronRight,
-  Phone, Mail, MapPin, Heart, Share2, ExternalLink, Loader2, Sparkles, ShoppingCart,
-  ArrowRight, CreditCard, ShieldCheck, Truck, RotateCcw, Menu, Info
+  ShoppingBag, MessageCircle, X, ChevronLeft, Mail, MapPin, Share2, Loader2, Sparkles, ShoppingCart,
+  ArrowRight, ShieldCheck, Truck, RotateCcw, Menu
 } from 'lucide-react';
 import toast, { Toaster } from 'react-hot-toast';
 
@@ -41,6 +39,7 @@ export default function StorefrontPage() {
   const [submitting, setSubmitting] = useState(false);
   const [ownerPlan, setOwnerPlan] = useState('none');
   const [isNavScrolled, setIsNavScrolled] = useState(false);
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => setIsNavScrolled(window.scrollY > 50);
@@ -83,7 +82,7 @@ export default function StorefrontPage() {
     }
     const price = product.discountPrice || product.price;
     const message = encodeURIComponent(
-      `Hi! I'm interested in acquiring *${product.name}* (₹${price}) from your collection at ${store.name}.`
+      `Hi! I'm interested in buying *${product.name}* (₹${price}) from ${store.name}.`
     );
     const phone = store.whatsapp.replace(/[^0-9]/g, '');
     window.open(`https://wa.me/${phone}?text=${message}`, '_blank');
@@ -98,7 +97,7 @@ export default function StorefrontPage() {
   const handleCheckout = async () => {
     if (!store || !checkoutProduct) return;
     if (!checkoutForm.name || !checkoutForm.phone || !checkoutForm.address) {
-      toast.error('All fields are mandatory');
+      toast.error('All fields are required');
       return;
     }
     setSubmitting(true);
@@ -115,17 +114,34 @@ export default function StorefrontPage() {
       toast.success('Order placed successfully!');
       setShowCheckout(false);
       setCheckoutForm({ name: '', phone: '', address: '' });
+      setCheckoutStep(1);
     } catch {
       toast.error('Order processing failed');
     }
     setSubmitting(false);
   };
 
+  const handleShare = async () => {
+    try {
+      if (navigator.share) {
+        await navigator.share({
+          title: store?.name || 'My Store',
+          text: store?.description || 'Check out my store!',
+          url: window.location.href,
+        });
+      } else {
+        await navigator.clipboard.writeText(window.location.href);
+        toast.success('Link copied to clipboard!');
+      }
+    } catch (err) {
+      console.error('Share error', err);
+    }
+  };
+
   const primaryColor = store?.primaryColor || '#3b82f6';
   const secondaryColor = store?.secondaryColor || '#60a5fa';
   const bgColor = store?.backgroundColor || '#050505';
   const textColor = useMemo(() => getContrastColor(bgColor), [bgColor]);
-  const isDark = textColor === '#ffffff';
   const buttonColor = store?.buttonColor || primaryColor;
   const buttonTextColor = useMemo(() => getContrastColor(buttonColor), [buttonColor]);
 
@@ -134,7 +150,7 @@ export default function StorefrontPage() {
       <div className="min-h-screen bg-[#050505] flex items-center justify-center">
         <div className="flex flex-col items-center gap-6">
            <div className="w-16 h-16 border-2 border-white/5 border-t-white rounded-full animate-spin" />
-           <p className="text-[10px] font-black uppercase tracking-[0.4em] animate-pulse">Initializing Collection</p>
+           <p className="text-[10px] font-black uppercase tracking-[0.4em] animate-pulse">Loading Store</p>
         </div>
       </div>
     );
@@ -146,10 +162,10 @@ export default function StorefrontPage() {
         <div className="w-24 h-24 rounded-[2rem] glass border border-white/10 flex items-center justify-center mb-10">
            <X size={40} className="text-zinc-800" />
         </div>
-        <h1 className="text-4xl font-black text-white mb-4 tracking-tighter">Collection Absent</h1>
-        <p className="text-zinc-500 max-w-sm font-medium leading-relaxed">The requested store instance could not be located in our repository.</p>
+        <h1 className="text-4xl font-black text-white mb-4 tracking-tighter">Store Not Found</h1>
+        <p className="text-zinc-500 max-w-sm font-medium leading-relaxed">This store does not exist or has been removed.</p>
         <Link href="/" className="mt-12 px-10 py-5 rounded-2xl bg-white text-black text-[10px] font-black uppercase tracking-[0.2em] hover:scale-105 transition-all">
-          Return to Hub
+          Back to Home
         </Link>
       </div>
     );
@@ -166,10 +182,10 @@ export default function StorefrontPage() {
     >
       <Toaster position="top-center" />
       
-      {/* ── Premium Floating Navigation ── */}
+      {/* ── Floating Navigation ── */}
       <nav className={`fixed top-0 z-[100] w-full px-4 py-4 md:px-12 md:py-8 transition-all duration-700 ${isNavScrolled ? 'translate-y-0' : 'translate-y-2'}`}>
         <div className={`max-w-7xl mx-auto flex items-center justify-between px-6 py-4 rounded-[2rem] transition-all duration-700 ${isNavScrolled ? 'glass border border-white/10 shadow-2xl backdrop-blur-3xl' : 'bg-transparent'}`}>
-          <div className="flex items-center gap-4 group cursor-pointer">
+          <div className="flex items-center gap-4 group cursor-pointer" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>
              <div className="relative w-10 h-10 md:w-12 md:h-12 overflow-hidden rounded-xl bg-white/5 border border-white/10">
                 {store.logo ? (
                   <img src={store.logo} alt={store.name} className="w-full h-full object-cover transition-transform group-hover:scale-110" />
@@ -179,29 +195,34 @@ export default function StorefrontPage() {
              </div>
              <div className="flex flex-col">
                 <h1 className="text-sm md:text-lg font-black tracking-tighter leading-none uppercase">{store.name}</h1>
-                <p className="text-[8px] font-black uppercase tracking-[0.3em] opacity-40 mt-1.5">Elite Retailer</p>
+                <p className="text-[8px] font-black uppercase tracking-[0.3em] opacity-40 mt-1.5">Official Store</p>
              </div>
           </div>
           
           <div className="flex items-center gap-2 md:gap-4">
              <button 
+                onClick={handleShare}
                 className="w-10 h-10 md:w-14 md:h-14 rounded-2xl glass border border-white/5 flex items-center justify-center hover:bg-white/10 transition-all active:scale-90"
-                style={{ '--accent-color': secondaryColor } as any}
              >
-                <Share2 size={18} className="group-hover:text-[var(--accent-color)]" />
+                <Share2 size={18} />
              </button>
-             <button className="relative w-10 h-10 md:w-14 md:h-14 rounded-2xl glass border border-white/5 flex items-center justify-center hover:bg-white/10 transition-all active:scale-90">
-                <ShoppingBag size={20} />
-                <span className="absolute top-2 right-2 w-4 h-4 rounded-full text-[8px] font-black flex items-center justify-center text-white border border-black/20" style={{ backgroundColor: secondaryColor }}>0</span>
+             <button 
+                onClick={() => document.getElementById('collection')?.scrollIntoView({ behavior: 'smooth' })}
+                className="w-10 h-10 md:w-14 md:h-14 rounded-2xl glass border border-white/5 flex items-center justify-center hover:bg-white/10 transition-all active:scale-90"
+             >
+                <ShoppingCart size={20} />
              </button>
-             <button className="md:hidden w-10 h-10 rounded-2xl glass border border-white/5 flex items-center justify-center">
+             <button 
+                onClick={() => setIsMobileMenuOpen(true)}
+                className="md:hidden w-10 h-10 rounded-2xl glass border border-white/5 flex items-center justify-center"
+             >
                 <Menu size={20} />
              </button>
           </div>
         </div>
       </nav>
 
-      {/* ── Immersive Hero ── */}
+      {/* ── Hero ── */}
       <section className="relative min-h-screen w-full overflow-hidden flex items-center justify-center pt-20">
          {store.banner ? (
            <div className="absolute inset-0">
@@ -220,7 +241,7 @@ export default function StorefrontPage() {
          <div className="relative text-center px-6 max-w-6xl">
             <div className="inline-flex items-center gap-3 px-6 py-2.5 rounded-full glass border border-white/10 mb-10 animate-in fade-in slide-in-from-bottom-4 duration-1000">
                <span className="w-2 h-2 rounded-full animate-pulse" style={{ backgroundColor: secondaryColor }} />
-               <p className="text-[10px] font-black uppercase tracking-[0.4em] opacity-60">Curated Intelligence • {new Date().getFullYear()}</p>
+               <p className="text-[10px] font-black uppercase tracking-[0.4em] opacity-60">New Collection • {new Date().getFullYear()}</p>
             </div>
             
             <h2 className="text-5xl md:text-[9rem] lg:text-[12rem] font-black tracking-tighter mb-10 leading-[0.8] animate-in fade-in slide-in-from-bottom-8 duration-1000 delay-200">
@@ -230,7 +251,7 @@ export default function StorefrontPage() {
             </h2>
             
             <p className="text-sm md:text-2xl font-medium opacity-60 max-w-2xl mx-auto leading-relaxed mb-16 animate-in fade-in slide-in-from-bottom-12 duration-1000 delay-500">
-               {store.description || 'Redefining digital commerce through curated aesthetics and exclusive collection strategies.'}
+               {store.description || 'Welcome to our official store. Browse our premium collection and shop now.'}
             </p>
             
             <div className="flex flex-col sm:flex-row items-center justify-center gap-6 animate-in fade-in slide-in-from-bottom-16 duration-1000 delay-700">
@@ -239,25 +260,28 @@ export default function StorefrontPage() {
                   className="w-full sm:w-auto px-12 py-6 rounded-[2rem] font-black text-[10px] uppercase tracking-[0.3em] transition-all hover:scale-105 active:scale-95 flex items-center justify-center gap-4 group"
                   style={{ backgroundColor: buttonColor, color: buttonTextColor, boxShadow: `0 30px 60px ${buttonColor}40` }}
                >
-                  Enter Collection <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
+                  Shop Now <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
                </button>
-               <button className="w-full sm:w-auto px-12 py-6 rounded-[2rem] glass border border-white/10 font-black text-[10px] uppercase tracking-[0.3em] transition-all hover:bg-white/10">
-                  Read Journal
+               <button 
+                  onClick={() => document.getElementById('collection')?.scrollIntoView({ behavior: 'smooth' })}
+                  className="w-full sm:w-auto px-12 py-6 rounded-[2rem] glass border border-white/10 font-black text-[10px] uppercase tracking-[0.3em] transition-all hover:bg-white/10"
+               >
+                  Our Products
                </button>
             </div>
          </div>
       </section>
 
-      {/* ── Product Showcase ── */}
+      {/* ── Products ── */}
       <section id="collection" className="max-w-7xl mx-auto px-6 md:px-12 py-40">
         <div className="flex flex-col md:flex-row items-end justify-between mb-32 gap-12">
            <div className="max-w-3xl">
               <div className="flex items-center gap-4 mb-8">
                  <div className="h-[1px] w-12 bg-white/20" />
-                 <p className="text-[10px] font-black uppercase tracking-[0.5em] opacity-40">Discovery Catalog</p>
+                 <p className="text-[10px] font-black uppercase tracking-[0.5em] opacity-40">Our Products</p>
               </div>
-              <h2 className="text-5xl md:text-8xl font-black tracking-tighter leading-tight mb-10">Crafted <br /> Perfection</h2>
-              <p className="text-base md:text-xl opacity-40 font-medium leading-relaxed max-w-xl">Every artifact is a testament to our commitment to quality, style, and the pursuit of digital luxury.</p>
+              <h2 className="text-5xl md:text-8xl font-black tracking-tighter leading-tight mb-10">Premium <br /> Quality</h2>
+              <p className="text-base md:text-xl opacity-40 font-medium leading-relaxed max-w-xl">Every product is a testament to our commitment to quality, style, and great service.</p>
            </div>
            <div className="flex items-center gap-6">
               <div className="text-right hidden md:block">
@@ -275,7 +299,7 @@ export default function StorefrontPage() {
             <div className="w-24 h-24 rounded-full bg-white/5 border border-white/10 flex items-center justify-center mx-auto mb-10">
                <ShoppingBag size={32} className="opacity-10" />
             </div>
-            <p className="text-[10px] font-black uppercase tracking-[0.5em] opacity-20">The vault is currently awaiting inventory</p>
+            <p className="text-[10px] font-black uppercase tracking-[0.5em] opacity-20">No products available yet</p>
           </div>
         ) : (
           <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-3 gap-3 md:gap-24">
@@ -292,7 +316,6 @@ export default function StorefrontPage() {
                     <div className="w-full h-full flex items-center justify-center"><ShoppingBag size={48} className="text-white/5" /></div>
                   )}
                   
-                  {/* Hover Overlay */}
                   <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-700 flex items-center justify-center">
                      <div className="w-16 h-16 rounded-full bg-white text-black flex items-center justify-center scale-75 group-hover:scale-100 transition-transform duration-700 delay-100">
                         <ArrowRight size={24} />
@@ -310,7 +333,7 @@ export default function StorefrontPage() {
                    <div className="flex flex-col md:flex-row md:items-start justify-between mb-4">
                       <div>
                          <h3 className="text-sm md:text-2xl font-black tracking-tight mb-1 md:mb-2 uppercase truncate">{product.name}</h3>
-                         <p className="hidden md:block text-[9px] font-black uppercase tracking-[0.3em] opacity-30">View Specification</p>
+                         <p className="hidden md:block text-[9px] font-black uppercase tracking-[0.3em] opacity-30">View Details</p>
                       </div>
                       <div className="flex items-baseline gap-2 md:block md:text-right">
                          <p className="text-base md:text-2xl font-black mb-1" style={{ color: primaryColor }}>
@@ -328,13 +351,13 @@ export default function StorefrontPage() {
         )}
       </section>
 
-      {/* ── Feature Set ── */}
+      {/* ── Features ── */}
       <section className="relative py-40 border-y border-white/5 bg-white/[0.01]">
          <div className="max-w-7xl mx-auto px-6 md:px-12 grid grid-cols-1 md:grid-cols-3 gap-24">
             {[
-               { icon: Truck, title: 'Bespoke Logistics', desc: 'Complimentary white-glove shipping on all elite tier acquisitions.' },
-               { icon: ShieldCheck, title: 'Sovereign Security', desc: 'Multi-layer encryption safeguarding every phase of your journey.' },
-               { icon: RotateCcw, title: 'Seamless Reversal', desc: 'A sophisticated return paradigm for total peace of mind.' },
+               { icon: Truck, title: 'Fast Delivery', desc: 'Complimentary shipping on all premium acquisitions.' },
+               { icon: ShieldCheck, title: 'Secure Payments', desc: 'Multi-layer encryption safeguarding every transaction.' },
+               { icon: RotateCcw, title: 'Easy Returns', desc: 'A simple return policy for total peace of mind.' },
             ].map((feature, i) => (
                <div key={i} className="flex flex-col gap-10 group">
                   <div className="w-24 h-24 rounded-[2.5rem] glass border border-white/5 flex items-center justify-center transition-all group-hover:bg-white/10">
@@ -349,7 +372,7 @@ export default function StorefrontPage() {
          </div>
       </section>
 
-      {/* ── Visual Footer ── */}
+      {/* ── Footer ── */}
       <footer className="max-w-7xl mx-auto px-6 md:px-12 py-40">
          <div className="relative p-16 md:p-32 overflow-hidden rounded-[4rem] glass border border-white/5 flex flex-col items-center text-center">
             <div className="absolute inset-0 opacity-10" style={{ 
@@ -359,16 +382,16 @@ export default function StorefrontPage() {
             <div className="relative z-10 w-full">
                <div className="flex items-center justify-center gap-4 mb-20">
                   <div className="w-12 h-12 rounded-xl bg-white/10 flex items-center justify-center"><ShoppingBag size={24} /></div>
-                  <span className="text-2xl font-black tracking-tighter uppercase">Instant Store Elite</span>
+                  <span className="text-2xl font-black tracking-tighter uppercase">{store.name}</span>
                </div>
                
                <div className="grid grid-cols-1 md:grid-cols-3 gap-16 mb-32">
                   {[
-                    { icon: MessageCircle, label: 'Concierge', val: store.whatsapp, link: `https://wa.me/${store.whatsapp?.replace(/[^0-9]/g, '')}` },
-                    { icon: Mail, label: 'Correspondence', val: store.email, link: `mailto:${store.email}` },
-                    { icon: MapPin, label: 'Headquarters', val: store.address || 'Global Operations' },
+                    { icon: MessageCircle, label: 'WhatsApp', val: store.whatsapp, link: `https://wa.me/${store.whatsapp?.replace(/[^0-9]/g, '')}` },
+                    { icon: Mail, label: 'Email', val: store.email, link: `mailto:${store.email}` },
+                    { icon: MapPin, label: 'Store Location', val: store.address || 'Global Operations' },
                   ].map((item, i) => (
-                    <div key={i} className="flex flex-col items-center gap-6 group cursor-pointer">
+                    <div key={i} className="flex flex-col items-center gap-6 group cursor-pointer" onClick={() => item.link && window.open(item.link, '_blank')}>
                        <div className="w-20 h-20 rounded-full glass border border-white/5 flex items-center justify-center group-hover:scale-110 transition-all duration-700">
                           <item.icon size={24} className="opacity-40 group-hover:opacity-100" />
                        </div>
@@ -382,7 +405,7 @@ export default function StorefrontPage() {
 
                <div className="pt-24 border-t border-white/5">
                   <p className="text-[10px] font-black opacity-20 uppercase tracking-[0.5em] leading-loose">
-                     © {new Date().getFullYear()} {store.name} Repository <br />
+                     © {new Date().getFullYear()} {store.name} <br />
                      <span className="mt-6 block opacity-10">Architected by Instant Store Systems</span>
                   </p>
                </div>
@@ -390,7 +413,7 @@ export default function StorefrontPage() {
          </div>
       </footer>
 
-      {/* ── Persistent CTA ── */}
+      {/* ── WhatsApp CTA ── */}
       {store.showWhatsappButton && store.whatsapp && (
         <a
           href={`https://wa.me/${store.whatsapp.replace(/[^0-9]/g, '')}`}
@@ -402,12 +425,12 @@ export default function StorefrontPage() {
         </a>
       )}
 
-      {/* ── Product Deep-Dive Modal ── */}
+      {/* ── Product Detail Modal ── */}
       {selectedProduct && (
         <div className="fixed inset-0 z-[200] flex items-end sm:items-center justify-center p-0 sm:p-6 lg:p-20 overflow-hidden">
           <div className="absolute inset-0 bg-black/98 backdrop-blur-3xl animate-in fade-in duration-1000" onClick={() => setSelectedProduct(null)} />
           <div
-            className="relative w-full max-w-[100rem] h-full sm:h-auto max-h-[95vh] overflow-hidden rounded-t-[4rem] sm:rounded-[5rem] shadow-2xl border border-white/10 animate-in slide-in-from-bottom-20 duration-1000 flex flex-col lg:row"
+            className="relative w-full max-w-[100rem] h-full sm:h-auto max-h-[95vh] overflow-hidden rounded-t-[4rem] sm:rounded-[5rem] shadow-2xl border border-white/10 animate-in slide-in-from-bottom-20 duration-1000 flex flex-col lg:flex-row"
             style={{ backgroundColor: bgColor }}
             onClick={(e) => e.stopPropagation()}
           >
@@ -416,7 +439,6 @@ export default function StorefrontPage() {
             </button>
 
             <div className="flex flex-col lg:flex-row h-full">
-               {/* Gallery */}
                <div className="relative w-full lg:w-[65%] h-[40vh] lg:h-[80vh] overflow-hidden bg-black">
                   {selectedProduct.images?.[0] ? (
                     <img src={selectedProduct.images[selectedImageIndex]} className="w-full h-full object-cover animate-in fade-in zoom-in-105 duration-[2s]" />
@@ -435,12 +457,11 @@ export default function StorefrontPage() {
                   )}
                </div>
 
-               {/* Info */}
                <div className="w-full lg:w-[35%] p-10 lg:p-24 overflow-y-auto no-scrollbar flex flex-col justify-center">
                   <div className="mb-16">
                      <div className="flex items-center gap-3 mb-8">
                         <div className="h-[1px] w-8 bg-white/20" />
-                        <span className="text-[10px] font-black uppercase tracking-[0.4em] opacity-40">Exclusive Inventory</span>
+                        <span className="text-[10px] font-black uppercase tracking-[0.4em] opacity-40">Product Info</span>
                      </div>
                      <h2 className="text-5xl lg:text-8xl font-black tracking-tighter leading-none mb-10 uppercase">{selectedProduct.name}</h2>
                      <div className="flex items-baseline gap-8">
@@ -451,14 +472,14 @@ export default function StorefrontPage() {
 
                   {selectedProduct.description && (
                     <div className="mb-16">
-                       <p className="text-[10px] font-black uppercase tracking-[0.4em] opacity-20 mb-6">Product Narrative</p>
-                       <p className="text-lg lg:text-xl font-medium leading-relaxed opacity-60 italic">"{selectedProduct.description}"</p>
+                       <p className="text-[10px] font-black uppercase tracking-[0.4em] opacity-20 mb-6">Product Description</p>
+                       <p className="text-lg lg:text-xl font-medium leading-relaxed opacity-60 italic">{selectedProduct.description}</p>
                     </div>
                   )}
 
                   <div className="flex flex-col gap-4 mt-auto">
                      <button onClick={() => handleWhatsAppBuy(selectedProduct)} className="w-full py-8 rounded-[2.5rem] bg-[#25D366] text-white font-black text-xs uppercase tracking-[0.3em] flex items-center justify-center gap-4 hover:scale-[1.02] active:scale-95 transition-all shadow-2xl shadow-[#25D366]/20">
-                        <MessageCircle size={20} /> Checkout via WhatsApp
+                        <MessageCircle size={20} /> Order via WhatsApp
                      </button>
                      {ownerPlan === 'pro' && (
                        <button onClick={() => handleBuyNow(selectedProduct)} className="w-full py-8 rounded-[2.5rem] font-black text-[10px] uppercase tracking-[0.3em] flex items-center justify-center gap-4 hover:scale-[1.02] active:scale-95 transition-all shadow-2xl" style={{ backgroundColor: buttonColor, color: buttonTextColor, boxShadow: `0 30px 60px ${buttonColor}30` }}>
@@ -472,7 +493,7 @@ export default function StorefrontPage() {
         </div>
       )}
 
-      {/* ── Refined Checkout Architecture ── */}
+      {/* ── Checkout Modal ── */}
       {showCheckout && checkoutProduct && (
         <div className="fixed inset-0 z-[300] flex items-end justify-center">
           <div className="absolute inset-0 bg-black/95 backdrop-blur-3xl animate-in fade-in duration-1000" onClick={() => setShowCheckout(false)} />
@@ -497,13 +518,13 @@ export default function StorefrontPage() {
                 </div>
                 
                 <div className="space-y-4">
-                  <input type="text" value={checkoutForm.name} onChange={(e) => setCheckoutForm(p => ({ ...p, name: e.target.value }))} placeholder="Legal Name" className="w-full px-10 py-7 rounded-[2.5rem] glass border border-white/10 text-base font-bold outline-none focus:border-white/30 transition-all placeholder:opacity-20" style={{ color: textColor }} />
-                  <input type="tel" value={checkoutForm.phone} onChange={(e) => setCheckoutForm(p => ({ ...p, phone: e.target.value }))} placeholder="Contact Number" className="w-full px-10 py-7 rounded-[2.5rem] glass border border-white/10 text-base font-bold outline-none focus:border-white/30 transition-all placeholder:opacity-20" style={{ color: textColor }} />
-                  <textarea value={checkoutForm.address} onChange={(e) => setCheckoutForm(p => ({ ...p, address: e.target.value }))} placeholder="Delivery Coordinates" rows={3} className="w-full px-10 py-8 rounded-[3rem] glass border border-white/10 text-base font-bold outline-none focus:border-white/30 transition-all resize-none placeholder:opacity-20" style={{ color: textColor }} />
+                  <input type="text" value={checkoutForm.name} onChange={(e) => setCheckoutForm(p => ({ ...p, name: e.target.value }))} placeholder="Full Name" className="w-full px-10 py-7 rounded-[2.5rem] glass border border-white/10 text-base font-bold outline-none focus:border-white/30 transition-all placeholder:opacity-20" style={{ color: textColor }} />
+                  <input type="tel" value={checkoutForm.phone} onChange={(e) => setCheckoutForm(p => ({ ...p, phone: e.target.value }))} placeholder="Phone Number" className="w-full px-10 py-7 rounded-[2.5rem] glass border border-white/10 text-base font-bold outline-none focus:border-white/30 transition-all placeholder:opacity-20" style={{ color: textColor }} />
+                  <textarea value={checkoutForm.address} onChange={(e) => setCheckoutForm(p => ({ ...p, address: e.target.value }))} placeholder="Delivery Address" rows={3} className="w-full px-10 py-8 rounded-[3rem] glass border border-white/10 text-base font-bold outline-none focus:border-white/30 transition-all resize-none placeholder:opacity-20" style={{ color: textColor }} />
                 </div>
                 
                 <button onClick={() => setCheckoutStep(2)} className="w-full py-8 rounded-[2.5rem] font-black text-white flex items-center justify-center gap-4 transition-all hover:scale-[1.02] shadow-2xl text-[10px] uppercase tracking-[0.3em]" style={{ backgroundColor: buttonColor, color: buttonTextColor, boxShadow: `0 30px 60px ${buttonColor}40` }}>
-                  Proceed to Settlement <ArrowRight size={20} />
+                  Next Step <ArrowRight size={20} />
                 </button>
               </div>
             ) : (
@@ -512,18 +533,56 @@ export default function StorefrontPage() {
                    <div className="relative w-64 h-64 rounded-[4rem] bg-white p-10 shadow-2xl">
                       <img src={`https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=upi://pay?pa=${store.upiId}&pn=${encodeURIComponent(store.name)}&am=${checkoutProduct.discountPrice || checkoutProduct.price}`} alt="UPI" className="w-full h-full" />
                    </div>
-                   <p className="text-[10px] font-black opacity-20 uppercase tracking-[0.5em]">Authorization Terminal</p>
+                   <p className="text-[10px] font-black opacity-20 uppercase tracking-[0.5em]">Scan to Pay</p>
                 </div>
                 
                 <div className="space-y-6">
                    <button onClick={handleCheckout} className="w-full py-8 rounded-[2.5rem] font-black text-white flex items-center justify-center gap-4 transition-all hover:scale-[1.02] shadow-2xl text-[10px] uppercase tracking-[0.3em]" style={{ backgroundColor: buttonColor, color: buttonTextColor }} disabled={submitting}>
-                     {submitting ? <Loader2 className="animate-spin" /> : <>Finalize Acquisition <ShieldCheck size={20} /></>}
+                     {submitting ? <Loader2 className="animate-spin" /> : <>Order Now <ShieldCheck size={20} /></>}
                    </button>
-                   <button onClick={() => setCheckoutStep(1)} className="w-full text-[10px] font-black uppercase tracking-[0.4em] opacity-20 hover:opacity-100 flex items-center justify-center gap-3"><ChevronLeft size={16} /> Identity Details</button>
+                   <button onClick={() => setCheckoutStep(1)} className="w-full text-[10px] font-black uppercase tracking-[0.4em] opacity-20 hover:opacity-100 flex items-center justify-center gap-3"><ChevronLeft size={16} /> Back to Details</button>
                 </div>
               </div>
             )}
           </div>
+        </div>
+      )}
+
+      {/* ── Mobile Menu ── */}
+      {isMobileMenuOpen && (
+        <div className="fixed inset-0 z-[500] bg-black/95 backdrop-blur-3xl animate-in fade-in duration-500 flex flex-col p-12">
+           <div className="flex items-center justify-between mb-24">
+              <div className="flex items-center gap-4">
+                 <div className="w-12 h-12 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center"><ShoppingBag size={24} /></div>
+                 <span className="font-black uppercase tracking-tighter">{store.name}</span>
+              </div>
+              <button onClick={() => setIsMobileMenuOpen(false)} className="w-12 h-12 rounded-full glass border border-white/10 flex items-center justify-center"><X size={20} /></button>
+           </div>
+           
+           <div className="flex flex-col gap-12">
+              <button 
+                onClick={() => { setIsMobileMenuOpen(false); document.getElementById('collection')?.scrollIntoView({ behavior: 'smooth' }); }}
+                className="text-4xl font-black uppercase tracking-tighter text-left"
+              >
+                Our Products
+              </button>
+              <button 
+                onClick={() => { setIsMobileMenuOpen(false); window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' }); }}
+                className="text-4xl font-black uppercase tracking-tighter text-left"
+              >
+                Contact Us
+              </button>
+              <button 
+                onClick={() => { setIsMobileMenuOpen(false); handleShare(); }}
+                className="text-4xl font-black uppercase tracking-tighter text-left"
+              >
+                Share Store
+              </button>
+           </div>
+           
+           <div className="mt-auto pt-12 border-t border-white/5">
+              <p className="text-[10px] font-black uppercase tracking-[0.5em] opacity-20">© {new Date().getFullYear()} {store.name}</p>
+           </div>
         </div>
       )}
       
