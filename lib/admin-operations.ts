@@ -26,6 +26,21 @@ export async function getAllStores() {
   return snap.docs.map(doc => ({ id: doc.id, ...doc.data() }));
 }
 
+export async function getPlatformRevenue() {
+  const snap = await getDocs(collection(db, 'platform_payments'));
+  const payments = snap.docs.map(doc => doc.data());
+  return payments.reduce((acc, curr) => acc + (curr.amount || 0), 0);
+}
+
+export async function addPlatformPayment(data: any) {
+  const paymentRef = doc(collection(db, 'platform_payments'));
+  await setDoc(paymentRef, {
+    ...data,
+    id: paymentRef.id,
+    createdAt: serverTimestamp(),
+  });
+}
+
 export async function getAllOrders() {
   try {
     const snap = await getDocs(collectionGroup(db, 'orders'));

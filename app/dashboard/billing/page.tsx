@@ -10,7 +10,7 @@ import { db } from '@/lib/firebase';
 import { doc, updateDoc } from 'firebase/firestore';
 import { toast } from 'react-hot-toast';
 import Script from 'next/script';
-import { validateCoupon, CouponData } from '@/lib/admin-operations';
+import { validateCoupon, CouponData, addPlatformPayment } from '@/lib/admin-operations';
 
 declare global {
   interface Window {
@@ -67,6 +67,7 @@ export default function BillingPage() {
   const [couponCode, setCouponCode] = useState('');
   const [appliedCoupon, setAppliedCoupon] = useState<CouponData | null>(null);
   const [isValidatingCoupon, setIsValidatingCoupon] = useState(false);
+  const [autoRenew, setAutoRenew] = useState(false);
 
   const calculatePrice = (plan: string, term: typeof terms[0], coupon: CouponData | null = null) => {
     const base = planPrices[plan];
@@ -108,10 +109,26 @@ export default function BillingPage() {
   };
 
   /** Activate plan in Firestore after Razorpay payment success */
-  const activatePlan = async (plan: string) => {
+  const activatePlan = async (plan: string, amount: number) => {
     if (!user) return;
     const userRef = doc(db, 'users', user.uid);
-    await updateDoc(userRef, { plan });
+    const expiresAt = new Date();
+    expiresAt.setMonth(expiresAt.getMonth() + selectedTerm.value);
+    
+    await updateDoc(userRef, { 
+      plan,
+      planExpiresAt: expiresAt.toISOString(),
+      autoRenew
+    });
+
+    await addPlatformPayment({
+      userId: user.uid,
+      userEmail: user.email,
+      plan,
+      amount,
+      termMonths: selectedTerm.value,
+      autoRenew
+    });
   };
 
   const handleRazorpayPayment = async () => {
@@ -165,7 +182,7 @@ export default function BillingPage() {
           // 3. Payment succeeded — activate plan & generate store link
           console.log('Razorpay payment successful:', response);
           try {
-            await activatePlan(selectedPlan);
+            await activatePlan(selectedPlan, calculatePrice(selectedPlan, selectedTerm, appliedCoupon));
             toast.success(`🎉 Payment successful! ${selectedPlan.toUpperCase()} plan activated.`);
             setShowConfirmModal(false);
             setTimeout(() => window.location.reload(), 1500);
@@ -246,13 +263,13 @@ export default function BillingPage() {
             <p className="text-[#a8908a] text-[10px] md:text-sm font-medium mt-1 uppercase tracking-widest">Subscription & Credits</p>
           </div>
           
-          {/* Term Selector - Horizontal scroll on mobile */}
-          <div className="w-full flex items-center gap-1 bg-white/5 p-1 rounded-2xl border border-white/5 overflow-x-auto no-scrollbar scroll-smooth">
+          {/* Term Selector - Wrapped on mobile for easy selection */}
+          <div className="w-full flex flex-wrap items-center justify-center gap-2 bg-white/5 p-2 rounded-2xl border border-white/5">
             {terms.map((term) => (
               <button
                 key={term.value}
                 onClick={() => setSelectedTerm(term)}
-                className={`px-4 py-3 rounded-xl text-[10px] font-black whitespace-nowrap transition-all flex items-center gap-2 ${
+                className={`px-4 py-3 rounded-xl text-[10px] font-black transition-all flex items-center gap-2 flex-1 sm:flex-none min-w-[100px] justify-center ${
                   selectedTerm.value === term.value 
                     ? 'bg-[#dc143c] text-white shadow-lg shadow-crimson-900/20' 
                     : 'text-[#a8908a] hover:text-white hover:bg-white/5'
@@ -455,7 +472,7 @@ export default function BillingPage() {
         {/* Razorpay Confirm Modal */}
         {showConfirmModal && selectedPlan && (
           <div className="fixed inset-0 z-[100] flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/90 backdrop-blur-md animate-in fade-in duration-300">
-            <div className="bg-zinc-950 border-t sm:border border-white/10 rounded-t-[32px] sm:rounded-[32px] w-full max-w-md overflow-hidden animate-in slide-in-from-bottom duration-500 sm:duration-300 shadow-2xl relative">
+            <div className="bg-zinc-950 border-t sm:border border-white/10 rounded-t-[32px] sm:rounded-[32px] w-full max-w-md max-h-[90vh] overflow-y-auto no-scrollbar animate-in slide-in-from-bottom duration-500 sm:duration-300 shadow-2xl relative">
               <div className="absolute top-0 left-1/2 -translate-x-1/2 w-12 h-1.5 bg-white/10 rounded-full mt-3 sm:hidden" />
               
               {/* Header */}
@@ -516,11 +533,23 @@ export default function BillingPage() {
                     </div>
                   )}
 
-                  <div className="pt-4 flex justify-between items-end">
+                  <div className="pt-4 flex justify-between items-end border-t border-white/5 mt-4">
                     <div>
                       <p className="text-[10px] text-zinc-500 font-black uppercase tracking-[0.2em] mb-1">Total Payable</p>
                       <span className="text-4xl font-black tracking-tighter">₹{calculatePrice(selectedPlan, selectedTerm, appliedCoupon)}</span>
                     </div>
+                  </div>
+                  <div className="pt-2 flex items-center gap-3">
+                    <input 
+                      type="checkbox" 
+                      id="autoRenew"
+                      checked={autoRenew} 
+                      onChange={(e) => setAutoRenew(e.target.checked)} 
+                      className="w-4 h-4 rounded border-white/10 bg-white/5 text-indigo-500 focus:ring-indigo-500 focus:ring-offset-0" 
+                    />
+                    <label htmlFor="autoRenew" className="text-xs text-zinc-400 font-medium cursor-pointer select-none">
+                      Enable Autopay (Recurring payment optional)
+                    </label>
                   </div>
                 </div>
 

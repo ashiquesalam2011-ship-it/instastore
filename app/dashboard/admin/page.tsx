@@ -2,7 +2,7 @@
 
 import { useAuth } from '@/lib/auth-context';
 import { useEffect, useState } from 'react';
-import { getAllStores, getAllOrders, getAllProducts, updateCoupon, addCoupon, deleteCoupon, getCoupons, CouponData } from '@/lib/admin-operations';
+import { getAllStores, getPlatformRevenue, updateCoupon, addCoupon, deleteCoupon, getCoupons, CouponData } from '@/lib/admin-operations';
 import { 
   Users, ShoppingBag, CreditCard, Shield, Search, 
   ChevronRight, ArrowUpRight, ArrowDownRight, Package,
@@ -22,8 +22,7 @@ export default function AdminDashboard() {
                   (userData?.phone && ADMIN_PHONES.includes(userData.phone));
   
   const [stores, setStores] = useState<any[]>([]);
-  const [orders, setOrders] = useState<any[]>([]);
-  const [products, setProducts] = useState<any[]>([]);
+  const [platformRevenue, setPlatformRevenue] = useState(0);
   const [coupons, setCoupons] = useState<CouponData[]>([]);
   const [loading, setLoading] = useState(true);
   const [showCouponModal, setShowCouponModal] = useState(false);
@@ -45,8 +44,7 @@ export default function AdminDashboard() {
     setLoading(true);
     setFetchErrors([]);
     let storesData = [];
-    let ordersData = [];
-    let productsData = [];
+    let revenueData = 0;
     let couponsData = [];
     let settingsData = { dashboardPreview: null };
 
@@ -60,19 +58,11 @@ export default function AdminDashboard() {
       }
 
       try {
-        ordersData = await getAllOrders();
-        setOrders(ordersData);
+        revenueData = await getPlatformRevenue();
+        setPlatformRevenue(revenueData);
       } catch (e: any) { 
-        console.error("Orders Fetch Fail:", e); 
-        setFetchErrors(prev => [...prev, `Orders: ${e.message || 'Unknown error'}`]);
-      }
-
-      try {
-        productsData = await getAllProducts();
-        setProducts(productsData);
-      } catch (e: any) { 
-        console.error("Products Fetch Fail:", e); 
-        setFetchErrors(prev => [...prev, `Products: ${e.message || 'Unknown error'}`]);
+        console.error("Revenue Fetch Fail:", e); 
+        setFetchErrors(prev => [...prev, `Revenue: ${e.message || 'Unknown error'}`]);
       }
 
       try {
@@ -206,12 +196,10 @@ export default function AdminDashboard() {
           {activeTab === 'overview' ? (
             <div className="space-y-10">
               {/* Stats Grid */}
-              <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-6">
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-3 md:gap-6">
                 {[
                   { label: 'Total Stores', value: stores.length, icon: Users, color: 'text-blue-400', bg: 'bg-blue-400/10' },
-                  { label: 'Total Orders', value: orders.length, icon: ShoppingBag, color: 'text-green-400', bg: 'bg-green-400/10' },
-                  { label: 'Total Products', value: products.length, icon: Package, color: 'text-purple-400', bg: 'bg-purple-400/10' },
-                  { label: 'Revenue', value: `₹${orders.reduce((acc, o) => acc + (o.amount || 0), 0).toLocaleString()}`, icon: CreditCard, color: 'text-[#dc143c]', bg: 'bg-[#dc143c]/10' },
+                  { label: 'Platform Revenue', value: `₹${platformRevenue.toLocaleString()}`, icon: CreditCard, color: 'text-[#dc143c]', bg: 'bg-[#dc143c]/10' },
                 ].map((stat, i) => (
                   <div key={i} className="glass-card p-4 md:p-6 text-center lg:text-left">
                     <div className="flex items-center justify-center lg:justify-start mb-3 md:mb-4">
@@ -285,34 +273,7 @@ export default function AdminDashboard() {
                   </div>
                 </div>
 
-                {/* Recent Orders */}
-                <div className="glass-card p-0 overflow-hidden">
-                  <div className="p-4 md:p-6 border-b border-white/5 flex items-center justify-between">
-                    <h2 className="text-base md:text-lg font-bold text-white">Recent Orders</h2>
-                    <span className="text-[10px] font-black text-[#dc143c] uppercase tracking-widest">{orders.length}</span>
-                  </div>
-                  <div className="divide-y divide-white/5 max-h-[400px] overflow-y-auto no-scrollbar">
-                     {orders.length === 0 ? (
-                      <div className="p-10 text-center text-[#a8908a] text-xs">No orders found</div>
-                    ) : orders.map((order) => (
-                      <div key={order.id} className="p-3 md:p-4 flex items-center justify-between hover:bg-white/[0.02] transition-colors">
-                        <div className="flex items-center gap-3">
-                          <div className="w-8 h-8 md:w-10 md:h-10 rounded-lg bg-green-500/10 flex items-center justify-center border border-green-500/20 shrink-0">
-                            <ShoppingBag size={16} className="text-green-400" />
-                          </div>
-                          <div className="min-w-0">
-                            <p className="font-bold text-white text-xs md:text-sm truncate">{order.productName || 'Order'}</p>
-                            <p className="text-[10px] text-[#a8908a] font-medium truncate">To: {order.customerName}</p>
-                          </div>
-                        </div>
-                        <div className="text-right shrink-0">
-                           <p className="text-[10px] md:text-xs font-bold text-white">₹{order.amount}</p>
-                           <p className="text-[8px] md:text-[10px] text-green-400 font-black uppercase tracking-tighter">{order.paymentStatus}</p>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                </div>
+                {/* Removed Recent Orders widget */}
               </div>
             </div>
           ) : (
