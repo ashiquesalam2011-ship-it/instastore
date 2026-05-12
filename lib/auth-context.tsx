@@ -31,6 +31,7 @@ interface AuthContextType {
   signup: (email: string, password: string, fullName: string, phone: string) => Promise<void>;
   logout: () => Promise<void>;
   resetPassword: (email: string) => Promise<void>;
+  signInWithGoogle: () => Promise<void>;
 }
 
 const AuthContext = createContext<AuthContextType>({} as AuthContextType);
@@ -81,8 +82,26 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     await sendPasswordResetEmail(auth, email);
   };
 
+  const signInWithGoogle = async () => {
+    const { GoogleAuthProvider, signInWithPopup } = await import('firebase/auth');
+    const provider = new GoogleAuthProvider();
+    const cred = await signInWithPopup(auth, provider);
+    
+    const userDoc = await getDoc(doc(db, 'users', cred.user.uid));
+    if (!userDoc.exists()) {
+      await setDoc(doc(db, 'users', cred.user.uid), {
+        uid: cred.user.uid,
+        email: cred.user.email,
+        fullName: cred.user.displayName || 'Google User',
+        phone: cred.user.phoneNumber || '',
+        plan: 'none',
+        createdAt: serverTimestamp(),
+      });
+    }
+  };
+
   return (
-    <AuthContext.Provider value={{ user, userData, loading, login, signup, logout, resetPassword }}>
+    <AuthContext.Provider value={{ user, userData, loading, login, signup, logout, resetPassword, signInWithGoogle }}>
       {children}
     </AuthContext.Provider>
   );

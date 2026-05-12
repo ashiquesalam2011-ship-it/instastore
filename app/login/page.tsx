@@ -13,7 +13,7 @@ export default function LoginPage() {
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
-  const { login } = useAuth();
+  const { login, signInWithGoogle } = useAuth();
   const router = useRouter();
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -30,6 +30,20 @@ export default function LoginPage() {
     } catch (err: unknown) {
       const error = err as { message?: string };
       toast.error(error.message || 'Login failed');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleGoogleSignIn = async () => {
+    setLoading(true);
+    try {
+      await signInWithGoogle();
+      toast.success('Welcome back!');
+      router.push('/dashboard');
+    } catch (err: unknown) {
+      const error = err as { message?: string };
+      toast.error(error.message || 'Google sign-in failed');
     } finally {
       setLoading(false);
     }
@@ -110,6 +124,25 @@ export default function LoginPage() {
               )}
             </button>
           </form>
+
+          <div className="relative my-8">
+            <div className="absolute inset-0 flex items-center">
+              <div className="w-full border-t border-white/5"></div>
+            </div>
+            <div className="relative flex justify-center text-xs uppercase tracking-widest">
+              <span className="bg-[#0d0404] px-4 text-[#a8908a] font-bold">Or</span>
+            </div>
+          </div>
+
+          <button 
+            type="button" 
+            onClick={handleGoogleSignIn}
+            className="w-full py-4 rounded-2xl bg-white/[0.02] border border-white/5 text-white font-bold flex items-center justify-center gap-3 hover:bg-white/[0.05] transition-all"
+            disabled={loading}
+          >
+            <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" className="w-5 h-5" alt="Google" />
+            Continue with Google
+          </button>
 
           <div className="mt-10 pt-8 border-t border-white/5 text-center">
             <p className="text-[#a8908a] font-medium">
