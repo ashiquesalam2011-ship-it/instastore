@@ -3,8 +3,38 @@ STDOUT:
 - Environments: .env.local
 
   Creating an optimized production build ...
-✓ Compiled successfully in 3.2s
+✓ Compiled successfully in 3.6s
   Running TypeScript ...
+  Finished TypeScript in 4.8s ...
+  Collecting page data using 11 workers ...
+  Generating static pages using 11 workers (0/15) ...
+  Generating static pages using 11 workers (3/15) 
+  Generating static pages using 11 workers (7/15) 
+  Generating static pages using 11 workers (11/15) 
+✓ Generating static pages using 11 workers (15/15) in 590ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ○ /
+├ ○ /_not-found
+├ ƒ /api/create-order
+├ ƒ /customerstore/[slug]
+├ ○ /dashboard
+├ ○ /dashboard/admin
+├ ○ /dashboard/billing
+├ ○ /dashboard/design
+├ ○ /dashboard/orders
+├ ○ /dashboard/products
+├ ○ /dashboard/settings
+├ ○ /dashboard/store
+├ ○ /forgot-password
+├ ○ /login
+└ ○ /signup
+
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+
 
 
 STDERR:
@@ -15,40 +45,7 @@ STDERR:
  Detected additional lockfiles: 
    * C:\Users\ashiq\.gemini\antigravity\scratch\instastore\package-lock.json
 
-Failed to type check.
-
-./app/dashboard/design/page.tsx:314:42
-Type error: Cannot find name 'ArrowRight'.
-
-  [90m312 |[0m                                   <div className=[32m"absolute inset-x-2 bottom-2 p-2 rounded...[0m
-  [90m313 |[0m                                      <div className=[32m"w-full h-4 rounded-lg flex items-cen...[0m
-[31m[1m>[0m [90m314 |[0m                                         <[33mArrowRight[0m size={[35m10[0m} style={{ color: getContrast...
-  [90m    |[0m                                          [31m[1m^[0m
-  [90m315 |[0m                                      </div>
-  [90m316 |[0m                                   </div>
-  [90m317 |[0m                                </div>
-Next.js build worker exited with code: 1 and signal: null
 
 
 ERROR:
-Command failed: npx next build
-⚠ Warning: Next.js inferred your workspace root, but it may not be correct.
- We detected multiple lockfiles and selected the directory of C:\Users\ashiq\package-lock.json as the root directory.
- To silence this warning, set `turbopack.root` in your Next.js config, or consider removing one of the lockfiles if it's not needed.
-   See https://nextjs.org/docs/app/api-reference/config/next-config-js/turbopack#root-directory for more information.
- Detected additional lockfiles: 
-   * C:\Users\ashiq\.gemini\antigravity\scratch\instastore\package-lock.json
-
-Failed to type check.
-
-./app/dashboard/design/page.tsx:314:42
-Type error: Cannot find name 'ArrowRight'.
-
-  [90m312 |[0m                                   <div className=[32m"absolute inset-x-2 bottom-2 p-2 rounded...[0m
-  [90m313 |[0m                                      <div className=[32m"w-full h-4 rounded-lg flex items-cen...[0m
-[31m[1m>[0m [90m314 |[0m                                         <[33mArrowRight[0m size={[35m10[0m} style={{ color: getContrast...
-  [90m    |[0m                                          [31m[1m^[0m
-  [90m315 |[0m                                      </div>
-  [90m316 |[0m                                   </div>
-  [90m317 |[0m                                </div>
-Next.js build worker exited with code: 1 and signal: null
+None
