@@ -2,11 +2,10 @@
 
 import { useAuth } from '@/lib/auth-context';
 import { useEffect, useState } from 'react';
-import { getAllStores, getPlatformRevenue, updateCoupon, addCoupon, deleteCoupon, getCoupons, CouponData } from '@/lib/admin-operations';
+import { getAllStores, getPlatformRevenue, addCoupon, deleteCoupon, getCoupons, CouponData } from '@/lib/admin-operations';
 import { 
-  Users, ShoppingBag, CreditCard, Shield, Search, 
-  ChevronRight, ArrowUpRight, ArrowDownRight, Package,
-  Trash2, Plus, X, Loader2, Tag, RefreshCcw, Camera, Image as ImageIcon,
+  Users, CreditCard, Shield, 
+  Trash2, X, Loader2, Tag, RefreshCcw, Camera, Image as ImageIcon,
   CheckCircle2, Settings2, Layout
 } from 'lucide-react';
 import { uploadFile } from '@/lib/store-operations';
@@ -43,14 +42,11 @@ export default function AdminDashboard() {
   const fetchData = async () => {
     setLoading(true);
     setFetchErrors([]);
-    let storesData = [];
-    let revenueData = 0;
-    let couponsData = [];
-    let settingsData = { dashboardPreview: null };
+
 
     try {
       try {
-        storesData = await getAllStores();
+        const storesData = await getAllStores();
         setStores(storesData);
       } catch (e: any) { 
         console.error("Stores Fetch Fail:", e); 
@@ -58,7 +54,7 @@ export default function AdminDashboard() {
       }
 
       try {
-        revenueData = await getPlatformRevenue();
+        const revenueData = await getPlatformRevenue();
         setPlatformRevenue(revenueData);
       } catch (e: any) { 
         console.error("Revenue Fetch Fail:", e); 
@@ -66,7 +62,7 @@ export default function AdminDashboard() {
       }
 
       try {
-        couponsData = await getCoupons();
+        const couponsData = await getCoupons();
         setCoupons(couponsData);
       } catch (e: any) { 
         console.error("Coupons Fetch Fail:", e); 
@@ -75,8 +71,7 @@ export default function AdminDashboard() {
 
       try {
         const rawSettings: any = await getPlatformSettings();
-        settingsData = rawSettings;
-        setPlatformSettings(settingsData);
+        setPlatformSettings(rawSettings);
       } catch (e: any) { 
         console.error("Settings Fetch Fail:", e); 
         setFetchErrors(prev => [...prev, `Settings: ${e.message || 'Unknown error'}`]);
@@ -243,7 +238,7 @@ export default function AdminDashboard() {
                 </div>
               )}
 
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 md:gap-8">
+              <div className="grid grid-cols-1 gap-6 md:gap-8">
                 {/* Recent Stores */}
                 <div className="glass-card p-0 overflow-hidden">
                   <div className="p-4 md:p-6 border-b border-white/5 flex items-center justify-between">
