@@ -58,5 +58,11 @@ service cloud.firestore {
       allow read: if true;
       allow write: if isAdmin();
     }
+
+    // Platform Payments (Revenue)
+    match /platform_payments/{paymentId} {
+      allow read: if isAdmin();
+      allow create: if request.auth != null;
+    }
   }
 }
