@@ -6,8 +6,21 @@ import { getStore, updateStore, StoreData } from '@/lib/store-operations';
 import { HexColorPicker } from 'react-colorful';
 import {
   Palette, Save, Loader2, Eye, Type, Image as ImageIcon,
-  MessageCircle, ShoppingBag, ChevronRight, Layout
+  MessageCircle, ShoppingBag, ChevronRight, Layout, Share2, Sparkles
 } from 'lucide-react';
+
+function getContrastColor(hexColor: string) {
+  if (!hexColor) return '#ffffff';
+  let hex = hexColor.replace('#', '');
+  if (hex.length === 3) {
+    hex = hex.split('').map(c => c + c).join('');
+  }
+  const r = parseInt(hex.slice(0, 2), 16);
+  const g = parseInt(hex.slice(2, 4), 16);
+  const b = parseInt(hex.slice(4, 6), 16);
+  const yiq = ((r * 299) + (g * 587) + (b * 114)) / 1000;
+  return (yiq >= 128) ? '#000000' : '#ffffff';
+}
 import toast from 'react-hot-toast';
 
 const fonts = [
