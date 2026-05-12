@@ -6,7 +6,7 @@ import { getStore, updateStore, StoreData } from '@/lib/store-operations';
 import { HexColorPicker } from 'react-colorful';
 import {
   Palette, Save, Loader2, Eye, Type, Image as ImageIcon,
-  MessageCircle, ShoppingBag, ChevronRight, Layout, Share2, Sparkles
+  MessageCircle, ShoppingBag, ChevronRight, Layout, Share2, Sparkles, ArrowRight
 } from 'lucide-react';
 
 function getContrastColor(hexColor: string) {
