@@ -121,8 +121,8 @@ export default function StorefrontPage() {
     setSubmitting(false);
   };
 
-  const primaryColor = store?.primaryColor || '#6366f1';
-  const secondaryColor = store?.secondaryColor || '#8b5cf6';
+  const primaryColor = store?.primaryColor || '#3b82f6';
+  const secondaryColor = store?.secondaryColor || '#60a5fa';
   const bgColor = store?.backgroundColor || '#050505';
   const textColor = useMemo(() => getContrastColor(bgColor), [bgColor]);
   const isDark = textColor === '#ffffff';
@@ -278,14 +278,14 @@ export default function StorefrontPage() {
             <p className="text-[10px] font-black uppercase tracking-[0.5em] opacity-20">The vault is currently awaiting inventory</p>
           </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-16 md:gap-24">
+          <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-3 gap-3 md:gap-24">
             {products.map((product) => (
               <div
                 key={product.id}
                 onClick={() => { setSelectedProduct(product); setSelectedImageIndex(0); }}
                 className="group cursor-pointer"
               >
-                <div className="relative aspect-[3/4] rounded-[3rem] overflow-hidden mb-12 bg-zinc-950 shadow-2xl transition-all duration-1000 group-hover:shadow-[0_60px_100px_-20px_rgba(0,0,0,0.8)]">
+                <div className="relative aspect-[3/4] rounded-[2rem] md:rounded-[3rem] overflow-hidden mb-4 md:mb-12 bg-zinc-950 shadow-2xl transition-all duration-1000 group-hover:shadow-[0_60px_100px_-20px_rgba(0,0,0,0.8)]">
                   {product.images?.[0] ? (
                     <img src={product.images[0]} alt={product.name} className="w-full h-full object-cover transition-transform duration-[2s] group-hover:scale-110 group-hover:rotate-1" />
                   ) : (
@@ -300,24 +300,24 @@ export default function StorefrontPage() {
                   </div>
 
                   {product.discountPrice > 0 && product.discountPrice < product.price && (
-                    <div className="absolute top-10 right-10 px-6 py-2.5 rounded-full text-[9px] font-black text-white bg-red-600 shadow-2xl z-10 uppercase tracking-widest">
+                    <div className="absolute top-4 right-4 md:top-10 md:right-10 px-3 py-1.5 md:px-6 md:py-2.5 rounded-full text-[7px] md:text-[9px] font-black text-white bg-red-600 shadow-2xl z-10 uppercase tracking-widest">
                       {Math.round((1 - product.discountPrice / product.price) * 100)}% Off
                     </div>
                   )}
                 </div>
                 
                 <div className="px-4">
-                   <div className="flex items-start justify-between mb-4">
+                   <div className="flex flex-col md:flex-row md:items-start justify-between mb-4">
                       <div>
-                         <h3 className="text-2xl font-black tracking-tight mb-2 uppercase">{product.name}</h3>
-                         <p className="text-[9px] font-black uppercase tracking-[0.3em] opacity-30">View Specification</p>
+                         <h3 className="text-sm md:text-2xl font-black tracking-tight mb-1 md:mb-2 uppercase truncate">{product.name}</h3>
+                         <p className="hidden md:block text-[9px] font-black uppercase tracking-[0.3em] opacity-30">View Specification</p>
                       </div>
-                      <div className="text-right">
-                         <p className="text-2xl font-black mb-1" style={{ color: primaryColor }}>
+                      <div className="flex items-baseline gap-2 md:block md:text-right">
+                         <p className="text-base md:text-2xl font-black mb-1" style={{ color: primaryColor }}>
                            ₹{product.discountPrice || product.price}
                          </p>
                          {product.discountPrice > 0 && (
-                           <p className="text-xs line-through opacity-20 font-bold">₹{product.price}</p>
+                           <p className="text-[10px] md:text-xs line-through opacity-20 font-bold">₹{product.price}</p>
                          )}
                       </div>
                    </div>
