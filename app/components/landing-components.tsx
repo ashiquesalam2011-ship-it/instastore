@@ -230,55 +230,55 @@ export function DashboardPreview() {
 // ── INTERACTIVE STORE PREVIEW WIDGET ──
 const glowwearProducts = [
   { 
-    id: 'hLwzoTuWe2IVAzsxKC3d', 
-    name: 'orange suit', 
-    price: 1999, 
-    desc: 'Premium designer orange suit with custom fits.', 
-    image: 'https://res.cloudinary.com/dmdf3vdpq/image/upload/v1778442768/stores/vLpHtHCFM2Jh41S1J2Rd/products/1778442766519-IMG-20260429-WA0055.jpg/xs2pz5eldtdxsuzjk9yy.jpg', 
-    details: 'Elegant orange designer suit set featuring premium breathable fabric. Styled for comfort and custom fits.' 
+    id: '1', 
+    name: 'Reflective windbreaker', 
+    price: 8999, 
+    desc: 'Windproof reflective shell featuring high-visibility neon accents.', 
+    image: 'https://images.unsplash.com/photo-1548883354-7622d03aca27?w=500&auto=format&fit=crop&q=80', 
+    details: 'Crafted for urban night styling. Features windproof and water-resistant 3M reflective fabric, specialized adjustable hood, hidden zip compartments, and integrated side vents for maximum ventilation.' 
   },
   { 
-    id: 'iiVOeHiQizVQeEe6zJ1b', 
-    name: 'pink suit', 
-    price: 1999, 
-    desc: 'Premium designer pink suit with custom fits.', 
-    image: 'https://res.cloudinary.com/dmdf3vdpq/image/upload/v1778442813/stores/vLpHtHCFM2Jh41S1J2Rd/products/1778442812968-IMG-20260429-WA0044.jpg/q2r1umobgj4gdd6nmjod.jpg', 
-    details: 'Elegant pink designer suit set featuring premium breathable fabric. Styled for comfort and custom fits.' 
+    id: '2', 
+    name: 'Phosphorescent Graphic Tee', 
+    price: 2499, 
+    desc: '100% heavy cotton tee featuring luminous neon print.', 
+    image: 'https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?w=500&auto=format&fit=crop&q=80', 
+    details: 'Standard-fit heavy combed cotton. Features an original glowing front graphic printed with phosphorescent eco-solvent ink that charges under sunlight and glows green/blue in dark environments.' 
   },
   { 
-    id: 'FX9mxppnaOUp6gvvQ1hB', 
-    name: 'black suit', 
-    price: 1499, 
-    desc: 'Premium designer black suit with custom fits.', 
-    image: 'https://res.cloudinary.com/dmdf3vdpq/image/upload/v1778442862/stores/vLpHtHCFM2Jh41S1J2Rd/products/1778442849093-IMG-20260429-WA0042.jpg/pdiusj4wp1e1yewfpopa.jpg', 
-    details: 'Elegant black designer suit set featuring premium breathable fabric. Styled for comfort and custom fits.' 
+    id: '3', 
+    name: 'LED Smart Sneakers', 
+    price: 12999, 
+    desc: 'Waterproof knit sneakers with customizable light-up soles.', 
+    image: 'https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?w=500&auto=format&fit=crop&q=80', 
+    details: 'Futuristic footwear with breathable waterproof fly-knit fabric. The lightweight rubber sole features rechargeable LED lights with up to 8 hours of battery life and custom illumination modes.' 
   }
 ];
 
 const swastikaProducts = [
   { 
-    id: '25GVJMZAq5FIkqFtqqSy', 
-    name: 'Arisu', 
-    price: 1999, 
-    desc: 'Handcrafted traditional artwork sketch.', 
-    image: 'https://res.cloudinary.com/dmdf3vdpq/image/upload/v1778393532/stores/2HbzRhcGkb6ljpImAGnV/products/1778393534591-1000117257.jpg/rb74hmvdhlovrvegzgew.webp', 
-    details: 'Exquisite hand-drawn illustration with high-quality charcoal pencil and ink shading.' 
+    id: '1', 
+    name: 'Teakwood Wooden Ganesha', 
+    price: 4999, 
+    desc: 'Exquisite hand-carved Ganesha idol made from premium white teakwood.', 
+    image: 'https://images.unsplash.com/photo-1606293926075-69a00dbfde81?w=500&auto=format&fit=crop&q=80', 
+    details: 'Handcrafted by national award-winning artisans in Assam. Hand carved from single-source white teakwood with natural beeswax polish. Each piece takes 12 days of dedicated precision carving.' 
   },
   { 
-    id: '6N3yvohVOQYfU97iJGzK', 
-    name: 'Digiart', 
-    price: 1499, 
-    desc: 'Creative digital art print.', 
-    image: 'https://res.cloudinary.com/dmdf3vdpq/image/upload/v1778393479/stores/2HbzRhcGkb6ljpImAGnV/products/1778393482146-1000117249.jpg/rlhjqorwttowaikmz7f8.webp', 
-    details: 'Premium quality digital art print with rich colors and high detail resolution, suitable for framing.' 
+    id: '2', 
+    name: 'Muga Silk Mekhela Chador', 
+    price: 12500, 
+    desc: 'Authentic handwoven pure Muga/Eri silk mekhela chador with traditional motifs.', 
+    image: 'https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=500&auto=format&fit=crop&q=80', 
+    details: 'Authentic handloom textile woven on traditional wooden looms in Sualkuchi, Assam. Features intricate golden Zari motifs representing traditional designs.' 
   },
   { 
-    id: 'Kk3SnrChdCHmkIeEW6Rg', 
-    name: 'Harry Art', 
-    price: 1999, 
-    desc: 'Hand-painted portrait illustration.', 
-    image: 'https://res.cloudinary.com/dmdf3vdpq/image/upload/v1778393501/stores/2HbzRhcGkb6ljpImAGnV/products/1778393504359-1000117255.jpg/xqkk9r2ltpaaba6f6g6v.webp', 
-    details: 'Intricate portrait artwork inspired by fantasy aesthetics, hand-sketched with premium pencils.' 
+    id: '3', 
+    name: 'Bamboo Pendant Lamp', 
+    price: 1899, 
+    desc: 'Eco-friendly natural bamboo pendant light shade, handcrafted.', 
+    image: 'https://images.unsplash.com/photo-1543294001-f7cbfe92237e?w=500&auto=format&fit=crop&q=80', 
+    details: 'Made from sustainably harvested native bamboo. Treated using traditional smoking methods for pest prevention, offering a warm and diffused ambient glow for your dining room or living space.' 
   }
 ];
 
@@ -314,7 +314,7 @@ export function InteractiveStorePreview() {
 
   return (
     <div className="space-y-6">
-      <div className="w-full bg-slate-50 border border-slate-200 rounded-2xl shadow-xl overflow-hidden flex flex-col aspect-[16/11]">
+      <div className="w-full bg-slate-50 border border-slate-200 rounded-2xl shadow-xl overflow-hidden flex flex-col min-h-[480px] pb-6">
         {/* Demo Selector Header */}
         <div className="bg-slate-100 border-b border-slate-200 px-4 py-2.5 flex items-center justify-between shrink-0 flex-wrap gap-2">
           <span className="text-[10px] font-extrabold uppercase tracking-widest text-slate-400">View Demo Store:</span>
@@ -323,7 +323,7 @@ export function InteractiveStorePreview() {
               onClick={() => { setSelectedStore('glowwear'); resetFlow(); }}
               className={`px-3 py-1 rounded-md text-[9px] font-black uppercase tracking-wider transition-all cursor-pointer ${selectedStore === 'glowwear' ? 'bg-indigo-650 text-white shadow-sm' : 'bg-white border border-slate-200 text-slate-500 hover:text-slate-800'}`}
             >
-              GLOW WEAR
+              GlowWear
             </button>
             <button 
               onClick={() => { setSelectedStore('swastika'); resetFlow(); }}
@@ -348,26 +348,20 @@ export function InteractiveStorePreview() {
         </div>
 
         {/* Simulated Storefront Page */}
-        <div className="flex-1 overflow-y-auto p-6 sm:p-8 flex flex-col relative bg-white">
+        <div className="flex-1 p-6 sm:p-8 flex flex-col relative bg-white">
           
           {/* Mock Store Header */}
           <div className="flex items-center justify-between pb-6 border-b border-slate-100 mb-8 shrink-0">
             <div className="flex items-center gap-2.5">
-              <div className="w-9 h-9 rounded-lg overflow-hidden flex items-center justify-center border border-slate-100 shadow-sm shrink-0 bg-slate-50">
-                <img 
-                  src={selectedStore === 'glowwear' 
-                    ? 'https://res.cloudinary.com/dmdf3vdpq/image/upload/v1778442211/stores/pkew35hQmzXxexhtwidijlF3uAt1/logo-1778442209753/ophezf2scz99a2zojtef.jpg' 
-                    : 'https://res.cloudinary.com/dmdf3vdpq/image/upload/v1778393354/stores/I1U9L5VGLyXONb8zuqYvG6Gs3D52/logo-1778393357518/tly8nq6uquakuwn4qpra.webp'} 
-                  alt="" 
-                  className="w-full h-full object-cover" 
-                />
+              <div className={`w-9 h-9 rounded-lg flex items-center justify-center text-white font-extrabold text-xs shadow-sm shrink-0 ${selectedStore === 'glowwear' ? 'bg-indigo-600' : 'bg-emerald-600'}`}>
+                {selectedStore === 'glowwear' ? 'G' : 'S'}
               </div>
               <div>
                 <h4 className="text-xs font-black text-slate-900 uppercase tracking-tight">
-                  {selectedStore === 'glowwear' ? 'GLOW WEAR' : 'Swastika Arts'}
+                  {selectedStore === 'glowwear' ? 'GlowWear' : 'Swastika Arts'}
                 </h4>
                 <p className="text-[8px] font-extrabold text-slate-400 tracking-wider uppercase">
-                  {selectedStore === 'glowwear' ? 'Discover our Chikankari collection' : 'Get Custom Arts'}
+                  {selectedStore === 'glowwear' ? 'Premium Streetwear' : 'Traditional Handlooms'}
                 </p>
               </div>
             </div>
