@@ -2,10 +2,10 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import Image from 'next/image';
 import {
-  Zap, MessageCircle, CreditCard, Palette, ShoppingBag, ArrowRight,
-  Check, Globe, BarChart3, Star, Sparkles
+  MessageSquare, CreditCard, Palette, ShoppingBag, ArrowRight,
+  Check, Globe, TrendingUp, Sparkles, Layout, ShieldCheck, HelpCircle
 } from 'lucide-react';
-import { Navbar, DashboardPreview, FaqSection } from './components/landing-components';
+import { Navbar, DashboardPreview, FaqSection, InteractiveStorePreview } from './components/landing-components';
 
 export const metadata: Metadata = {
   title: "Instant Store — Easiest Instagram & WhatsApp Store Builder",
@@ -16,10 +16,10 @@ export const metadata: Metadata = {
 const features = [
   { icon: Globe, title: 'Bio Link Storefront', desc: 'A professional, conversion-optimized catalog link for your Instagram and social media bios.' },
   { icon: ShoppingBag, title: 'Digital Catalog', desc: 'Display your products in a premium, editorial-grade catalog that looks beautiful on any device.' },
-  { icon: MessageCircle, title: 'WhatsApp Ordering', desc: 'Orders are sent directly to your WhatsApp with full customer and product details in one click.' },
+  { icon: MessageSquare, title: 'WhatsApp Ordering', desc: 'Orders are sent directly to your WhatsApp with full customer and product details in one click.' },
   { icon: CreditCard, title: 'Direct UPI Payments', desc: 'Accept customer payments instantly to your own UPI ID with 0% transaction fees.' },
   { icon: Palette, title: 'Brand Customization', desc: 'Personalize your shop by uploading your logo, banner, and setting custom colors.' },
-  { icon: BarChart3, title: 'Analytics Dashboard', desc: 'Track store visits, product clicks, and sales trends to measure your business growth.' },
+  { icon: TrendingUp, title: 'Analytics Dashboard', desc: 'Track store visits, product clicks, and sales trends to measure your business growth.' },
 ];
 
 const pricingPlans = [
@@ -90,7 +90,7 @@ export default function LandingPage() {
   };
 
   return (
-    <div className="min-h-screen selection:bg-[#dc143c]/30 selection:text-white overflow-x-hidden bg-[#0d0404]">
+    <div className="min-h-screen bg-slate-50/50 text-slate-800 antialiased selection:bg-indigo-100 selection:text-indigo-900 scroll-smooth">
       {/* Dynamic JSON-LD SEO Schemas */}
       <script
         type="application/ld+json"
@@ -101,221 +101,298 @@ export default function LandingPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
       />
 
-      {/* Background Effect */}
-      <div className="bg-mesh opacity-70" />
-
-      {/* ── Navbar ── */}
+      {/* Navigation Header */}
       <Navbar />
 
-      {/* ── Hero Section ── */}
-      <section className="relative pt-32 md:pt-40 pb-16 md:pb-24 px-4 md:px-6">
-        <div className="max-w-7xl mx-auto text-center relative z-10">
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full glass border border-[#dc143c]/20 text-[10px] md:text-xs font-medium text-[#dc143c] mb-8 animate-fade-in bg-crimson-950/10">
-            <Sparkles size={12} />
-            <span>Empowering 2,000+ social sellers worldwide</span>
-          </div>
+      {/* Hero Section */}
+      <section className="relative pt-36 pb-20 md:pt-48 md:pb-32 overflow-hidden bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+          <div className="text-center max-w-4xl mx-auto space-y-6">
+            
+            {/* Minimalist Badge */}
+            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-slate-100 bg-slate-50 text-[10px] sm:text-xs font-semibold text-slate-600 mb-4">
+              <Sparkles size={12} className="text-indigo-600" />
+              <span>Powering 2,000+ local independent merchants</span>
+            </div>
 
-          <h1 className="text-4xl sm:text-6xl md:text-8xl font-black text-white mb-6 md:mb-8 tracking-tighter leading-[1] md:leading-[0.9] animate-in slide-in-from-bottom-8 duration-700">
-            Build Your <span className="text-accent-gradient">Online Store</span> <br className="hidden md:block" />
-            in Seconds
-          </h1>
+            <h1 className="text-4xl sm:text-6xl md:text-7xl font-extrabold text-slate-900 tracking-tight leading-[1.05] max-w-3xl mx-auto uppercase">
+              Build your <br />
+              <span className="text-indigo-600">online store</span> <br />
+              in minutes.
+            </h1>
 
-          <p className="text-base md:text-xl text-[#a8908a] max-w-2xl mx-auto mb-10 md:mb-12 leading-relaxed font-medium animate-in slide-in-from-bottom-10 duration-700 delay-100 px-4">
-            Turn your Instagram DMs and WhatsApp chats into a 24/7 automated storefront. 
-            Instantly share a professional catalog link in your bio, accept direct UPI payments, and manage orders from a single dashboard.
-          </p>
-
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 md:gap-5 mb-16 md:mb-24 animate-in slide-in-from-bottom-12 duration-700 delay-200">
-            <Link href="/signup" className="btn-primary px-8 md:px-10 py-4 text-base md:text-lg group w-full sm:w-auto">
-              Start Your Store <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
-            </Link>
-            <Link href="/login" className="btn-secondary px-8 md:px-10 py-4 text-base md:text-lg w-full sm:w-auto border-[#dc143c]/20 hover:border-[#dc143c]/50">
-              View Demo
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* ── Dashboard Preview ── */}
-      <section id="dashboard" className="py-16 md:py-24 px-4 md:px-6 relative overflow-hidden">
-        <div className="max-w-7xl mx-auto">
-           <div className="text-center mb-12 md:mb-16">
-              <h2 className="text-3xl sm:text-6xl font-black text-white mb-4 md:mb-6 tracking-tight">Merchant <span className="text-accent-gradient">Dashboard</span></h2>
-              <p className="text-sm md:text-lg text-[#a8908a] font-medium max-w-2xl mx-auto">One place to manage your entire business. Control products, track orders, and design your store.</p>
-           </div>
-
-           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 md:gap-8 items-center">
-              {/* Feature List - 2 Columns on Mobile */}
-              <div className="lg:col-span-4 grid grid-cols-2 lg:grid-cols-1 gap-3 md:gap-4">
-                 {[
-                   { icon: ShoppingBag, title: 'Overview', desc: 'Real-time sales & visitors tracking.' },
-                   { icon: ShoppingBag, title: 'Inventory Management', desc: 'Quick product addition & stock editing.' },
-                   { icon: Palette, title: 'Design Studio', desc: 'Tailor colors, fonts, banner layouts.' },
-                   { icon: CreditCard, title: 'Billing Center', desc: 'Secure plan upgrades & recurring settings.' }
-                 ].map((item, i) => (
-                   <div key={i} className="glass-card p-4 md:p-6 flex flex-col lg:flex-row items-center lg:items-start gap-2 md:gap-4 text-center lg:text-left hover:border-[#dc143c]/40 transition-all cursor-default">
-                      <div className="w-8 h-8 md:w-10 md:h-10 rounded-xl bg-[#dc143c]/10 flex items-center justify-center shrink-0 border border-[#dc143c]/20">
-                         <item.icon size={16} className="text-[#dc143c]" />
-                      </div>
-                      <div>
-                         <h4 className="text-xs md:text-sm font-bold text-white mb-0.5 md:mb-1">{item.title}</h4>
-                         <p className="text-[10px] md:text-xs text-[#a8908a] font-medium leading-relaxed">{item.desc}</p>
-                      </div>
-                   </div>
-                 ))}
-              </div>
-
-              {/* Mockup (Optimized & Preloaded client component) */}
-              <DashboardPreview />
-           </div>
-        </div>
-      </section>
-
-      {/* ── Features Grid ── */}
-      <section id="features" className="py-20 md:py-32 px-4 md:px-6 relative overflow-hidden">
-        <div className="max-w-7xl mx-auto relative z-10">
-          <div className="text-center md:text-left mb-12 md:mb-20 max-w-3xl">
-            <h2 className="text-3xl sm:text-5xl font-black text-white mb-4 md:mb-6 tracking-tight">
-              Sell on <span className="text-accent-gradient">Instagram & WhatsApp</span>
-            </h2>
-            <p className="text-sm md:text-lg text-[#a8908a] font-medium">
-              Instantly build a shoppable catalog for your followers. No app store downloads, no complex setups, and direct customer interactions.
+            <p className="text-sm sm:text-lg md:text-xl text-slate-500 max-w-2xl mx-auto leading-relaxed font-semibold">
+              Turn your Instagram DMs and WhatsApp chats into a 24/7 automated storefront. 
+              Instantly share a shoppable bio link, accept direct UPI payments, and manage orders without coding.
             </p>
+
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-6">
+              <Link href="/signup" className="inline-flex items-center justify-center px-8 py-4 rounded-xl bg-indigo-600 text-white font-bold text-base shadow-md shadow-indigo-600/10 hover:bg-indigo-700 hover:shadow-lg hover:shadow-indigo-600/20 hover:-translate-y-0.5 transition-all w-full sm:w-auto gap-2">
+                Create Your Store <ArrowRight size={16} />
+              </Link>
+              <Link href="/login" className="inline-flex items-center justify-center px-8 py-4 rounded-xl border border-slate-200 bg-white text-slate-700 font-bold text-base hover:bg-slate-50 hover:border-slate-300 transition-all w-full sm:w-auto">
+                View Demo
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Social Proof Section */}
+      <section className="py-12 border-y border-slate-100 bg-slate-50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-4">
+          <p className="text-[10px] font-bold uppercase tracking-widest text-slate-400">Trusted by top local stores</p>
+          <div className="flex flex-wrap items-center justify-center gap-8 md:gap-16 opacity-60">
+            {['Mahi Collection', 'Swastika Arts', 'Pluto Store', 'Assam Crafts'].map((logo, i) => (
+              <span key={i} className="text-xs font-black text-slate-500 font-mono tracking-widest uppercase">{logo}</span>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* How It Works */}
+      <section className="py-24 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+          <div className="text-center max-w-2xl mx-auto space-y-3">
+            <span className="text-[10px] font-bold uppercase tracking-widest text-indigo-600">Simplicity First</span>
+            <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight uppercase">How it works</h2>
+            <p className="text-xs sm:text-sm text-slate-500 font-semibold">Start accepting orders from social media in three simple steps.</p>
           </div>
 
-          <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 md:gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {[
+              { step: '01', title: 'Claim Your Link', desc: 'Sign up and reserve your custom storefront URL (e.g., yourname.instant-store.in) instantly.' },
+              { step: '02', title: 'List Your Products', desc: 'Add product names, sizes, custom colors, pricing, and photos via your simplified dashboard.' },
+              { step: '03', title: 'Share & Accept Orders', desc: 'Paste the link in your Instagram bio. Buyers browse, pay directly via UPI, and orders ping you on WhatsApp.' }
+            ].map((s, i) => (
+              <div key={i} className="bg-slate-50 border border-slate-100 p-8 rounded-2xl relative space-y-4">
+                <span className="text-4xl font-black text-slate-200 block">{s.step}</span>
+                <h3 className="text-lg font-bold text-slate-800 uppercase tracking-tight">{s.title}</h3>
+                <p className="text-xs text-slate-500 leading-relaxed font-semibold">{s.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Interactive Storefront Preview */}
+      <section className="py-24 bg-slate-50/50 border-y border-slate-100">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+          <div className="text-center max-w-2xl mx-auto space-y-3">
+            <span className="text-[10px] font-bold uppercase tracking-widest text-indigo-600">Interactive Demo</span>
+            <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight uppercase">Try the customer experience</h2>
+            <p className="text-xs sm:text-sm text-slate-500 font-semibold">Click a product in the mock phone catalog below to test the direct UPI checkout flow.</p>
+          </div>
+
+          <div className="max-w-4xl mx-auto">
+            <InteractiveStorePreview />
+          </div>
+        </div>
+      </section>
+
+      {/* Merchant Dashboard Preview Section */}
+      <section id="dashboard" className="py-24 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+          <div className="text-center max-w-2xl mx-auto space-y-3">
+            <span className="text-[10px] font-bold uppercase tracking-widest text-indigo-600">Complete Control</span>
+            <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight uppercase">Manage Business Effortlessly</h2>
+            <p className="text-xs sm:text-sm text-slate-500 font-semibold">Track visitor analytics, inventory levels, colors, and payouts from a unified panel.</p>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            {/* Features list */}
+            <div className="lg:col-span-4 space-y-4">
+              {[
+                { title: 'Sales Analytics', desc: 'Monitor store hits, total orders, and daily revenue in real time.' },
+                { title: 'Inventory Management', desc: 'Add product sizes, custom stock limits, and product colors.' },
+                { title: 'Direct Color Config', desc: 'Choose a primary brand accent color that matches your aesthetic.' },
+                { title: 'Instant UPI Setup', desc: 'Input your personal UPI ID to collect customer payments directly.' }
+              ].map((item, i) => (
+                <div key={i} className="bg-slate-50 border border-slate-100 p-5 rounded-xl space-y-1 hover:border-indigo-100 transition-colors">
+                  <h4 className="text-xs font-bold text-slate-800 uppercase tracking-tight">{item.title}</h4>
+                  <p className="text-[10px] text-slate-500 leading-relaxed font-semibold">{item.desc}</p>
+                </div>
+              ))}
+            </div>
+
+            {/* Dashboard Mockup Component */}
+            <DashboardPreview />
+          </div>
+        </div>
+      </section>
+
+      {/* Feature Highlights Grid */}
+      <section id="features" className="py-24 bg-slate-50/50 border-t border-slate-100">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+          <div className="text-center max-w-2xl mx-auto space-y-3">
+            <span className="text-[10px] font-bold uppercase tracking-widest text-indigo-600">Product Highlights</span>
+            <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight uppercase">Tailored for social commerce</h2>
+            <p className="text-xs sm:text-sm text-slate-500 font-semibold">Everything you need to stop losing sales in the comments or DMs.</p>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
             {features.map((f, i) => (
-              <div key={i} className="glass-card p-5 md:p-10 group hover:border-[#dc143c]/50 text-center md:text-left">
-                <div className="w-10 h-10 md:w-14 md:h-14 rounded-xl md:rounded-2xl bg-white/5 flex items-center justify-center mx-auto md:mx-0 mb-4 md:mb-8 border border-white/10 group-hover:bg-[#dc143c]/10 group-hover:border-[#dc143c]/30 transition-all duration-300">
-                  <f.icon size={20} className="text-[#dc143c]" />
+              <div key={i} className="bg-white border border-slate-200/60 p-8 rounded-2xl shadow-sm space-y-4 hover:shadow-md transition-all duration-300">
+                <div className="w-10 h-10 rounded-xl bg-indigo-50 border border-indigo-100 flex items-center justify-center text-indigo-600">
+                  <f.icon size={18} />
                 </div>
-                <h3 className="text-sm md:text-2xl font-bold text-white mb-2 md:mb-4">{f.title}</h3>
-                <p className="text-[10px] md:text-base text-[#a8908a] leading-relaxed font-medium">{f.desc}</p>
+                <h3 className="text-base font-bold text-slate-800 uppercase tracking-tight">{f.title}</h3>
+                <p className="text-xs text-slate-500 leading-relaxed font-semibold">{f.desc}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* ── Pricing ── */}
-      <section id="pricing" className="py-16 md:py-32 px-4 md:px-6">
-        <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-12 md:mb-20">
-            <h2 className="text-3xl md:text-6xl font-black text-white mb-4 tracking-tight">Simple, Transparent Pricing</h2>
-            <p className="text-sm md:text-lg text-[#a8908a] font-medium">Choose a flat plan that fits your volume. Keep 100% of your earnings.</p>
+      {/* Customer Testimonials */}
+      <section className="py-24 bg-white border-t border-slate-100">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+          <div className="text-center max-w-2xl mx-auto space-y-3">
+            <span className="text-[10px] font-bold uppercase tracking-widest text-indigo-600">Merchant Stories</span>
+            <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight uppercase">Trusted by independent shops</h2>
+            <p className="text-xs sm:text-sm text-slate-500 font-semibold">See how creators grow their business with Instant Store.</p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+            {[
+              { quote: "Instant Store resolved all our checkout friction. Instead of manually exchanging UPI details in Instagram DMs, customers just click the link in our bio and complete the payment in seconds.", author: "Riya Sen", store: "Mahi Collection", metric: "2x Conversion Rate" },
+              { quote: "Having a clean mobile-first catalog that connects directly to my WhatsApp is a game changer. I get instant notifications with delivery address details included.", author: "Pranab Gogoi", store: "Assam Crafts", metric: "Saved 10h/week" }
+            ].map((t, i) => (
+              <div key={i} className="bg-slate-50 border border-slate-100 p-8 rounded-2xl space-y-4 flex flex-col justify-between">
+                <p className="text-xs text-slate-600 italic leading-relaxed font-medium">"{t.quote}"</p>
+                <div className="pt-4 border-t border-slate-200/40 flex items-center justify-between">
+                  <div>
+                    <p className="text-xs font-bold text-slate-800">{t.author}</p>
+                    <p className="text-[10px] text-slate-400 font-bold uppercase tracking-tight">{t.store}</p>
+                  </div>
+                  <span className="px-2 py-1 rounded bg-indigo-50 border border-indigo-100 text-indigo-600 text-[9px] font-bold uppercase">{t.metric}</span>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Pricing Section */}
+      <section id="pricing" className="py-24 bg-slate-50/50 border-y border-slate-100">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+          <div className="text-center max-w-2xl mx-auto space-y-3">
+            <span className="text-[10px] font-bold uppercase tracking-widest text-indigo-600">Fair Pricing</span>
+            <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight uppercase">Simple subscription plans</h2>
+            <p className="text-xs sm:text-sm text-slate-500 font-semibold">No commission fees. Keep 100% of your earnings.</p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto">
             {pricingPlans.map((p, i) => (
-              <div key={i} className={`relative glass-card p-6 md:p-10 flex flex-col transition-all duration-500 ${p.popular ? 'border-[#dc143c] shadow-3xl shadow-crimson-900/10 md:scale-105 z-10' : 'hover:border-white/20'}`}>
+              <div key={i} className={`bg-white border rounded-2xl p-8 flex flex-col justify-between shadow-sm relative transition-all duration-300 hover:shadow-md ${p.popular ? 'border-indigo-600 shadow-indigo-600/5 ring-1 ring-indigo-600/20' : 'border-slate-200/60'}`}>
                 {p.popular && (
-                  <div className="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-[#dc143c] text-[8px] font-bold text-white uppercase tracking-widest">
-                    Best Value
-                  </div>
+                  <span className="absolute -top-3 left-1/2 -translate-x-1/2 bg-indigo-600 text-white text-[8px] font-extrabold px-3 py-1 rounded-full uppercase tracking-widest">Best Value</span>
                 )}
-                <div className="mb-6 md:mb-8">
-                  <h3 className="text-lg md:text-2xl font-bold text-white mb-1">{p.name}</h3>
-                  <p className="text-xs text-[#a8908a] font-medium">{p.desc}</p>
-                </div>
-                <div className="mb-8 md:mb-10">
-                  <div className="flex items-baseline gap-1">
-                    <span className="text-3xl md:text-5xl font-black text-white">₹{p.price}</span>
-                    <span className="text-xs md:text-sm text-[#a8908a] font-medium">/mo</span>
+                <div className="space-y-6">
+                  <div>
+                    <h3 className="text-lg font-bold text-slate-800 uppercase tracking-tight">{p.name}</h3>
+                    <p className="text-[10px] text-slate-400 font-semibold mt-1">{p.desc}</p>
                   </div>
+                  <div className="flex items-baseline gap-1">
+                    <span className="text-4xl font-extrabold text-slate-900">₹{p.price}</span>
+                    <span className="text-xs text-slate-400 font-semibold">/mo</span>
+                  </div>
+                  <div className="h-px bg-slate-100" />
+                  <ul className="space-y-3">
+                    {p.features.map((f, fi) => (
+                      <li key={fi} className="flex items-center gap-2.5 text-xs text-slate-600 font-semibold">
+                        <Check size={12} className="text-indigo-600 shrink-0" />
+                        {f}
+                      </li>
+                    ))}
+                  </ul>
                 </div>
-                <ul className="space-y-3 md:space-y-4 mb-8 md:mb-12 flex-1">
-                  {p.features.map((f, fi) => (
-                    <li key={fi} className="flex items-center gap-2 md:gap-3 text-[#f5f5dc] font-medium text-[10px] md:text-sm">
-                      <Check size={12} className="text-[#dc143c] shrink-0" />
-                      {f}
-                    </li>
-                  ))}
-                </ul>
-                <button className={`w-full py-3 md:py-4 rounded-xl font-bold text-sm md:text-base transition-all ${p.popular ? 'btn-primary' : 'btn-secondary'}`}>
-                  {p.cta}
-                </button>
+                <div className="pt-8">
+                  <Link href="/signup" className={`w-full py-3 rounded-xl font-bold text-xs uppercase tracking-wider flex items-center justify-center transition-colors ${p.popular ? 'bg-indigo-600 text-white hover:bg-indigo-700' : 'bg-slate-50 text-slate-700 border border-slate-200 hover:bg-slate-100'}`}>
+                    {p.cta}
+                  </Link>
+                </div>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* ── FAQ ── */}
-      <section id="faq" className="py-16 md:py-32 px-4 md:px-6">
-        <div className="max-w-3xl mx-auto">
-          <h2 className="text-3xl font-black text-white mb-8 md:mb-12 text-center tracking-tight">Frequently Asked Questions</h2>
+      {/* FAQ Section */}
+      <section id="faq" className="py-24 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+          <div className="text-center max-w-2xl mx-auto space-y-3">
+            <span className="text-[10px] font-bold uppercase tracking-widest text-indigo-600">Got Questions?</span>
+            <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight uppercase">Frequently Asked Questions</h2>
+            <p className="text-xs sm:text-sm text-slate-500 font-semibold">Find answers to common questions about setting up your shop.</p>
+          </div>
+
           <FaqSection faqs={faqs} />
         </div>
       </section>
 
-      {/* ── CTA Banner ── */}
-      <section className="py-16 md:py-20 px-4 md:px-6">
-        <div className="max-w-7xl mx-auto">
-          <div className="relative glass-card p-10 md:p-24 overflow-hidden text-center rounded-[2rem] md:rounded-[3rem] border-[#dc143c]/20">
-            <h2 className="text-3xl md:text-7xl font-black text-white mb-6 md:mb-8 tracking-tighter leading-tight">
-              Ready to grow your <br /> <span className="text-accent-gradient">online brand?</span>
-            </h2>
-            <Link href="/signup" className="btn-primary px-10 md:px-12 py-4 md:py-5 text-base md:text-xl font-bold">
-              Get Your Store Link
-            </Link>
-          </div>
+      {/* Final CTA Banner */}
+      <section className="py-24 bg-slate-50 border-t border-slate-100">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-8 bg-white border border-slate-200/60 p-12 sm:p-20 rounded-3xl shadow-sm">
+          <h2 className="text-3xl sm:text-5xl font-extrabold text-slate-900 tracking-tight uppercase">Ready to launch your brand?</h2>
+          <p className="text-xs sm:text-base text-slate-500 max-w-xl mx-auto leading-relaxed font-semibold">
+            Join thousands of creators and local merchants building beautiful online catalogs. Launch your store link in bio today.
+          </p>
+          <Link href="/signup" className="inline-flex items-center justify-center px-10 py-4 rounded-xl bg-indigo-600 text-white font-bold text-base shadow-md shadow-indigo-600/10 hover:bg-indigo-700 hover:shadow-lg hover:shadow-indigo-600/20 hover:-translate-y-0.5 transition-all gap-2 w-full sm:w-auto">
+            Get Your Store Link <ArrowRight size={16} />
+          </Link>
         </div>
       </section>
 
-      {/* ── Footer ── */}
-      <footer className="py-12 md:py-20 px-4 md:px-6 border-t border-white/5 bg-[#0a0303]">
-        <div className="max-w-7xl mx-auto">
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-12 md:gap-16 mb-12 md:mb-20 text-center md:text-left">
-            <div className="col-span-1 md:col-span-2">
-               <Link href="/" className="flex items-center justify-center md:justify-start gap-3 mb-6">
+      {/* Footer Section */}
+      <footer className="py-16 border-t border-slate-200/60 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-8 md:gap-16 text-center md:text-left">
+            <div className="col-span-1 md:col-span-2 space-y-4">
+              <Link href="/" className="flex items-center justify-center md:justify-start gap-2.5">
                 <Image 
                   src="/instantstore logo.png" 
                   alt="Instant Store Logo" 
-                  width={32} 
-                  height={32} 
-                  className="rounded-lg shadow-lg shadow-crimson-900/20"
+                  width={28} 
+                  height={28} 
+                  className="rounded shadow-sm"
                 />
-                <span className="text-xl font-bold tracking-tight text-white">Instant Store</span>
+                <span className="text-lg font-bold tracking-tight text-slate-900">Instant Store</span>
               </Link>
-              <p className="text-xs md:text-base text-[#a8908a] max-w-sm mx-auto md:mx-0 font-medium leading-relaxed">
-                Easiest way to sell on social media.
-                Built in Assam, India.
+              <p className="text-xs text-slate-400 max-w-sm mx-auto md:mx-0 font-bold leading-relaxed">
+                The easiest way to sell on social media. <br />
+                Handcrafted with pride in Assam, India.
               </p>
             </div>
-            <div className="flex flex-col gap-4">
-              <h4 className="text-white font-bold mb-2">Product Features</h4>
-              <a href="#features" className="text-xs md:text-base text-[#a8908a] hover:text-white transition-colors">WhatsApp Catalog</a>
-              <a href="#features" className="text-xs md:text-base text-[#a8908a] hover:text-white transition-colors">Direct UPI Billing</a>
-              <a href="#dashboard" className="text-xs md:text-base text-[#a8908a] hover:text-white transition-colors">Merchant Dashboard</a>
+            <div className="flex flex-col gap-3">
+              <h4 className="text-xs font-black text-slate-900 uppercase tracking-widest mb-1">Product Features</h4>
+              <a href="#features" className="text-xs text-slate-400 hover:text-slate-800 transition-colors font-bold">WhatsApp Sync</a>
+              <a href="#features" className="text-xs text-slate-400 hover:text-slate-800 transition-colors font-bold">Direct UPI Billing</a>
+              <a href="#dashboard" className="text-xs text-slate-400 hover:text-slate-800 transition-colors font-bold">Merchant Dashboard</a>
             </div>
-            <div className="flex flex-col gap-4">
-              <h4 className="text-white font-bold mb-2">Connect</h4>
-              <a href="https://www.instagram.com/rozedar_dada/" target="_blank" className="text-xs md:text-base text-[#a8908a] hover:text-white transition-colors">Instagram</a>
-              <a href="https://wa.me/917002386345" target="_blank" className="text-xs md:text-base text-[#a8908a] hover:text-white transition-colors">WhatsApp</a>
+            <div className="flex flex-col gap-3">
+              <h4 className="text-xs font-black text-slate-900 uppercase tracking-widest mb-1">Connect</h4>
+              <a href="https://www.instagram.com/rozedar_dada/" target="_blank" className="text-xs text-slate-400 hover:text-slate-800 transition-colors font-bold">Instagram</a>
+              <a href="https://wa.me/917002386345" target="_blank" className="text-xs text-slate-400 hover:text-slate-800 transition-colors font-bold">WhatsApp Support</a>
+            </div>
+          </div>
+
+          <div className="pt-8 border-t border-slate-100 flex flex-col md:flex-row items-center justify-between gap-6">
+            <div className="flex items-center gap-4">
+              <div className="w-10 h-10 rounded-xl bg-slate-50 border border-slate-200/60 flex items-center justify-center text-slate-700 font-extrabold text-xs">AS</div>
+              <div>
+                <p className="text-[9px] text-slate-400 uppercase tracking-widest font-black mb-0.5">Student Founder</p>
+                <p className="text-slate-700 font-extrabold text-sm">Ashique Salam</p>
+              </div>
+            </div>
+            <div className="flex flex-wrap items-center justify-center gap-2">
+              <span className="px-2.5 py-1 rounded bg-slate-50 border border-slate-200/60 text-[9px] font-bold text-slate-500">🎓 Student Creator</span>
+              <span className="px-2.5 py-1 rounded bg-amber-50 border border-amber-200/60 text-[9px] font-bold text-amber-700">⚡ CodeRoadMap Elite</span>
+              <span className="px-2.5 py-1 rounded bg-indigo-50/50 border border-indigo-100/50 text-[9px] font-bold text-indigo-700">📍 Assam, India</span>
             </div>
           </div>
         </div>
       </footer>
-
-      {/* ── Founder Info Strip ── */}
-      <div className="bg-[#1a0505] py-8 px-4 md:px-6 border-t border-[#dc143c]/10">
-        <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-center gap-6 md:gap-8">
-           <div className="flex items-center gap-4">
-              <div className="w-12 h-12 md:w-14 md:h-14 rounded-2xl bg-gradient-to-br from-[#dc143c] to-[#a00020] flex items-center justify-center text-white font-bold text-lg shadow-xl shadow-crimson-900/20 border border-white/10">
-                AS
-              </div>
-              <div>
-                <p className="text-[8px] md:text-xs text-[#dc143c] uppercase tracking-widest font-bold mb-0.5">Founder</p>
-                <p className="text-white font-bold text-lg md:text-xl">Ashique Salam</p>
-              </div>
-           </div>
-           <div className="flex flex-wrap items-center justify-center gap-2 md:gap-3">
-              <span className="badge-premium !py-1.5 !px-3 !text-[8px] md:text-[10px] !bg-[#dc143c]/5 !text-[#dc143c] !border-[#dc143c]/20">🎓 Student Creator</span>
-              <span className="badge-premium !py-1.5 !px-3 !text-[8px] md:text-[10px] !bg-[#daa520]/5 !text-[#daa520] !border-[#daa520]/20">⚡ CodeRoadMap Elite</span>
-              <span className="badge-premium !py-1.5 !px-3 !text-[8px] md:text-[10px] !bg-white/[0.03] !text-[#a8908a] !border-white/10">📍 Assam, India</span>
-           </div>
-        </div>
-      </div>
     </div>
   );
 }
