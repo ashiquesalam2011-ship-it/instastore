@@ -77,150 +77,26 @@ export function Navbar() {
   );
 }
 
-// ── HIGH-FIDELITY CSS MERCHANT DASHBOARD PREVIEW ──
+// ── HIGH-FIDELITY MERCHANT DASHBOARD PREVIEW ──
 export function DashboardPreview() {
-  const [activeTab, setActiveTab] = useState('Overview');
-
   return (
     <div className="lg:col-span-8 w-full">
-      <div className="relative bg-white rounded-2xl border border-slate-200 shadow-xl overflow-hidden aspect-[16/10] flex flex-col">
+      <div className="relative bg-white rounded-2xl border border-slate-200 shadow-xl overflow-hidden flex flex-col aspect-[16/10] min-h-[400px] sm:min-h-[500px]">
         {/* Mock OS Bar */}
         <div className="h-8 bg-slate-50 border-b border-slate-100 flex items-center px-4 gap-2 shrink-0">
-          <div className="w-2.5 h-2.5 rounded-full bg-slate-200" />
-          <div className="w-2.5 h-2.5 rounded-full bg-slate-200" />
-          <div className="w-2.5 h-2.5 rounded-full bg-slate-200" />
-          <div className="mx-auto text-[10px] text-slate-400 font-mono">dashboard.instant-store.in/merchant</div>
+          <div className="w-2.5 h-2.5 rounded-full bg-red-400" />
+          <div className="w-2.5 h-2.5 rounded-full bg-yellow-400" />
+          <div className="w-2.5 h-2.5 rounded-full bg-green-400" />
+          <div className="mx-auto text-[10px] text-slate-400 font-mono">dashboard.instant-store.in</div>
         </div>
 
-        {/* Dashboard Layout */}
-        <div className="flex-1 flex overflow-hidden">
-          {/* Sidebar */}
-          <div className="w-48 border-r border-slate-100 bg-slate-50 p-4 flex flex-col gap-1 shrink-0 hidden sm:flex">
-            <div className="flex items-center gap-2 px-3 py-2 mb-4">
-              <div className="w-6 h-6 rounded bg-indigo-600 flex items-center justify-center text-white text-[10px] font-bold">AS</div>
-              <span className="text-xs font-bold text-slate-800">Ashique Store</span>
-            </div>
-            {['Overview', 'Products', 'Design', 'Settings'].map((tab) => (
-              <button
-                key={tab}
-                onClick={() => setActiveTab(tab)}
-                className={`flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs font-bold transition-all text-left ${activeTab === tab ? 'bg-indigo-50 text-indigo-700' : 'text-slate-500 hover:bg-slate-100'}`}
-              >
-                <div className={`w-1.5 h-1.5 rounded-full ${activeTab === tab ? 'bg-indigo-600' : 'bg-transparent'}`} />
-                {tab}
-              </button>
-            ))}
-          </div>
-
-          {/* Main Workspace */}
-          <div className="flex-1 p-6 overflow-y-auto bg-slate-50/50 flex flex-col gap-6">
-            {activeTab === 'Overview' && (
-              <div className="space-y-6">
-                <div>
-                  <h3 className="text-base font-extrabold text-slate-800">Welcome Back, Ashique 👋</h3>
-                  <p className="text-[10px] font-semibold text-slate-400">Here is your store activity for today.</p>
-                </div>
-                
-                {/* Stats Grid */}
-                <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-                  {[
-                    { label: 'Total Orders', val: '24', change: '+12%' },
-                    { label: 'Gross Revenue', val: '₹18,400', change: '+8%' },
-                    { label: 'Store Visits', val: '1,420', change: '+18%' },
-                    { label: 'Conversion', val: '2.4%', change: '+3%' }
-                  ].map((stat, i) => (
-                    <div key={i} className="bg-white p-3 border border-slate-100 rounded-xl shadow-sm">
-                      <p className="text-[9px] font-bold text-slate-400 uppercase tracking-wider">{stat.label}</p>
-                      <div className="flex items-baseline gap-1.5 mt-1">
-                        <span className="text-sm font-extrabold text-slate-800">{stat.val}</span>
-                        <span className="text-[8px] font-extrabold text-emerald-600">{stat.change}</span>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-
-                {/* Sales Chart Mock */}
-                <div className="bg-white p-4 border border-slate-100 rounded-xl shadow-sm space-y-4">
-                  <div className="flex items-center justify-between">
-                    <h4 className="text-xs font-bold text-slate-800">Sales Overview</h4>
-                    <span className="text-[8px] font-bold text-slate-400 uppercase tracking-widest">Last 7 Days</span>
-                  </div>
-                  <div className="h-20 flex items-end gap-2 pt-2">
-                    {[35, 45, 25, 65, 80, 55, 95].map((height, i) => (
-                      <div key={i} className="flex-1 flex flex-col items-center gap-1 group">
-                        <div className="w-full bg-indigo-100 group-hover:bg-indigo-600 rounded-t transition-all duration-300" style={{ height: `${height}%` }} />
-                        <span className="text-[8px] font-bold text-slate-400">Day {i+1}</span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            )}
-
-            {activeTab === 'Products' && (
-              <div className="space-y-4">
-                <div className="flex items-center justify-between">
-                  <h3 className="text-base font-extrabold text-slate-800">Products (18)</h3>
-                  <button className="px-3 py-1.5 rounded-lg bg-indigo-600 text-white text-[10px] font-bold hover:bg-indigo-700">Add Product</button>
-                </div>
-                <div className="bg-white border border-slate-100 rounded-xl overflow-hidden shadow-sm">
-                  {[
-                    { name: 'Minimalist Leather Backpack', price: '₹4,999', stock: '12 in stock', status: 'Active' },
-                    { name: 'Mechanical Gaming Keyboard', price: '₹7,499', stock: '8 in stock', status: 'Active' },
-                    { name: 'Double-walled Water Bottle', price: '₹1,299', stock: '32 in stock', status: 'Active' }
-                  ].map((p, i) => (
-                    <div key={i} className="flex items-center justify-between p-3 border-b border-slate-50 last:border-0 hover:bg-slate-50/50 transition-colors">
-                      <div>
-                        <p className="text-xs font-bold text-slate-800">{p.name}</p>
-                        <p className="text-[9px] text-slate-400 font-semibold">{p.stock}</p>
-                      </div>
-                      <div className="text-right">
-                        <p className="text-xs font-bold text-slate-800">{p.price}</p>
-                        <span className="inline-block px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-700 text-[8px] font-extrabold uppercase">{p.status}</span>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            )}
-
-            {activeTab === 'Design' && (
-              <div className="space-y-4">
-                <h3 className="text-base font-extrabold text-slate-800">Store Customizer</h3>
-                <div className="grid grid-cols-2 gap-4">
-                  <div className="bg-white p-3 border border-slate-100 rounded-xl shadow-sm space-y-2">
-                    <p className="text-[9px] font-bold text-slate-400 uppercase tracking-widest">Primary Accent</p>
-                    <div className="flex items-center gap-2">
-                      <div className="w-5 h-5 rounded-full bg-indigo-600" />
-                      <span className="text-[10px] font-mono text-slate-600 font-bold">#4F46E5</span>
-                    </div>
-                  </div>
-                  <div className="bg-white p-3 border border-slate-100 rounded-xl shadow-sm space-y-2">
-                    <p className="text-[9px] font-bold text-slate-400 uppercase tracking-widest">Base Font</p>
-                    <div className="flex items-center gap-2">
-                      <span className="text-xs font-black text-slate-800">Outfit Sans</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            )}
-
-            {activeTab === 'Settings' && (
-              <div className="space-y-4">
-                <h3 className="text-base font-extrabold text-slate-800">Store Settings</h3>
-                <div className="bg-white p-4 border border-slate-100 rounded-xl shadow-sm space-y-3">
-                  <div>
-                    <label className="block text-[8px] font-bold text-slate-400 uppercase tracking-widest mb-1">WhatsApp Order Recipient</label>
-                    <input type="text" readOnly value="+91 70023 86345" className="w-full px-3 py-1.5 border border-slate-100 rounded-lg text-xs bg-slate-50 text-slate-600 outline-none" />
-                  </div>
-                  <div>
-                    <label className="block text-[8px] font-bold text-slate-400 uppercase tracking-widest mb-1">UPI ID for Payments</label>
-                    <input type="text" readOnly value="ashique@upi" className="w-full px-3 py-1.5 border border-slate-100 rounded-lg text-xs bg-slate-50 text-slate-600 outline-none" />
-                  </div>
-                </div>
-              </div>
-            )}
-          </div>
+        {/* Live Dashboard Iframe */}
+        <div className="flex-1 w-full bg-white relative">
+          <iframe 
+            src="/dashboard"
+            className="w-full h-full border-0 absolute inset-0"
+            title="Live Merchant Dashboard Preview"
+          />
         </div>
       </div>
     </div>
@@ -228,106 +104,25 @@ export function DashboardPreview() {
 }
 
 // ── INTERACTIVE STORE PREVIEW WIDGET ──
-const glowwearProducts = [
-  { 
-    id: '1', 
-    name: 'Reflective windbreaker', 
-    price: 8999, 
-    desc: 'Windproof reflective shell featuring high-visibility neon accents.', 
-    image: 'https://images.unsplash.com/photo-1548883354-7622d03aca27?w=500&auto=format&fit=crop&q=80', 
-    details: 'Crafted for urban night styling. Features windproof and water-resistant 3M reflective fabric, specialized adjustable hood, hidden zip compartments, and integrated side vents for maximum ventilation.' 
-  },
-  { 
-    id: '2', 
-    name: 'Phosphorescent Graphic Tee', 
-    price: 2499, 
-    desc: '100% heavy cotton tee featuring luminous neon print.', 
-    image: 'https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?w=500&auto=format&fit=crop&q=80', 
-    details: 'Standard-fit heavy combed cotton. Features an original glowing front graphic printed with phosphorescent eco-solvent ink that charges under sunlight and glows green/blue in dark environments.' 
-  },
-  { 
-    id: '3', 
-    name: 'LED Smart Sneakers', 
-    price: 12999, 
-    desc: 'Waterproof knit sneakers with customizable light-up soles.', 
-    image: 'https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?w=500&auto=format&fit=crop&q=80', 
-    details: 'Futuristic footwear with breathable waterproof fly-knit fabric. The lightweight rubber sole features rechargeable LED lights with up to 8 hours of battery life and custom illumination modes.' 
-  }
-];
-
-const swastikaProducts = [
-  { 
-    id: '1', 
-    name: 'Teakwood Wooden Ganesha', 
-    price: 4999, 
-    desc: 'Exquisite hand-carved Ganesha idol made from premium white teakwood.', 
-    image: 'https://images.unsplash.com/photo-1606293926075-69a00dbfde81?w=500&auto=format&fit=crop&q=80', 
-    details: 'Handcrafted by national award-winning artisans in Assam. Hand carved from single-source white teakwood with natural beeswax polish. Each piece takes 12 days of dedicated precision carving.' 
-  },
-  { 
-    id: '2', 
-    name: 'Muga Silk Mekhela Chador', 
-    price: 12500, 
-    desc: 'Authentic handwoven pure Muga/Eri silk mekhela chador with traditional motifs.', 
-    image: 'https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=500&auto=format&fit=crop&q=80', 
-    details: 'Authentic handloom textile woven on traditional wooden looms in Sualkuchi, Assam. Features intricate golden Zari motifs representing traditional designs.' 
-  },
-  { 
-    id: '3', 
-    name: 'Bamboo Pendant Lamp', 
-    price: 1899, 
-    desc: 'Eco-friendly natural bamboo pendant light shade, handcrafted.', 
-    image: 'https://images.unsplash.com/photo-1543294001-f7cbfe92237e?w=500&auto=format&fit=crop&q=80', 
-    details: 'Made from sustainably harvested native bamboo. Treated using traditional smoking methods for pest prevention, offering a warm and diffused ambient glow for your dining room or living space.' 
-  }
-];
-
 export function InteractiveStorePreview() {
   const [selectedStore, setSelectedStore] = useState<'glowwear' | 'swastika'>('glowwear');
-  const [selectedProduct, setSelectedProduct] = useState<any>(null);
-  const [checkoutStep, setCheckoutStep] = useState(0); // 0 = details, 1 = checkout form, 2 = upi qr code
-  const [formData, setFormData] = useState({ name: '', phone: '', address: '' });
-  const [loading, setLoading] = useState(false);
-
-  const products = selectedStore === 'glowwear' ? glowwearProducts : swastikaProducts;
-
-  const openDetails = (p: any) => {
-    setSelectedProduct(p);
-    setCheckoutStep(0);
-  };
-
-  const handleCheckoutSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!formData.name || !formData.phone || !formData.address) return;
-    setLoading(true);
-    setTimeout(() => {
-      setLoading(false);
-      setCheckoutStep(2);
-    }, 1000);
-  };
-
-  const resetFlow = () => {
-    setSelectedProduct(null);
-    setCheckoutStep(0);
-    setFormData({ name: '', phone: '', address: '' });
-  };
 
   return (
     <div className="space-y-6">
-      <div className="w-full bg-slate-50 border border-slate-200 rounded-2xl shadow-xl overflow-hidden flex flex-col min-h-[480px] pb-6">
+      <div className="w-full bg-slate-50 border border-slate-200 rounded-2xl shadow-xl overflow-hidden flex flex-col aspect-[16/11] min-h-[450px] sm:min-h-[580px]">
         {/* Demo Selector Header */}
         <div className="bg-slate-100 border-b border-slate-200 px-4 py-2.5 flex items-center justify-between shrink-0 flex-wrap gap-2">
           <span className="text-[10px] font-extrabold uppercase tracking-widest text-slate-400">View Demo Store:</span>
           <div className="flex gap-1.5">
             <button 
-              onClick={() => { setSelectedStore('glowwear'); resetFlow(); }}
-              className={`px-3 py-1 rounded-md text-[9px] font-black uppercase tracking-wider transition-all cursor-pointer ${selectedStore === 'glowwear' ? 'bg-indigo-650 text-white shadow-sm' : 'bg-white border border-slate-200 text-slate-500 hover:text-slate-800'}`}
+              onClick={() => setSelectedStore('glowwear')}
+              className={`px-3 py-1 rounded-md text-[9px] font-black uppercase tracking-wider transition-all cursor-pointer ${selectedStore === 'glowwear' ? 'bg-indigo-600 text-white shadow-sm' : 'bg-white border border-slate-200 text-slate-500 hover:text-slate-800'}`}
             >
               GlowWear
             </button>
             <button 
-              onClick={() => { setSelectedStore('swastika'); resetFlow(); }}
-              className={`px-3 py-1 rounded-md text-[9px] font-black uppercase tracking-wider transition-all cursor-pointer ${selectedStore === 'swastika' ? 'bg-indigo-650 text-white shadow-sm' : 'bg-white border border-slate-200 text-slate-500 hover:text-slate-800'}`}
+              onClick={() => setSelectedStore('swastika')}
+              className={`px-3 py-1 rounded-md text-[9px] font-black uppercase tracking-wider transition-all cursor-pointer ${selectedStore === 'swastika' ? 'bg-indigo-600 text-white shadow-sm' : 'bg-white border border-slate-200 text-slate-500 hover:text-slate-800'}`}
             >
               Swastika Arts
             </button>
@@ -341,176 +136,19 @@ export function InteractiveStorePreview() {
           <div className="w-3 h-3 rounded-full bg-green-400" />
           <div className="flex-1 max-w-sm mx-auto bg-slate-100/80 border border-slate-200/20 py-1.5 px-4 rounded-lg flex items-center justify-center gap-1.5 font-mono">
             <Globe size={11} className="text-slate-400" />
-            <span className="text-[10px] font-bold text-slate-500">
+            <span className="text-[10px] font-bold text-slate-500 font-mono">
               {selectedStore === 'glowwear' ? 'glowwear.instant-store.in' : 'swastika-arts.instant-store.in'}
             </span>
           </div>
         </div>
 
-        {/* Simulated Storefront Page */}
-        <div className="flex-1 p-6 sm:p-8 flex flex-col relative bg-white">
-          
-          {/* Mock Store Header */}
-          <div className="flex items-center justify-between pb-6 border-b border-slate-100 mb-8 shrink-0">
-            <div className="flex items-center gap-2.5">
-              <div className={`w-9 h-9 rounded-lg flex items-center justify-center text-white font-extrabold text-xs shadow-sm shrink-0 ${selectedStore === 'glowwear' ? 'bg-indigo-600' : 'bg-emerald-600'}`}>
-                {selectedStore === 'glowwear' ? 'G' : 'S'}
-              </div>
-              <div>
-                <h4 className="text-xs font-black text-slate-900 uppercase tracking-tight">
-                  {selectedStore === 'glowwear' ? 'GlowWear' : 'Swastika Arts'}
-                </h4>
-                <p className="text-[8px] font-extrabold text-slate-400 tracking-wider uppercase">
-                  {selectedStore === 'glowwear' ? 'Premium Streetwear' : 'Traditional Handlooms'}
-                </p>
-              </div>
-            </div>
-            <div className="w-8 h-8 rounded-lg bg-slate-50 border border-slate-100 flex items-center justify-center text-slate-400">
-              <ShoppingCart size={14} />
-            </div>
-          </div>
-
-          {/* Product Catalog Grid */}
-          <div className="grid grid-cols-3 gap-4 flex-1">
-            {products.map((p) => (
-              <div 
-                key={p.id} 
-                onClick={() => openDetails(p)}
-                className="group cursor-pointer flex flex-col bg-slate-50/50 hover:bg-slate-50 border border-slate-100 hover:border-slate-200 rounded-xl p-3 transition-all duration-300"
-              >
-                {/* Product Image */}
-                <div className="aspect-[4/3] rounded-lg bg-slate-100 mb-3 flex items-center justify-center overflow-hidden relative border border-slate-100">
-                  <img src={p.image} alt={p.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
-                </div>
-                <h5 className="text-[10px] font-extrabold text-slate-800 line-clamp-1 uppercase tracking-tight">{p.name}</h5>
-                <p className="text-[9px] font-bold text-indigo-600 mt-0.5 font-mono">₹{p.price.toLocaleString()}</p>
-              </div>
-            ))}
-          </div>
-
-          {/* TEST OVERLAY INTERACTIVE MODAL */}
-          {selectedProduct && (
-            <div className="absolute inset-0 bg-slate-950/40 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-              <div className="bg-white rounded-xl border border-slate-100 shadow-2xl w-full max-w-sm max-h-[90%] overflow-y-auto p-5 relative animate-in zoom-in-95 duration-200">
-                <button 
-                  onClick={resetFlow}
-                  className="absolute top-4 right-4 w-7 h-7 rounded-full bg-slate-50 hover:bg-slate-100 flex items-center justify-center text-slate-400 transition-colors"
-                >
-                  <X size={14} />
-                </button>
-
-                {/* Step 0: Product Info & Detail */}
-                {checkoutStep === 0 && (
-                  <div className="space-y-4">
-                    <div className="w-full h-32 rounded-lg bg-slate-100 flex items-center justify-center overflow-hidden border border-slate-100">
-                      <img src={selectedProduct.image} alt="" className="w-full h-full object-cover" />
-                    </div>
-                    <div>
-                      <h5 className="text-sm font-extrabold text-slate-800 uppercase tracking-tight leading-tight">{selectedProduct.name}</h5>
-                      <p className="text-base font-extrabold text-indigo-600 mt-1 font-mono">₹{selectedProduct.price.toLocaleString()}</p>
-                    </div>
-                    <p className="text-[10px] text-slate-500 leading-relaxed font-semibold">{selectedProduct.details}</p>
-                    
-                    <div className="grid grid-cols-2 gap-2 pt-2">
-                      <button 
-                        onClick={() => setCheckoutStep(1)}
-                        className="w-full py-2.5 rounded-lg bg-indigo-600 text-white text-[10px] font-bold hover:bg-indigo-700 transition-all flex items-center justify-center gap-1.5 cursor-pointer"
-                      >
-                        <CreditCard size={12} /> Buy with UPI
-                      </button>
-                      <button 
-                        onClick={() => {
-                          alert(`Mock WhatsApp trigger: Redirecting to WhatsApp chat to order ${selectedProduct.name}`);
-                          resetFlow();
-                        }}
-                        className="w-full py-2.5 rounded-lg bg-emerald-600 text-white text-[10px] font-bold hover:bg-emerald-700 transition-all flex items-center justify-center gap-1.5 cursor-pointer"
-                      >
-                        <MessageSquare size={12} /> WhatsApp Order
-                      </button>
-                    </div>
-                  </div>
-                )}
-
-                {/* Step 1: Checkout Form */}
-                {checkoutStep === 1 && (
-                  <form onSubmit={handleCheckoutSubmit} className="space-y-4 pt-4">
-                    <h5 className="text-xs font-black text-slate-800 uppercase tracking-widest border-b border-slate-100 pb-2">Customer Details</h5>
-                    <div className="space-y-2.5">
-                      <input 
-                        type="text" 
-                        required
-                        placeholder="Your Full Name"
-                        value={formData.name}
-                        onChange={(e) => setFormData(p => ({ ...p, name: e.target.value }))}
-                        className="w-full px-3 py-2 border border-slate-200 rounded-lg text-xs outline-none focus:border-indigo-500 font-bold"
-                      />
-                      <input 
-                        type="tel" 
-                        required
-                        placeholder="WhatsApp Mobile Number"
-                        value={formData.phone}
-                        onChange={(e) => setFormData(p => ({ ...p, phone: e.target.value }))}
-                        className="w-full px-3 py-2 border border-slate-200 rounded-lg text-xs outline-none focus:border-indigo-500 font-bold"
-                      />
-                      <textarea 
-                        required
-                        placeholder="Delivery Address details"
-                        rows={2}
-                        value={formData.address}
-                        onChange={(e) => setFormData(p => ({ ...p, address: e.target.value }))}
-                        className="w-full px-3 py-2 border border-slate-200 rounded-lg text-xs outline-none focus:border-indigo-500 font-bold resize-none"
-                      />
-                    </div>
-                    
-                    <div className="flex gap-2 pt-2">
-                      <button 
-                        type="button" 
-                        onClick={() => setCheckoutStep(0)}
-                        className="w-1/3 py-2.5 border border-slate-200 rounded-lg text-[10px] font-bold text-slate-500 hover:bg-slate-50 cursor-pointer"
-                      >
-                        Back
-                      </button>
-                      <button 
-                        type="submit"
-                        disabled={loading}
-                        className="flex-1 py-2.5 rounded-lg bg-indigo-600 text-white text-[10px] font-bold hover:bg-indigo-700 transition-all flex items-center justify-center cursor-pointer"
-                      >
-                        {loading ? 'Processing...' : 'Continue to Payment'}
-                      </button>
-                    </div>
-                  </form>
-                )}
-
-                {/* Step 2: UPI Mock Payment */}
-                {checkoutStep === 2 && (
-                  <div className="text-center py-4 space-y-4">
-                    <div className="w-10 h-10 rounded-full bg-emerald-50 border border-emerald-100 flex items-center justify-center mx-auto text-emerald-600">
-                      <ShieldCheck size={20} />
-                    </div>
-                    <div>
-                      <h5 className="text-xs font-black text-slate-800 uppercase tracking-widest">Direct UPI Deep Link</h5>
-                      <p className="text-[9px] text-slate-400 font-bold mt-1">Scan the QR code to complete payment for {selectedProduct.name}</p>
-                    </div>
-
-                    {/* Simulated QR Code Box */}
-                    <div className="w-32 h-32 bg-slate-50 border border-slate-200 rounded-lg mx-auto flex flex-col items-center justify-center p-3 relative">
-                      <div className="w-full h-full bg-slate-300 animate-pulse rounded" />
-                      <span className="absolute text-[8px] font-extrabold text-slate-600 bg-white px-1.5 py-0.5 rounded shadow-sm">Mock UPI QR</span>
-                    </div>
-
-                    <p className="text-[10px] font-black text-indigo-600 font-mono">Amount: ₹{selectedProduct.price.toLocaleString()}</p>
-
-                    <button 
-                      onClick={resetFlow}
-                      className="w-full py-2 bg-slate-900 hover:bg-slate-800 text-white text-[10px] font-bold rounded-lg transition-colors cursor-pointer"
-                    >
-                      Done (Simulate Success)
-                    </button>
-                  </div>
-                )}
-              </div>
-            </div>
-          )}
+        {/* Live Storefront Iframe */}
+        <div className="flex-1 w-full bg-white relative">
+          <iframe 
+            src={selectedStore === 'glowwear' ? '/customerstore/glowwear' : '/customerstore/swastika-arts'}
+            className="w-full h-full border-0 absolute inset-0"
+            title="Live Storefront Preview"
+          />
         </div>
       </div>
 
