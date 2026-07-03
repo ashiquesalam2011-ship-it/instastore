@@ -130,7 +130,7 @@ export default function LandingPage() {
               <Link href="/signup" className="inline-flex items-center justify-center px-8 py-4 rounded-xl bg-indigo-600 text-white font-bold text-base shadow-md shadow-indigo-600/10 hover:bg-indigo-700 hover:shadow-lg hover:shadow-indigo-600/20 hover:-translate-y-0.5 transition-all w-full sm:w-auto gap-2">
                 Create Your Store <ArrowRight size={16} />
               </Link>
-              <Link href="/login" className="inline-flex items-center justify-center px-8 py-4 rounded-xl border border-slate-200 bg-white text-slate-700 font-bold text-base hover:bg-slate-50 hover:border-slate-300 transition-all w-full sm:w-auto">
+              <Link href="#demo-preview" className="inline-flex items-center justify-center px-8 py-4 rounded-xl border border-slate-200 bg-white text-slate-700 font-bold text-base hover:bg-slate-50 hover:border-slate-300 transition-all w-full sm:w-auto">
                 View Demo
               </Link>
             </div>
@@ -176,7 +176,7 @@ export default function LandingPage() {
       </section>
 
       {/* Interactive Storefront Preview */}
-      <section className="py-24 bg-slate-50/50 border-y border-slate-100">
+      <section id="demo-preview" className="py-24 bg-slate-50/50 border-y border-slate-100">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
           <div className="text-center max-w-2xl mx-auto space-y-3">
             <span className="text-[10px] font-bold uppercase tracking-widest text-indigo-600">Interactive Demo</span>
