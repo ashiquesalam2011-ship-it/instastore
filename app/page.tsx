@@ -6,6 +6,10 @@ import {
   Check, Globe, TrendingUp, Sparkles, Layout, ShieldCheck, HelpCircle
 } from 'lucide-react';
 import { Navbar, DashboardPreview, FaqSection, InteractiveStorePreview } from './components/landing-components';
+import { getPartnerLogos } from '@/lib/admin-operations';
+
+export const dynamic = 'force-dynamic';
+export const revalidate = 0;
 
 export const metadata: Metadata = {
   title: "Instant Store — Easiest Instagram & WhatsApp Store Builder",
@@ -57,7 +61,8 @@ const faqs = [
   { q: 'Are there any hidden transaction fees?', a: 'No. Instant Store only charges a fixed flat subscription plan. We take 0% commission on your storefront sales.' },
 ];
 
-export default function LandingPage() {
+export default async function LandingPage() {
+  const logos = await getPartnerLogos();
   const softwareSchema = {
     '@context': 'https://schema.org',
     '@type': 'SoftwareApplication',
@@ -139,13 +144,41 @@ export default function LandingPage() {
       </section>
 
       {/* Social Proof Section */}
-      <section className="py-12 border-y border-slate-100 bg-slate-50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-4">
+      <section className="py-10 border-y border-slate-100 bg-slate-50 overflow-hidden">
+        <style>{`
+          @keyframes marquee {
+            0% { transform: translateX(0%); }
+            100% { transform: translateX(-33.33%); }
+          }
+          .marquee-container {
+            display: flex;
+            width: max-content;
+            animation: marquee 25s linear infinite;
+            gap: 4rem;
+          }
+          .marquee-container:hover {
+            animation-play-state: paused;
+          }
+        `}</style>
+        <div className="w-full text-center space-y-4">
           <p className="text-[10px] font-bold uppercase tracking-widest text-slate-400">Trusted by top local stores</p>
-          <div className="flex flex-wrap items-center justify-center gap-8 md:gap-16 opacity-60">
-            {['Mahi Collection', 'Swastika Arts', 'GlowWear', 'Assam Crafts'].map((logo, i) => (
-              <span key={i} className="text-xs font-black text-slate-500 font-mono tracking-widest uppercase">{logo}</span>
-            ))}
+          
+          <div className="relative w-full overflow-hidden flex select-none">
+            {logos.length === 0 ? (
+              <div className="flex flex-wrap items-center justify-center gap-8 md:gap-16 opacity-60 w-full px-4">
+                {['Mahi Collection', 'GlowWear', 'Assam Crafts'].map((logo, i) => (
+                  <span key={i} className="text-xs font-black text-slate-500 font-mono tracking-widest uppercase">{logo}</span>
+                ))}
+              </div>
+            ) : (
+              <div className="marquee-container py-2">
+                {[...logos, ...logos, ...logos].map((logo, i) => (
+                  <div key={i} className="h-6 sm:h-8 flex items-center justify-center opacity-60 hover:opacity-100 transition-opacity duration-300 shrink-0">
+                    <img src={logo.logoUrl} alt={logo.name} className="h-full object-contain max-w-[120px]" />
+                  </div>
+                ))}
+              </div>
+            )}
           </div>
         </div>
       </section>

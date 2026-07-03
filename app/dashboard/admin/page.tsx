@@ -2,7 +2,10 @@
 
 import { useAuth } from '@/lib/auth-context';
 import { useEffect, useState } from 'react';
-import { getAllStores, getPlatformRevenue, addCoupon, deleteCoupon, getCoupons, CouponData } from '@/lib/admin-operations';
+import { 
+  getAllStores, getPlatformRevenue, addCoupon, deleteCoupon, getCoupons, CouponData,
+  getPartnerLogos, addPartnerLogo, deletePartnerLogo, PartnerLogoData
+} from '@/lib/admin-operations';
 import { 
   Users, CreditCard, Shield, 
   Trash2, X, Loader2, Tag, RefreshCcw, Camera, Image as ImageIcon,
@@ -23,13 +26,16 @@ export default function AdminDashboard() {
   const [stores, setStores] = useState<any[]>([]);
   const [platformRevenue, setPlatformRevenue] = useState(0);
   const [coupons, setCoupons] = useState<CouponData[]>([]);
+  const [partnerLogos, setPartnerLogos] = useState<PartnerLogoData[]>([]);
+  const [brandName, setBrandName] = useState('');
+  const [uploadingLogo, setUploadingLogo] = useState(false);
   const [loading, setLoading] = useState(true);
   const [showCouponModal, setShowCouponModal] = useState(false);
   const [savingCoupon, setSavingCoupon] = useState(false);
   const [couponForm, setCouponForm] = useState({ code: '', discountValue: '', discountType: 'percentage' as 'percentage' | 'fixed' });
   const [platformSettings, setPlatformSettings] = useState<any>(null);
   const [uploading, setUploading] = useState(false);
-  const [activeTab, setActiveTab] = useState<'overview' | 'settings'>('overview');
+  const [activeTab, setActiveTab] = useState<'overview' | 'settings' | 'logos'>('overview');
   const [errorType, setErrorType] = useState<'none' | 'index' | 'auth' | 'other'>('none');
   const [fetchErrors, setFetchErrors] = useState<string[]>([]);
 
@@ -76,6 +82,13 @@ export default function AdminDashboard() {
         setFetchErrors(prev => [...prev, `Settings: ${e.message || 'Unknown error'}`]);
       }
 
+      try {
+        const logosData = await getPartnerLogos();
+        setPartnerLogos(logosData);
+      } catch (e: any) {
+        console.error("Logos Fetch Fail:", e);
+      }
+
       setErrorType('none');
     } catch (err: any) {
       console.error("Admin Global Error:", err);
@@ -87,6 +100,37 @@ export default function AdminDashboard() {
       }
     }
     setLoading(false);
+  };
+
+  const handleAddLogo = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    if (!brandName.trim()) {
+      toast.error('Please enter brand name first');
+      return;
+    }
+    setUploadingLogo(true);
+    try {
+      const url = await uploadFile(`partner_logos/${Date.now()}-${file.name}`, file);
+      const newLogo = await addPartnerLogo(url, brandName.trim());
+      setPartnerLogos(prev => [...prev, newLogo]);
+      setBrandName('');
+      toast.success('Logo added successfully!');
+    } catch (err) {
+      toast.error('Failed to add logo');
+    }
+    setUploadingLogo(false);
+  };
+
+  const handleDeleteLogo = async (id: string) => {
+    if (!confirm('Delete this logo?')) return;
+    try {
+      await deletePartnerLogo(id);
+      setPartnerLogos(prev => prev.filter(l => l.id !== id));
+      toast.success('Logo deleted');
+    } catch (err) {
+      toast.error('Failed to delete logo');
+    }
   };
 
   const handleAddCoupon = async () => {
@@ -164,12 +208,24 @@ export default function AdminDashboard() {
              </span>
           </div>
         </div>
-        <div className="flex gap-2 w-full sm:w-auto">
+        <div className="flex gap-2 w-full sm:w-auto flex-wrap">
           <button 
-            onClick={() => setActiveTab(activeTab === 'overview' ? 'settings' : 'overview')} 
-            className="btn-secondary flex-1 sm:flex-none flex items-center justify-center gap-2 px-4 py-3 text-xs cursor-pointer"
+            onClick={() => setActiveTab('overview')} 
+            className={`btn-secondary flex-1 sm:flex-none flex items-center justify-center gap-2 px-4 py-3 text-xs cursor-pointer ${activeTab === 'overview' ? 'bg-indigo-50 border-indigo-200 text-indigo-700 font-bold' : ''}`}
           >
-            {activeTab === 'overview' ? <><Settings2 size={16} /> Platform Settings</> : <><Layout size={16} /> Overview</>}
+            <Layout size={16} /> Overview
+          </button>
+          <button 
+            onClick={() => setActiveTab('settings')} 
+            className={`btn-secondary flex-1 sm:flex-none flex items-center justify-center gap-2 px-4 py-3 text-xs cursor-pointer ${activeTab === 'settings' ? 'bg-indigo-50 border-indigo-200 text-indigo-700 font-bold' : ''}`}
+          >
+            <Settings2 size={16} /> Platform Settings
+          </button>
+          <button 
+            onClick={() => setActiveTab('logos')} 
+            className={`btn-secondary flex-1 sm:flex-none flex items-center justify-center gap-2 px-4 py-3 text-xs cursor-pointer ${activeTab === 'logos' ? 'bg-indigo-50 border-indigo-200 text-indigo-700 font-bold' : ''}`}
+          >
+            <ImageIcon size={16} /> Brand Logos
           </button>
           <button onClick={() => setShowCouponModal(true)} className="btn-secondary flex-1 sm:flex-none flex items-center justify-center gap-2 px-4 py-3 text-xs cursor-pointer">
             <Tag size={16} /> Coupons
@@ -187,7 +243,7 @@ export default function AdminDashboard() {
         </div>
       ) : (
         <>
-          {activeTab === 'overview' ? (
+          {activeTab === 'overview' && (
             <div className="space-y-10">
               {/* Stats Grid */}
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-3 md:gap-6">
@@ -246,7 +302,7 @@ export default function AdminDashboard() {
                   </div>
                   <div className="divide-y divide-slate-100 max-h-[400px] overflow-y-auto no-scrollbar">
                     {stores.length === 0 ? (
-                      <div className="p-10 text-center text-slate-400 text-xs font-bold">No stores found</div>
+                       <div className="p-10 text-center text-slate-400 text-xs font-bold">No stores found</div>
                     ) : stores.map((store) => (
                       <div key={store.id} className="p-3 md:p-4 flex items-center justify-between hover:bg-slate-50/50 transition-colors">
                         <div className="flex items-center gap-3">
@@ -268,7 +324,9 @@ export default function AdminDashboard() {
                 </div>
               </div>
             </div>
-          ) : (
+          )}
+
+          {activeTab === 'settings' && (
             <div className="max-w-2xl animate-in slide-in-from-right duration-500">
                <div className="glass-card p-6 md:p-10 bg-white border border-slate-200">
                   <div className="flex items-center gap-4 mb-8">
@@ -309,6 +367,68 @@ export default function AdminDashboard() {
                            <p className="text-sm font-bold text-slate-800 mb-1">Live Preview Enabled</p>
                            <p className="text-xs text-slate-500 font-bold leading-relaxed">Your dashboard screenshot will appear in the "Platform Showcase" section of the landing page to attract new creators.</p>
                         </div>
+                     </div>
+                  </div>
+               </div>
+            </div>
+          )}
+
+          {activeTab === 'logos' && (
+            <div className="max-w-4xl animate-in slide-in-from-right duration-500 space-y-8">
+               <div className="glass-card p-6 md:p-8 bg-white border border-slate-200">
+                  <div className="flex items-center gap-4 mb-6">
+                     <div className="w-12 h-12 rounded-2xl bg-indigo-50 border border-indigo-100 flex items-center justify-center">
+                        <ImageIcon size={24} className="text-indigo-600" />
+                     </div>
+                     <div>
+                        <h2 className="text-xl font-bold text-slate-800 uppercase tracking-tight">Partner Brand Logos</h2>
+                        <p className="text-xs text-slate-500 font-bold mt-1">Upload brand logos to display in the homepage marquee showcase</p>
+                     </div>
+                  </div>
+
+                  <div className="p-4 md:p-6 rounded-2xl bg-slate-50 border border-slate-200">
+                     <h3 className="text-xs font-black text-slate-855 mb-4 uppercase tracking-widest">Add Brand Logo</h3>
+                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4 items-end">
+                       <div>
+                         <label className="block text-[8px] font-black text-indigo-650 mb-1.5 uppercase tracking-widest">Brand Name</label>
+                         <input
+                           type="text"
+                           value={brandName}
+                           onChange={(e) => setBrandName(e.target.value)}
+                           placeholder="Enter brand name"
+                           className="input-field border-slate-250 !py-3 !text-xs font-bold w-full"
+                         />
+                       </div>
+                       <div>
+                         <label className="btn-primary w-full py-3.5 font-black text-xs uppercase tracking-widest cursor-pointer flex items-center justify-center gap-2">
+                           {uploadingLogo ? <Loader2 size={16} className="animate-spin" /> : <><Camera size={16} /> Choose & Upload Logo</>}
+                           <input type="file" className="hidden" accept="image/*" onChange={handleAddLogo} disabled={uploadingLogo} />
+                         </label>
+                       </div>
+                     </div>
+                  </div>
+
+                  <div className="mt-8 space-y-4">
+                     <h3 className="text-xs font-black text-slate-855 uppercase tracking-widest">Active Brand Showcase ({partnerLogos.length})</h3>
+                     <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+                        {partnerLogos.length === 0 ? (
+                           <div className="col-span-full py-10 text-center text-slate-400 text-xs font-bold bg-slate-50 border border-slate-200/55 rounded-2xl">
+                              No logos uploaded yet. Add some brand logos above!
+                           </div>
+                        ) : partnerLogos.map(logo => (
+                           <div key={logo.id} className="p-4 bg-white border border-slate-200 rounded-2xl flex flex-col items-center justify-center relative group hover:shadow-md transition-all duration-300">
+                              <button 
+                                 onClick={() => handleDeleteLogo(logo.id)}
+                                 className="absolute top-2 right-2 p-1.5 bg-red-50 text-red-650 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer animate-in fade-in"
+                              >
+                                 <Trash2 size={12} />
+                              </button>
+                              <div className="w-16 h-16 rounded-xl overflow-hidden flex items-center justify-center border border-slate-100 bg-slate-50 mb-3 shrink-0">
+                                 <img src={logo.logoUrl} alt={logo.name} className="w-full h-full object-contain" />
+                              </div>
+                              <span className="text-[10px] font-black text-slate-800 uppercase tracking-tight text-center line-clamp-1">{logo.name}</span>
+                           </div>
+                        ))}
                      </div>
                   </div>
                </div>

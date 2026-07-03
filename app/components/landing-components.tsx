@@ -93,7 +93,7 @@ export function DashboardPreview() {
         {/* Live Dashboard Iframe */}
         <div className="flex-1 w-full bg-white relative">
           <iframe 
-            src="/dashboard"
+            src="/dashboard?demo=true"
             className="w-full h-full border-0 absolute inset-0"
             title="Live Merchant Dashboard Preview"
           />
@@ -105,30 +105,9 @@ export function DashboardPreview() {
 
 // ── INTERACTIVE STORE PREVIEW WIDGET ──
 export function InteractiveStorePreview() {
-  const [selectedStore, setSelectedStore] = useState<'glowwear' | 'swastika'>('glowwear');
-
   return (
     <div className="space-y-6">
       <div className="w-full bg-slate-50 border border-slate-200 rounded-2xl shadow-xl overflow-hidden flex flex-col aspect-[16/11] min-h-[450px] sm:min-h-[580px]">
-        {/* Demo Selector Header */}
-        <div className="bg-slate-100 border-b border-slate-200 px-4 py-2.5 flex items-center justify-between shrink-0 flex-wrap gap-2">
-          <span className="text-[10px] font-extrabold uppercase tracking-widest text-slate-400">View Demo Store:</span>
-          <div className="flex gap-1.5">
-            <button 
-              onClick={() => setSelectedStore('glowwear')}
-              className={`px-3 py-1 rounded-md text-[9px] font-black uppercase tracking-wider transition-all cursor-pointer ${selectedStore === 'glowwear' ? 'bg-indigo-600 text-white shadow-sm' : 'bg-white border border-slate-200 text-slate-500 hover:text-slate-800'}`}
-            >
-              GlowWear
-            </button>
-            <button 
-              onClick={() => setSelectedStore('swastika')}
-              className={`px-3 py-1 rounded-md text-[9px] font-black uppercase tracking-wider transition-all cursor-pointer ${selectedStore === 'swastika' ? 'bg-indigo-600 text-white shadow-sm' : 'bg-white border border-slate-200 text-slate-500 hover:text-slate-800'}`}
-            >
-              Swastika Arts
-            </button>
-          </div>
-        </div>
-
         {/* Mock Browser Header */}
         <div className="bg-white border-b border-slate-200/60 px-4 py-3 flex items-center gap-2 shrink-0">
           <div className="w-3 h-3 rounded-full bg-red-400" />
@@ -137,7 +116,7 @@ export function InteractiveStorePreview() {
           <div className="flex-1 max-w-sm mx-auto bg-slate-100/80 border border-slate-200/20 py-1.5 px-4 rounded-lg flex items-center justify-center gap-1.5 font-mono">
             <Globe size={11} className="text-slate-400" />
             <span className="text-[10px] font-bold text-slate-500 font-mono">
-              {selectedStore === 'glowwear' ? 'glowwear.instant-store.in' : 'swastika-arts.instant-store.in'}
+              glowwear.instant-store.in
             </span>
           </div>
         </div>
@@ -145,7 +124,7 @@ export function InteractiveStorePreview() {
         {/* Live Storefront Iframe */}
         <div className="flex-1 w-full bg-white relative">
           <iframe 
-            src={selectedStore === 'glowwear' ? '/customerstore/glowwear' : '/customerstore/swastika-arts'}
+            src="/customerstore/glowwear"
             className="w-full h-full border-0 absolute inset-0"
             title="Live Storefront Preview"
           />
@@ -154,7 +133,7 @@ export function InteractiveStorePreview() {
 
       {/* External Subdomain links */}
       <div className="flex flex-col sm:flex-row items-center justify-center gap-4 text-center mt-8 pt-4 border-t border-slate-100">
-        <span className="text-xs text-slate-400 font-bold uppercase tracking-wider">Try live subdomains:</span>
+        <span className="text-xs text-slate-400 font-bold uppercase tracking-wider">Try live subdomain:</span>
         <div className="flex flex-wrap justify-center gap-6">
           <a 
             href="https://glowwear.instant-store.in" 
@@ -163,14 +142,6 @@ export function InteractiveStorePreview() {
             className="text-xs font-bold text-indigo-600 hover:text-indigo-700 flex items-center gap-1.5 transition-colors"
           >
             glowwear.instant-store.in <ExternalLink size={12} />
-          </a>
-          <a 
-            href="https://swastika-arts.instant-store.in" 
-            target="_blank" 
-            rel="noreferrer" 
-            className="text-xs font-bold text-indigo-600 hover:text-indigo-700 flex items-center gap-1.5 transition-colors"
-          >
-            swastika-arts.instant-store.in <ExternalLink size={12} />
           </a>
         </div>
       </div>

@@ -42,6 +42,32 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
+    if (typeof window !== 'undefined') {
+      const searchParams = new URLSearchParams(window.location.search);
+      if (searchParams.get('demo') === 'true') {
+        sessionStorage.setItem('demo_mode', 'true');
+      }
+
+      if (sessionStorage.getItem('demo_mode') === 'true') {
+        setUser({
+          uid: 'demo-user',
+          email: 'demo@instant-store.in',
+          displayName: 'Demo Seller',
+        } as any);
+        setUserData({
+          uid: 'demo-user',
+          email: 'demo@instant-store.in',
+          fullName: 'Demo Seller',
+          phone: '+91 70023 86345',
+          plan: 'pro',
+          storeId: 'vLpHtHCFM2Jh41S1J2Rd',
+          createdAt: new Date(),
+        });
+        setLoading(false);
+        return;
+      }
+    }
+
     const unsubscribe = onAuthStateChanged(auth, async (user) => {
       setUser(user);
       if (user) {
@@ -58,10 +84,16 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const login = async (email: string, password: string) => {
+    if (typeof window !== 'undefined') {
+      sessionStorage.removeItem('demo_mode');
+    }
     await signInWithEmailAndPassword(auth, email, password);
   };
 
   const signup = async (email: string, password: string, fullName: string, phone: string) => {
+    if (typeof window !== 'undefined') {
+      sessionStorage.removeItem('demo_mode');
+    }
     const cred = await createUserWithEmailAndPassword(auth, email, password);
     await updateProfile(cred.user, { displayName: fullName });
     await setDoc(doc(db, 'users', cred.user.uid), {
@@ -75,6 +107,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   };
 
   const logout = async () => {
+    if (typeof window !== 'undefined') {
+      sessionStorage.removeItem('demo_mode');
+    }
     await signOut(auth);
   };
 

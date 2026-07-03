@@ -124,3 +124,34 @@ export async function validateCoupon(code: string) {
   if (snap.empty) return null;
   return snap.docs[0].data() as CouponData;
 }
+
+export interface PartnerLogoData {
+  id: string;
+  logoUrl: string;
+  name: string;
+  createdAt?: any;
+}
+
+export async function getPartnerLogos() {
+  const snap = await getDocs(collection(db, 'partner_logos'));
+  return snap.docs.map(doc => ({ id: doc.id, ...doc.data() })) as PartnerLogoData[];
+}
+
+export async function addPartnerLogo(logoUrl: string, name: string) {
+  const logoRef = doc(collection(db, 'partner_logos'));
+  const logoData = {
+    id: logoRef.id,
+    logoUrl,
+    name,
+    createdAt: new Date(),
+  };
+  await setDoc(logoRef, {
+    ...logoData,
+    createdAt: serverTimestamp(),
+  });
+  return logoData as PartnerLogoData;
+}
+
+export async function deletePartnerLogo(id: string) {
+  await deleteDoc(doc(db, 'partner_logos', id));
+}
