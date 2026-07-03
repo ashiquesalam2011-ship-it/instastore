@@ -4,7 +4,7 @@ import { useAuth } from '@/lib/auth-context';
 import { useState } from 'react';
 import { updateProfile, updatePassword } from 'firebase/auth';
 import { doc, updateDoc } from 'firebase/firestore';
-import { db, auth } from '@/lib/firebase';
+import { db } from '@/lib/firebase';
 import { Settings, User, Lock, Save, Loader2, Bell } from 'lucide-react';
 import toast from 'react-hot-toast';
 
@@ -59,132 +59,136 @@ export default function SettingsPage() {
   return (
     <div>
       <div className="mb-8">
-        <h1 className="text-2xl sm:text-3xl font-bold">Settings</h1>
-        <p className="text-slate-400 text-sm mt-1">Manage your account settings</p>
+        <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-800 uppercase tracking-tight">Settings</h1>
+        <p className="text-slate-500 text-sm mt-1 font-bold">Manage your account settings</p>
       </div>
 
       <div className="space-y-6 max-w-2xl">
         {/* Profile Settings */}
-        <div className="glass-card p-6">
+        <div className="glass-card p-6 bg-white border border-slate-200">
           <div className="flex items-center gap-3 mb-6">
-            <div className="w-10 h-10 rounded-xl bg-indigo-500/20 flex items-center justify-center">
-              <User size={18} className="text-indigo-400" />
+            <div className="w-10 h-10 rounded-xl bg-indigo-50 border border-indigo-100 flex items-center justify-center">
+              <User size={18} className="text-indigo-600" />
             </div>
-            <h2 className="text-lg font-semibold">Profile</h2>
+            <h2 className="text-lg font-bold text-slate-800">Profile</h2>
           </div>
           <div className="space-y-5">
             <div>
-              <label className="block text-sm font-medium text-slate-300 mb-2">Full Name</label>
+              <label className="block text-xs font-bold text-indigo-650 mb-2 uppercase tracking-widest">Full Name</label>
               <input
                 type="text"
                 value={displayName}
                 onChange={(e) => setDisplayName(e.target.value)}
-                className="input-field"
+                className="input-field border-slate-200 font-bold"
               />
             </div>
             <div>
-              <label className="block text-sm font-medium text-slate-300 mb-2">Email</label>
+              <label className="block text-xs font-bold text-indigo-650 mb-2 uppercase tracking-widest">Email</label>
               <input
                 type="email"
                 value={user?.email || ''}
                 disabled
-                className="input-field opacity-50 cursor-not-allowed"
+                className="input-field opacity-50 cursor-not-allowed bg-slate-50 border-slate-200 font-bold text-slate-500"
               />
-              <p className="text-xs text-slate-500 mt-1">Email cannot be changed</p>
+              <p className="text-[10px] text-slate-400 font-bold mt-1.5">Email address cannot be changed</p>
             </div>
             <div>
-              <label className="block text-sm font-medium text-slate-300 mb-2">Phone Number</label>
+              <label className="block text-xs font-bold text-indigo-650 mb-2 uppercase tracking-widest">Phone Number</label>
               <input
                 type="tel"
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
-                className="input-field"
+                className="input-field border-slate-200 font-bold"
               />
             </div>
-            <button onClick={handleSaveProfile} className="btn-primary" disabled={savingProfile}>
+            <button onClick={handleSaveProfile} className="btn-primary cursor-pointer" disabled={savingProfile}>
               {savingProfile ? <Loader2 size={16} className="animate-spin" /> : <Save size={16} />}
-              Save Profile
+              <span>Save Profile</span>
             </button>
           </div>
         </div>
 
         {/* Password */}
-        <div className="glass-card p-6">
+        <div className="glass-card p-6 bg-white border border-slate-200">
           <div className="flex items-center gap-3 mb-6">
-            <div className="w-10 h-10 rounded-xl bg-amber-500/20 flex items-center justify-center">
-              <Lock size={18} className="text-amber-400" />
+            <div className="w-10 h-10 rounded-xl bg-amber-50 border border-amber-100 flex items-center justify-center">
+              <Lock size={18} className="text-amber-600" />
             </div>
-            <h2 className="text-lg font-semibold">Change Password</h2>
+            <h2 className="text-lg font-bold text-slate-800">Change Password</h2>
           </div>
           <div className="space-y-5">
             <div>
-              <label className="block text-sm font-medium text-slate-300 mb-2">New Password</label>
+              <label className="block text-xs font-bold text-indigo-650 mb-2 uppercase tracking-widest">New Password</label>
               <input
                 type="password"
                 value={newPassword}
                 onChange={(e) => setNewPassword(e.target.value)}
                 placeholder="Min 6 characters"
-                className="input-field"
+                className="input-field border-slate-200 font-bold"
               />
             </div>
             <div>
-              <label className="block text-sm font-medium text-slate-300 mb-2">Confirm Password</label>
+              <label className="block text-xs font-bold text-indigo-650 mb-2 uppercase tracking-widest">Confirm Password</label>
               <input
                 type="password"
                 value={confirmPassword}
                 onChange={(e) => setConfirmPassword(e.target.value)}
                 placeholder="Confirm password"
-                className="input-field"
+                className="input-field border-slate-200 font-bold"
               />
             </div>
-            <button onClick={handleChangePassword} className="btn-primary" disabled={savingPassword}>
+            <button onClick={handleChangePassword} className="btn-primary cursor-pointer" disabled={savingPassword}>
               {savingPassword ? <Loader2 size={16} className="animate-spin" /> : <Lock size={16} />}
-              Change Password
+              <span>Change Password</span>
             </button>
           </div>
         </div>
 
         {/* Notifications */}
-        <div className="glass-card p-6">
+        <div className="glass-card p-6 bg-white border border-slate-200">
           <div className="flex items-center gap-3 mb-6">
-            <div className="w-10 h-10 rounded-xl bg-green-500/20 flex items-center justify-center">
-              <Bell size={18} className="text-green-400" />
+            <div className="w-10 h-10 rounded-xl bg-emerald-50 border border-emerald-100 flex items-center justify-center">
+              <Bell size={18} className="text-emerald-600" />
             </div>
-            <h2 className="text-lg font-semibold">Notifications</h2>
+            <h2 className="text-lg font-bold text-slate-800">Notifications</h2>
           </div>
           <div className="space-y-4">
-            <div className="flex items-center justify-between p-4 rounded-xl bg-white/5 border border-white/10">
+            <div className="flex items-center justify-between p-4 rounded-xl bg-slate-50 border border-slate-200">
               <div>
-                <p className="text-sm font-medium">Email notifications</p>
-                <p className="text-xs text-slate-500">Receive order updates via email</p>
+                <p className="text-sm font-bold text-slate-800">Email notifications</p>
+                <p className="text-xs text-slate-500 font-bold">Receive order updates via email</p>
               </div>
-              <div className="toggle-switch active" />
+              <div className="w-9 h-5 rounded-full bg-indigo-600 p-0.5 cursor-pointer">
+                <div className="w-4 h-4 rounded-full bg-white translate-x-4 transition-transform" />
+              </div>
             </div>
-            <div className="flex items-center justify-between p-4 rounded-xl bg-white/5 border border-white/10">
+            <div className="flex items-center justify-between p-4 rounded-xl bg-slate-50 border border-slate-200">
               <div>
-                <p className="text-sm font-medium">WhatsApp alerts</p>
-                <p className="text-xs text-slate-500">Get notified on WhatsApp for new orders</p>
+                <p className="text-sm font-bold text-slate-800">WhatsApp alerts</p>
+                <p className="text-xs text-slate-500 font-bold">Get notified on WhatsApp for new orders</p>
               </div>
-              <div className="toggle-switch active" />
+              <div className="w-9 h-5 rounded-full bg-indigo-600 p-0.5 cursor-pointer">
+                <div className="w-4 h-4 rounded-full bg-white translate-x-4 transition-transform" />
+              </div>
             </div>
           </div>
         </div>
 
         {/* Account Info */}
-        <div className="glass-card p-6">
+        <div className="glass-card p-6 bg-white border border-slate-200">
           <div className="flex items-center gap-3 mb-6">
-            <div className="w-10 h-10 rounded-xl bg-red-500/20 flex items-center justify-center">
-              <Settings size={18} className="text-red-400" />
+            <div className="w-10 h-10 rounded-xl bg-red-50 border border-red-100 flex items-center justify-center">
+              <Settings size={18} className="text-red-650" />
             </div>
-            <h2 className="text-lg font-semibold">Account</h2>
+            <h2 className="text-lg font-bold text-slate-800">Account</h2>
           </div>
-          <div className="p-4 rounded-xl bg-white/5 border border-white/10">
+          <div className="p-4 rounded-xl bg-slate-50 border border-slate-200">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-red-400">Delete Account</p>
-                <p className="text-xs text-slate-500">Permanently delete your account and all data</p>
+                <p className="text-sm font-bold text-red-600">Delete Account</p>
+                <p className="text-xs text-slate-500 font-bold">Permanently delete your account and all data</p>
               </div>
-              <button className="px-4 py-2 text-sm text-red-400 border border-red-500/20 rounded-xl hover:bg-red-500/10 transition-colors">
+              <button className="px-4 py-2 text-xs font-bold text-red-600 border border-red-200 rounded-xl hover:bg-red-50 transition-colors cursor-pointer bg-white">
                 Delete
               </button>
             </div>

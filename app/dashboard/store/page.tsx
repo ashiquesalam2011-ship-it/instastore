@@ -100,7 +100,7 @@ export default function MyStorePage() {
   if (loading) {
     return (
       <div className="flex flex-col items-center justify-center py-20 space-y-4">
-        <div className="w-10 h-10 border-2 border-[#dc143c]/10 border-t-[#dc143c] rounded-full animate-spin" />
+        <div className="w-10 h-10 border-2 border-slate-200 border-t-indigo-600 rounded-full animate-spin" />
       </div>
     );
   }
@@ -110,10 +110,10 @@ export default function MyStorePage() {
       {/* ── Header ── */}
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 mb-10">
         <div>
-          <h1 className="text-3xl font-bold text-white tracking-tight">My Store</h1>
-          <p className="text-sm font-medium text-[#a8908a] mt-1">Manage your store details and contact info</p>
+          <h1 className="text-3xl font-extrabold text-slate-800 tracking-tight uppercase">My Store</h1>
+          <p className="text-sm font-bold text-slate-500 mt-1">Manage your store details and contact info</p>
         </div>
-        <button onClick={handleSave} className="btn-primary flex items-center gap-2 w-full sm:w-auto" disabled={saving}>
+        <button onClick={handleSave} className="btn-primary flex items-center gap-2 w-full sm:w-auto cursor-pointer" disabled={saving}>
           {saving ? <Loader2 size={18} className="animate-spin" /> : <Save size={18} />}
           <span className="font-bold">Save Changes</span>
         </button>
@@ -121,54 +121,54 @@ export default function MyStorePage() {
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
         {/* Store Details */}
-        <div className="glass-card p-8">
+        <div className="glass-card p-8 bg-white">
           <div className="flex items-center gap-3 mb-8">
-            <div className="w-10 h-10 rounded-xl bg-[#dc143c]/10 flex items-center justify-center border border-[#dc143c]/20">
-              <Store size={18} className="text-[#dc143c]" />
+            <div className="w-10 h-10 rounded-xl bg-indigo-50 flex items-center justify-center border border-indigo-100 animate-in zoom-in duration-200">
+              <Store size={18} className="text-indigo-600" />
             </div>
-            <h2 className="text-lg font-bold text-white">Basic Info</h2>
+            <h2 className="text-lg font-bold text-slate-800">Basic Info</h2>
           </div>
           <div className="space-y-5">
             <div>
-              <label className="block text-xs font-bold text-[#dc143c] mb-2 uppercase tracking-widest">Store Name</label>
+              <label className="block text-xs font-bold text-indigo-600 mb-2 uppercase tracking-widest">Store Name</label>
               <input
                 type="text"
                 value={storeData.name}
                 onChange={(e) => handleChange('name', e.target.value)}
                 placeholder="Ex. My Awesome Store"
-                className="input-field !bg-white/[0.02] border-white/5"
+                className="input-field border-slate-200"
               />
             </div>
             <div>
-              <label className="block text-xs font-bold text-[#dc143c] mb-2 uppercase tracking-widest">Store URL (Slug)</label>
+              <label className="block text-xs font-bold text-indigo-600 mb-2 uppercase tracking-widest">Store URL (Slug)</label>
               <div className="flex flex-col gap-2">
                 <input
                   type="text"
                   value={storeData.slug}
                   onChange={(e) => handleChange('slug', e.target.value)}
                   placeholder="my-awesome-store"
-                  className="input-field !bg-white/[0.02] border-white/5"
+                  className="input-field border-slate-200"
                 />
-                 <p className="text-[10px] font-medium text-[#a8908a]">Your store link: <span className="text-white">{storeData.slug ? `${storeData.slug}.${hostDomain}` : `your-store-name.${hostDomain}`}</span></p>
+                 <p className="text-[10px] font-bold text-slate-500">Your store link: <span className="text-slate-800 font-extrabold font-mono">{storeData.slug ? `${storeData.slug}.${hostDomain}` : `your-store-name.${hostDomain}`}</span></p>
               </div>
             </div>
             <div>
-              <label className="block text-xs font-bold text-[#dc143c] mb-2 uppercase tracking-widest">Tagline</label>
+              <label className="block text-xs font-bold text-indigo-600 mb-2 uppercase tracking-widest">Tagline</label>
               <input
                 type="text"
                 value={storeData.tagline}
                 onChange={(e) => handleChange('tagline', e.target.value)}
                 placeholder="A short catchphrase for your store"
-                className="input-field !bg-white/[0.02] border-white/5"
+                className="input-field border-slate-200"
               />
             </div>
             <div>
-              <label className="block text-xs font-bold text-[#dc143c] mb-2 uppercase tracking-widest">Description</label>
+              <label className="block text-xs font-bold text-indigo-600 mb-2 uppercase tracking-widest">Description</label>
               <textarea
                 value={storeData.description}
                 onChange={(e) => handleChange('description', e.target.value)}
                 placeholder="Tell customers about your brand..."
-                className="input-field !bg-white/[0.02] border-white/5 min-h-[100px] resize-none"
+                className="input-field border-slate-200 min-h-[100px] resize-none"
                 rows={4}
               />
             </div>
@@ -176,20 +176,20 @@ export default function MyStorePage() {
         </div>
 
         {/* Branding */}
-        <div className="glass-card p-8">
+        <div className="glass-card p-8 bg-white">
            <div className="flex items-center gap-3 mb-8">
-            <div className="w-10 h-10 rounded-xl bg-[#daa520]/10 flex items-center justify-center border border-[#daa520]/20">
-              <ImageIcon size={18} className="text-[#daa520]" />
+            <div className="w-10 h-10 rounded-xl bg-amber-50 flex items-center justify-center border border-amber-100">
+              <ImageIcon size={18} className="text-amber-600" />
             </div>
-            <h2 className="text-lg font-bold text-white">Images</h2>
+            <h2 className="text-lg font-bold text-slate-800">Images</h2>
           </div>
           <div className="space-y-6">
             {/* Logo Upload */}
             <div>
-              <label className="block text-xs font-bold text-[#dc143c] mb-3 uppercase tracking-widest">Store Logo</label>
+              <label className="block text-xs font-bold text-indigo-600 mb-3 uppercase tracking-widest">Store Logo</label>
               <div
                 onClick={() => logoRef.current?.click()}
-                className="group relative aspect-square max-w-[150px] mx-auto rounded-2xl border-2 border-dashed border-white/10 flex flex-col items-center justify-center cursor-pointer hover:border-[#dc143c]/50 transition-all overflow-hidden"
+                className="group relative aspect-square max-w-[150px] mx-auto rounded-2xl border-2 border-dashed border-slate-200 flex flex-col items-center justify-center cursor-pointer hover:border-indigo-400 transition-all overflow-hidden bg-slate-50/50"
               >
                 {storeData.logo ? (
                   <div className="relative w-full h-full">
@@ -200,8 +200,8 @@ export default function MyStorePage() {
                   </div>
                 ) : (
                   <>
-                    <Upload size={24} className="text-[#a8908a] mb-2" />
-                    <p className="text-[10px] font-bold text-[#a8908a] uppercase tracking-widest">Upload Logo</p>
+                    <Upload size={24} className="text-slate-400 mb-2" />
+                    <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Upload Logo</p>
                   </>
                 )}
               </div>
@@ -215,10 +215,10 @@ export default function MyStorePage() {
             </div>
             {/* Banner Upload */}
             <div>
-              <label className="block text-xs font-bold text-[#dc143c] mb-3 uppercase tracking-widest">Banner Image</label>
+              <label className="block text-xs font-bold text-indigo-600 mb-3 uppercase tracking-widest">Banner Image</label>
               <div
                 onClick={() => bannerRef.current?.click()}
-                className="group relative aspect-[21/9] rounded-xl border-2 border-dashed border-white/10 flex flex-col items-center justify-center cursor-pointer hover:border-[#dc143c]/50 transition-all overflow-hidden"
+                className="group relative aspect-[21/9] rounded-xl border-2 border-dashed border-slate-200 flex flex-col items-center justify-center cursor-pointer hover:border-indigo-400 transition-all overflow-hidden bg-slate-50/50"
               >
                 {storeData.banner ? (
                   <div className="relative w-full h-full">
@@ -229,8 +229,8 @@ export default function MyStorePage() {
                   </div>
                 ) : (
                   <>
-                    <ImageIcon size={24} className="text-[#a8908a] mb-2" />
-                    <p className="text-[10px] font-bold text-[#a8908a] uppercase tracking-widest">Upload Banner</p>
+                    <ImageIcon size={24} className="text-slate-400 mb-2" />
+                    <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Upload Banner</p>
                   </>
                 )}
               </div>
@@ -246,41 +246,41 @@ export default function MyStorePage() {
         </div>
 
         {/* Contact Info */}
-        <div className="glass-card p-8">
+        <div className="glass-card p-8 bg-white">
           <div className="flex items-center gap-3 mb-8">
-            <div className="w-10 h-10 rounded-xl bg-indigo-500/10 flex items-center justify-center border border-indigo-500/20">
-              <Phone size={18} className="text-indigo-400" />
+            <div className="w-10 h-10 rounded-xl bg-indigo-50 flex items-center justify-center border border-indigo-100">
+              <Phone size={18} className="text-indigo-600" />
             </div>
-            <h2 className="text-lg font-bold text-white">Contact Info</h2>
+            <h2 className="text-lg font-bold text-slate-800">Contact Info</h2>
           </div>
           <div className="space-y-5">
             <div>
-              <label className="block text-xs font-bold text-[#dc143c] mb-2 uppercase tracking-widest">WhatsApp Number</label>
+              <label className="block text-xs font-bold text-indigo-600 mb-2 uppercase tracking-widest">WhatsApp Number</label>
               <input
                 type="tel"
                 value={storeData.whatsapp}
                 onChange={(e) => handleChange('whatsapp', e.target.value)}
                 placeholder="+91 00000 00000"
-                className="input-field !bg-white/[0.02] border-white/5"
+                className="input-field border-slate-200"
               />
             </div>
             <div>
-              <label className="block text-xs font-bold text-[#dc143c] mb-2 uppercase tracking-widest">Email Address</label>
+              <label className="block text-xs font-bold text-indigo-600 mb-2 uppercase tracking-widest">Email Address</label>
               <input
                 type="email"
                 value={storeData.email}
                 onChange={(e) => handleChange('email', e.target.value)}
                 placeholder="store@example.com"
-                className="input-field !bg-white/[0.02] border-white/5"
+                className="input-field border-slate-200"
               />
             </div>
             <div>
-              <label className="block text-xs font-bold text-[#dc143c] mb-2 uppercase tracking-widest">Store Address</label>
+              <label className="block text-xs font-bold text-indigo-600 mb-2 uppercase tracking-widest">Store Address</label>
               <textarea
                 value={storeData.address}
                 onChange={(e) => handleChange('address', e.target.value)}
                 placeholder="Your store address..."
-                className="input-field !bg-white/[0.02] border-white/5 min-h-[100px] resize-none"
+                className="input-field border-slate-200 min-h-[100px] resize-none"
                 rows={3}
               />
             </div>
@@ -288,45 +288,45 @@ export default function MyStorePage() {
         </div>
 
         {/* Payment Info */}
-        <div className="glass-card p-8 relative overflow-hidden">
+        <div className="glass-card p-8 relative overflow-hidden bg-white">
           {userData?.plan !== 'pro' && (
-            <div className="absolute inset-0 bg-[#0d0404]/90 backdrop-blur-sm z-10 flex flex-col items-center justify-center p-8 text-center">
-               <div className="w-12 h-12 rounded-2xl bg-[#dc143c]/10 flex items-center justify-center border border-[#dc143c]/20 mb-4">
-                  <Crown size={24} className="text-[#dc143c]" />
+            <div className="absolute inset-0 bg-slate-900/80 backdrop-blur-sm z-10 flex flex-col items-center justify-center p-8 text-center animate-in fade-in duration-350">
+               <div className="w-12 h-12 rounded-2xl bg-indigo-500/15 flex items-center justify-center border border-indigo-500/30 mb-4">
+                  <Crown size={24} className="text-indigo-400" />
                </div>
                <h3 className="text-xl font-bold text-white mb-2">Pro Feature</h3>
-               <p className="text-xs font-medium text-[#a8908a] mb-8 max-w-xs">Upgrade to Pro to enable online UPI payments and order tracking.</p>
-               <Link href="/dashboard/billing" className="btn-primary px-8 py-3 text-xs">Upgrade to Pro</Link>
+               <p className="text-xs font-medium text-slate-300 mb-8 max-w-xs leading-relaxed">Upgrade to Pro to enable online UPI payments and live order QR scanning.</p>
+               <Link href="/dashboard/billing" className="btn-primary px-8 py-3 text-xs uppercase tracking-wider">Upgrade to Pro</Link>
             </div>
           )}
           <div className="flex items-center gap-3 mb-8">
-            <div className="w-10 h-10 rounded-xl bg-green-500/10 flex items-center justify-center border border-green-500/20">
-              <CreditCard size={18} className="text-green-500" />
+            <div className="w-10 h-10 rounded-xl bg-emerald-50 flex items-center justify-center border border-emerald-100">
+              <CreditCard size={18} className="text-emerald-600" />
             </div>
-            <h2 className="text-lg font-bold text-white">Payment Details</h2>
+            <h2 className="text-lg font-bold text-slate-800">Payment Details</h2>
           </div>
           <div className="space-y-6">
             <div>
-              <label className="block text-xs font-bold text-[#dc143c] mb-2 uppercase tracking-widest">Your UPI ID</label>
+              <label className="block text-xs font-bold text-indigo-600 mb-2 uppercase tracking-widest">Your UPI ID</label>
               <input
                 type="text"
                 value={storeData.upiId}
                 onChange={(e) => handleChange('upiId', e.target.value)}
                 placeholder="yourname@upi"
-                className="input-field !bg-white/[0.02] border-white/5"
+                className="input-field border-slate-200"
               />
             </div>
             {storeData.upiId && (
-              <div className="p-6 rounded-2xl bg-white flex flex-col items-center justify-center shadow-lg">
-                <p className="text-[10px] font-bold uppercase tracking-widest text-black/40 mb-4">UPI QR Preview</p>
-                <div className="w-40 h-40 rounded-xl overflow-hidden border border-black/5">
+              <div className="p-6 rounded-2xl bg-slate-50 border border-slate-100 flex flex-col items-center justify-center shadow-sm">
+                <p className="text-[10px] font-bold uppercase tracking-widest text-slate-400 mb-4">UPI QR Preview</p>
+                <div className="w-40 h-40 rounded-xl overflow-hidden border border-slate-200 bg-white p-2">
                   <img
                     src={`https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=upi://pay?pa=${storeData.upiId}&pn=${encodeURIComponent(storeData.name || 'Store')}`}
                     alt="UPI QR Code"
                     className="w-full h-full"
                   />
                 </div>
-                <p className="text-xs font-bold text-black mt-4">{storeData.upiId}</p>
+                <p className="text-xs font-mono font-bold text-slate-700 mt-4">{storeData.upiId}</p>
               </div>
             )}
           </div>

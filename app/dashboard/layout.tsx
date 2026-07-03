@@ -52,11 +52,8 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#0d0404] flex items-center justify-center">
-        <div className="relative">
-          <div className="w-12 h-12 border-2 border-crimson-500/20 border-t-[#dc143c] rounded-full animate-spin" />
-          <div className="absolute inset-0 blur-xl bg-crimson-500/10 animate-pulse rounded-full" />
-        </div>
+      <div className="min-h-screen bg-slate-50 flex items-center justify-center">
+        <div className="w-10 h-10 border-2 border-slate-200 border-t-indigo-600 rounded-full animate-spin" />
       </div>
     );
   }
@@ -74,25 +71,25 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
   }
 
   return (
-    <div className="min-h-screen bg-[#0d0404] text-[#f5f5dc] flex relative overflow-hidden">
+    <div className="min-h-screen bg-slate-50/50 text-slate-800 flex relative overflow-hidden">
       {/* Background Effect */}
-      <div className="bg-mesh opacity-60" />
+      <div className="bg-mesh opacity-40" />
 
       {/* ── Sidebar (Desktop) ── */}
-      <aside className="hidden md:flex fixed left-0 top-0 bottom-0 w-72 bg-[#1a0505]/60 backdrop-blur-3xl border-r border-white/5 flex-col z-40">
+      <aside className="hidden md:flex fixed left-0 top-0 bottom-0 w-72 bg-white border-r border-slate-100 flex-col z-40 shadow-sm">
         {/* Logo */}
-        <div className="p-8 pb-12">
+        <div className="p-8 pb-10">
           <Link href="/" className="flex items-center gap-3 group">
             <Image 
               src="/instantstore logo.png" 
               alt="Instant Store Logo" 
-              width={44} 
-              height={44} 
-              className="rounded-[14px] shadow-lg shadow-crimson-900/20 group-hover:rotate-6 transition-transform duration-500"
+              width={36} 
+              height={36} 
+              className="rounded-lg shadow-sm group-hover:scale-105 transition-transform"
             />
             <div className="flex flex-col">
-              <span className="text-xl font-black tracking-tight leading-none text-white">Instant Store</span>
-              <span className="text-[10px] font-black uppercase tracking-[0.3em] text-[#dc143c] mt-1.5">Commerce Elite</span>
+              <span className="text-lg font-extrabold tracking-tight leading-none text-slate-900">Instant Store</span>
+              <span className="text-[9px] font-extrabold uppercase tracking-[0.2em] text-indigo-600 mt-1.5">Store Manager</span>
             </div>
           </Link>
         </div>
@@ -103,13 +100,13 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
             <Link
               key={item.href}
               href={item.href}
-              className={`sidebar-link flex items-center gap-4 px-5 py-4 rounded-2xl text-sm font-bold transition-all duration-300 ${
+              className={`sidebar-link flex items-center gap-4 px-5 py-3.5 rounded-xl text-sm font-bold transition-all duration-300 ${
                 pathname === item.href 
-                ? 'bg-gradient-to-r from-[#dc143c]/20 to-transparent text-white border-l-2 border-[#dc143c]' 
-                : 'text-[#a8908a] hover:text-[#f5f5dc] hover:bg-white/5'
+                ? 'bg-indigo-50 text-indigo-700 border-l-2 border-indigo-600 font-bold' 
+                : 'text-slate-500 hover:text-slate-800 hover:bg-slate-100'
               }`}
             >
-              <item.icon size={20} strokeWidth={pathname === item.href ? 2.5 : 2} className={pathname === item.href ? 'text-[#dc143c]' : ''} />
+              <item.icon size={18} strokeWidth={pathname === item.href ? 2.5 : 2} className={pathname === item.href ? 'text-indigo-600' : 'text-slate-400'} />
               {item.label}
             </Link>
           ))}
@@ -120,24 +117,24 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
           <div className="relative">
             <button
               onClick={() => setProfileOpen(!profileOpen)}
-              className="w-full flex items-center gap-3 p-3.5 rounded-2xl bg-white/[0.03] border border-white/5 hover:border-crimson-500/30 transition-all group"
+              className="w-full flex items-center gap-3 p-3 rounded-xl bg-slate-50 border border-slate-100 hover:border-slate-200 transition-all group"
             >
-              <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#dc143c] to-[#a00020] flex items-center justify-center text-sm font-black shrink-0 shadow-lg shadow-crimson-900/20 group-hover:scale-105 transition-transform">
+              <div className="w-9 h-9 rounded-lg bg-indigo-600 text-white flex items-center justify-center text-sm font-bold shrink-0 shadow-sm group-hover:scale-105 transition-transform">
                 {user.displayName?.[0] || user.email?.[0]?.toUpperCase() || 'U'}
               </div>
               <div className="flex-1 text-left min-w-0">
-                <p className="text-sm font-bold truncate leading-tight text-white">{user.displayName || 'User'}</p>
-                <p className="text-[10px] font-black uppercase tracking-widest text-[#dc143c] mt-1">{userData?.plan || 'Starter'}</p>
+                <p className="text-xs font-bold truncate leading-tight text-slate-800">{user.displayName || 'User'}</p>
+                <p className="text-[9px] font-bold uppercase tracking-widest text-indigo-600 mt-0.5">{userData?.plan || 'Starter'}</p>
               </div>
-              <ChevronDown size={14} className={`text-zinc-500 shrink-0 transition-transform ${profileOpen ? 'rotate-180' : ''}`} />
+              <ChevronDown size={14} className={`text-slate-400 shrink-0 transition-transform ${profileOpen ? 'rotate-180' : ''}`} />
             </button>
             {profileOpen && (
-              <div className="absolute bottom-full left-0 right-0 mb-3 bg-[#1a0505] border border-[#dc143c]/20 rounded-2xl overflow-hidden shadow-2xl animate-in fade-in slide-in-from-bottom-2 duration-300">
+              <div className="absolute bottom-full left-0 right-0 mb-3 bg-white border border-slate-200 rounded-xl overflow-hidden shadow-lg animate-in fade-in slide-in-from-bottom-2 duration-200">
                 <button
                   onClick={handleLogout}
-                  className="w-full flex items-center gap-3 px-6 py-5 text-sm font-bold text-red-400 hover:bg-red-500/10 transition-colors"
+                  className="w-full flex items-center gap-3 px-5 py-4 text-xs font-bold text-red-600 hover:bg-red-50 transition-colors text-left"
                 >
-                  <LogOut size={18} />
+                  <LogOut size={16} />
                   Sign Out Account
                 </button>
               </div>
@@ -146,55 +143,56 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
         </div>
       </aside>
 
-      <div className="md:hidden fixed top-0 left-0 right-0 h-16 bg-[#0d0404]/80 backdrop-blur-xl border-b border-white/5 flex items-center justify-between px-6 z-[90]">
+      {/* Mobile Top Header */}
+      <div className="md:hidden fixed top-0 left-0 right-0 h-16 bg-white/80 backdrop-blur-md border-b border-slate-100 flex items-center justify-between px-6 z-[90] shadow-sm">
           <Link href="/" className="flex items-center gap-3">
              <Image 
                 src="/instantstore logo.png" 
                 alt="Instant Store Logo" 
                 width={32} 
                 height={32} 
-                className="rounded-lg shadow-lg shadow-crimson-900/20"
+                className="rounded shadow-sm"
              />
-             <span className="text-lg font-black tracking-tight text-white">Instant Store</span>
+             <span className="text-lg font-extrabold tracking-tight text-slate-900">Instant Store</span>
           </Link>
-        <button onClick={() => setSidebarOpen(!sidebarOpen)} className="w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center border border-white/5">
-          {sidebarOpen ? <X size={20} className="text-[#dc143c]" /> : <Menu size={20} className="text-[#f5f5dc]" />}
+        <button onClick={() => setSidebarOpen(!sidebarOpen)} className="w-9 h-9 rounded-lg bg-slate-50 flex items-center justify-center border border-slate-200">
+          {sidebarOpen ? <X size={18} className="text-indigo-600" /> : <Menu size={18} className="text-slate-600" />}
         </button>
       </div>
 
       {/* ── Mobile Sidebar Overlay ── */}
       {sidebarOpen && (
         <>
-          <div className="md:hidden fixed inset-0 bg-black/90 backdrop-blur-sm z-[100]" onClick={() => setSidebarOpen(false)} />
-          <aside className="md:hidden fixed left-0 top-0 bottom-0 w-[85%] bg-[#0d0404] z-[101] flex flex-col animate-in slide-in-from-left duration-500 border-r border-[#dc143c]/10">
-            <div className="p-8 pb-10 flex items-center justify-between">
+          <div className="md:hidden fixed inset-0 bg-slate-950/40 backdrop-blur-sm z-[100]" onClick={() => setSidebarOpen(false)} />
+          <aside className="md:hidden fixed left-0 top-0 bottom-0 w-[85%] bg-white z-[101] flex flex-col animate-in slide-in-from-left duration-300 border-r border-slate-100 shadow-xl">
+            <div className="p-8 pb-8 flex items-center justify-between">
               <Link href="/" className="flex items-center gap-3">
                 <Image 
                   src="/instantstore logo.png" 
                   alt="Instant Store Logo" 
-                  width={36} 
-                  height={36} 
-                  className="rounded-xl shadow-lg shadow-crimson-900/20"
+                  width={32} 
+                  height={32} 
+                  className="rounded shadow-sm"
                 />
-                <span className="text-xl font-black tracking-tight text-white">Instant Store</span>
+                <span className="text-lg font-extrabold tracking-tight text-slate-900">Instant Store</span>
               </Link>
-              <button onClick={() => setSidebarOpen(false)} className="text-[#a8908a]">
-                <X size={22} />
+              <button onClick={() => setSidebarOpen(false)} className="text-slate-400 hover:text-slate-600">
+                <X size={20} />
               </button>
             </div>
-            <nav className="flex-1 px-4 space-y-2 overflow-y-auto no-scrollbar">
+            <nav className="flex-1 px-4 space-y-1.5 overflow-y-auto no-scrollbar">
               {menuItems.map((item) => (
                 <Link
                   key={item.href}
                   href={item.href}
                   onClick={() => setSidebarOpen(false)}
-                  className={`flex items-center gap-4 px-6 py-5 rounded-2xl text-base font-bold transition-all ${
+                  className={`flex items-center gap-4 px-5 py-3.5 rounded-xl text-sm font-bold transition-all ${
                     pathname === item.href 
-                    ? 'bg-[#dc143c]/10 text-white border-l-4 border-[#dc143c]' 
-                    : 'text-[#a8908a]'
+                    ? 'bg-indigo-50 text-indigo-700 border-l-2 border-indigo-600' 
+                    : 'text-slate-500 hover:text-slate-800 hover:bg-slate-100'
                   }`}
                 >
-                  <item.icon size={22} strokeWidth={pathname === item.href ? 2.5 : 2} className={pathname === item.href ? 'text-[#dc143c]' : ''} />
+                  <item.icon size={18} strokeWidth={pathname === item.href ? 2.5 : 2} className={pathname === item.href ? 'text-indigo-600' : 'text-slate-400'} />
                   {item.label}
                 </Link>
               ))}
@@ -202,13 +200,13 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
                 <Link
                   href="/dashboard/admin"
                   onClick={() => setSidebarOpen(false)}
-                  className={`flex items-center gap-4 px-6 py-5 rounded-2xl text-base font-bold transition-all ${
+                  className={`flex items-center gap-4 px-5 py-3.5 rounded-xl text-sm font-bold transition-all ${
                     pathname === '/dashboard/admin' 
-                    ? 'bg-[#dc143c]/10 text-white border-l-4 border-[#dc143c]' 
-                    : 'text-[#a8908a]'
+                    ? 'bg-indigo-50 text-indigo-700 border-l-2 border-indigo-600' 
+                    : 'text-slate-500 hover:text-slate-800 hover:bg-slate-100'
                   }`}
                 >
-                  <ShieldAlert size={22} strokeWidth={pathname === '/dashboard/admin' ? 2.5 : 2} className={pathname === '/dashboard/admin' ? 'text-[#dc143c]' : ''} />
+                  <ShieldAlert size={18} strokeWidth={pathname === '/dashboard/admin' ? 2.5 : 2} className={pathname === '/dashboard/admin' ? 'text-indigo-600' : 'text-slate-400'} />
                   Admin Panel
                 </Link>
               )}
@@ -216,9 +214,9 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
             <div className="p-6">
               <button
                 onClick={handleLogout}
-                className="w-full flex items-center justify-center gap-3 p-5 rounded-2xl bg-red-500/10 text-red-400 font-bold text-sm transition-colors border border-red-500/20"
+                className="w-full flex items-center justify-center gap-3 p-4 rounded-xl bg-red-50 text-red-600 font-bold text-xs uppercase tracking-wider transition-colors border border-red-100"
               >
-                <LogOut size={20} />
+                <LogOut size={16} />
                 Logout Account
               </button>
             </div>
