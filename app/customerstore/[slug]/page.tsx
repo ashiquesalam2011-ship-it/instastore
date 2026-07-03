@@ -41,6 +41,52 @@ export default function StorefrontPage() {
   const [isNavScrolled, setIsNavScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
+  const storeSchema = useMemo(() => {
+    if (!store) return null;
+    return {
+      '@context': 'https://schema.org',
+      '@type': 'OnlineStore',
+      '@id': `https://instant-store.in/customerstore/${slug}`,
+      'name': store.name,
+      'description': store.description || store.tagline || `${store.name} online shop`,
+      'url': `https://instant-store.in/customerstore/${slug}`,
+      ...(store.logo ? { 'logo': store.logo } : {}),
+      ...(store.banner || store.logo ? { 'image': store.banner || store.logo } : {}),
+      ...(store.whatsapp ? { 'telephone': store.whatsapp } : {}),
+      ...(store.email ? { 'email': store.email } : {}),
+      ...(store.address ? {
+        'address': {
+          '@type': 'PostalAddress',
+          'streetAddress': store.address,
+        }
+      } : {}),
+    };
+  }, [store, slug]);
+
+  const productsSchema = useMemo(() => {
+    if (!products || products.length === 0) return null;
+    return {
+      '@context': 'https://schema.org',
+      '@type': 'ItemList',
+      'itemListElement': products.map((product, idx) => ({
+        '@type': 'ListItem',
+        'position': idx + 1,
+        'item': {
+          '@type': 'Product',
+          'name': product.name,
+          'description': product.description || product.name,
+          'image': product.images?.[0] || undefined,
+          'offers': {
+            '@type': 'Offer',
+            'price': product.discountPrice || product.price,
+            'priceCurrency': 'INR',
+            'availability': product.stock > 0 ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock'
+          }
+        }
+      }))
+    };
+  }, [products]);
+
   useEffect(() => {
     const handleScroll = () => setIsNavScrolled(window.scrollY > 50);
     window.addEventListener('scroll', handleScroll);
@@ -181,6 +227,18 @@ export default function StorefrontPage() {
       }}
     >
       <Toaster position="top-center" />
+      {storeSchema && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(storeSchema) }}
+        />
+      )}
+      {productsSchema && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(productsSchema) }}
+        />
+      )}
       
       {/* ── Floating Navigation ── */}
       <nav className={`fixed top-0 z-[100] w-full px-4 py-4 md:px-12 md:py-8 transition-all duration-700 ${isNavScrolled ? 'translate-y-0' : 'translate-y-2'}`}>
@@ -226,7 +284,7 @@ export default function StorefrontPage() {
       <section className="relative min-h-screen w-full overflow-hidden flex items-center justify-center pt-20">
          {store.banner ? (
            <div className="absolute inset-0">
-              <img src={store.banner} className="w-full h-full object-cover scale-105 animate-slow-zoom brightness-[0.7]" />
+              <img src={store.banner} alt={`${store.name} storefront banner`} className="w-full h-full object-cover scale-105 animate-slow-zoom brightness-[0.7]" />
               <div className="absolute inset-0" style={{ background: `linear-gradient(to bottom, ${bgColor}00, ${bgColor}99, ${bgColor})` }} />
            </div>
          ) : (
@@ -441,7 +499,7 @@ export default function StorefrontPage() {
             <div className="flex flex-col lg:flex-row h-full">
                <div className="relative w-full lg:w-[65%] h-[40vh] lg:h-[80vh] overflow-hidden bg-black">
                   {selectedProduct.images?.[0] ? (
-                    <img src={selectedProduct.images[selectedImageIndex]} className="w-full h-full object-cover animate-in fade-in zoom-in-105 duration-[2s]" />
+                    <img src={selectedProduct.images[selectedImageIndex]} alt={selectedProduct.name} className="w-full h-full object-cover animate-in fade-in zoom-in-105 duration-[2s]" />
                   ) : (
                     <div className="w-full h-full flex items-center justify-center"><ShoppingBag size={80} className="opacity-5" /></div>
                   )}
@@ -510,7 +568,7 @@ export default function StorefrontPage() {
             {checkoutStep === 1 ? (
               <div className="space-y-12 animate-in fade-in slide-in-from-right duration-700">
                 <div className="flex items-center gap-8 p-8 rounded-[3rem] glass border border-white/5">
-                   <img src={checkoutProduct.images?.[0]} className="w-24 h-24 rounded-[1.5rem] object-cover border border-white/10" />
+                   <img src={checkoutProduct.images?.[0]} alt={checkoutProduct.name} className="w-24 h-24 rounded-[1.5rem] object-cover border border-white/10" />
                    <div>
                       <p className="font-black text-xl mb-2 uppercase">{checkoutProduct.name}</p>
                       <p className="text-3xl font-black" style={{ color: primaryColor }}>₹{checkoutProduct.discountPrice || checkoutProduct.price}</p>
