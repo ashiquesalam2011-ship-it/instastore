@@ -40,7 +40,21 @@ export default function OverviewPage() {
     fetchData();
   }, [userData]);
 
-  const storeUrl = store?.slug ? `https://instant-store.in/customerstore/${store.slug}` : '';
+  const [storeUrl, setStoreUrl] = useState('');
+
+  useEffect(() => {
+    if (store?.slug && typeof window !== 'undefined') {
+      const host = window.location.host;
+      const protocol = window.location.protocol;
+      if (host.includes('localhost')) {
+        setStoreUrl(`${protocol}//${store.slug}.localhost:3000`);
+      } else {
+        setStoreUrl(`${protocol}//${store.slug}.instant-store.in`);
+      }
+    } else {
+      setStoreUrl('');
+    }
+  }, [store]);
 
   const copyLink = () => {
     if (storeUrl) {

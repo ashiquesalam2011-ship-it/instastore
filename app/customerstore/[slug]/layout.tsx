@@ -19,9 +19,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     return {
       title: `${store.name} — Online Catalog`,
       description: store.description || `Browse and order from ${store.name} online catalog. Fast delivery, secure payments, and direct WhatsApp ordering.`,
+      alternates: {
+        canonical: `https://${slug}.instant-store.in`,
+      },
       openGraph: {
         title: `${store.name} — Online Catalog`,
         description: store.description || `Browse and order from ${store.name} online catalog.`,
+        url: `https://${slug}.instant-store.in`,
         images: store.banner ? [{ url: store.banner }] : store.logo ? [{ url: store.logo }] : [],
         type: 'website',
       },

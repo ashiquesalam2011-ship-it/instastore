@@ -11,6 +11,7 @@ export default function MyStorePage() {
   const { user, userData } = useAuth();
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
+  const [hostDomain, setHostDomain] = useState('instant-store.in');
   const [storeData, setStoreData] = useState<Partial<StoreData>>({
     name: '',
     slug: '',
@@ -36,6 +37,14 @@ export default function MyStorePage() {
       setLoading(false);
     };
     fetchStore();
+    if (typeof window !== 'undefined') {
+      const host = window.location.host;
+      if (host.includes('localhost')) {
+        setHostDomain('localhost:3000');
+      } else {
+        setHostDomain('instant-store.in');
+      }
+    }
   }, [userData]);
 
   const generateSlug = (name: string) => {
@@ -140,7 +149,7 @@ export default function MyStorePage() {
                   placeholder="my-awesome-store"
                   className="input-field !bg-white/[0.02] border-white/5"
                 />
-                <p className="text-[10px] font-medium text-[#a8908a]">Your store link: <span className="text-white">instant-store.in/customerstore/{storeData.slug}</span></p>
+                 <p className="text-[10px] font-medium text-[#a8908a]">Your store link: <span className="text-white">{storeData.slug ? `${storeData.slug}.${hostDomain}` : `your-store-name.${hostDomain}`}</span></p>
               </div>
             </div>
             <div>
