@@ -58,10 +58,10 @@ export default function LoginPage() {
         <div className="text-center mb-10">
           <Link href="/" className="inline-flex items-center gap-2.5 mb-8 group">
             <Image 
-              src="/instantstore logo.png" 
+              src="/logo.png" 
               alt="Instant Store Logo" 
-              width={40} 
-              height={40} 
+              width={32} 
+              height={32} 
               className="rounded-xl shadow-sm group-hover:scale-105 transition-transform"
             />
             <span className="text-xl font-extrabold tracking-tight text-slate-900">Instant Store</span>

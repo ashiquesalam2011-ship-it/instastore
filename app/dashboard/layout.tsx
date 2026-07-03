@@ -81,10 +81,10 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
         <div className="p-8 pb-10">
           <Link href="/" className="flex items-center gap-3 group">
             <Image 
-              src="/instantstore logo.png" 
+              src="/logo.png" 
               alt="Instant Store Logo" 
-              width={36} 
-              height={36} 
+              width={32} 
+              height={32} 
               className="rounded-lg shadow-sm group-hover:scale-105 transition-transform"
             />
             <div className="flex flex-col">
@@ -147,10 +147,10 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
       <div className="md:hidden fixed top-0 left-0 right-0 h-16 bg-white/80 backdrop-blur-md border-b border-slate-100 flex items-center justify-between px-6 z-[90] shadow-sm">
           <Link href="/" className="flex items-center gap-3">
              <Image 
-                src="/instantstore logo.png" 
+                src="/logo.png" 
                 alt="Instant Store Logo" 
-                width={32} 
-                height={32} 
+                width={28} 
+                height={28} 
                 className="rounded shadow-sm"
              />
              <span className="text-lg font-extrabold tracking-tight text-slate-900">Instant Store</span>
@@ -168,7 +168,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
             <div className="p-8 pb-8 flex items-center justify-between">
               <Link href="/" className="flex items-center gap-3">
                 <Image 
-                  src="/instantstore logo.png" 
+                  src="/logo.png" 
                   alt="Instant Store Logo" 
                   width={32} 
                   height={32} 

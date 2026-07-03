@@ -21,10 +21,10 @@ export function Navbar() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
         <Link href="/" className="flex items-center gap-2 group">
           <Image 
-            src="/instantstore logo.png" 
+            src="/logo.png" 
             alt="Instant Store Logo" 
-            width={36} 
-            height={36} 
+            width={32} 
+            height={32} 
             className="rounded-lg shadow-sm group-hover:scale-105 transition-transform"
           />
           <span className="text-xl font-bold tracking-tight text-slate-900">Instant Store</span>
@@ -231,27 +231,27 @@ export function DashboardPreview() {
 const previewProducts = [
   { 
     id: '1', 
-    name: 'Wireless ANC Headphones', 
-    price: 14999, 
-    desc: 'Hybrid active noise cancelling with high-fidelity acoustic performance.', 
-    image: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500&auto=format&fit=crop&q=80', 
-    details: 'Immerse yourself in music with industry-leading hybrid active noise cancelling. Featuring high-res audio certification, customized acoustic drivers, and soft memory foam earcups for 40 hours of continuous wireless playback.' 
+    name: 'Reflective windbreaker', 
+    price: 8999, 
+    desc: 'Windproof reflective shell featuring high-visibility neon accents.', 
+    image: 'https://images.unsplash.com/photo-1548883354-7622d03aca27?w=500&auto=format&fit=crop&q=80', 
+    details: 'Crafted for urban night styling. Features windproof and water-resistant 3M reflective fabric, specialized adjustable hood, hidden zip compartments, and integrated side vents for maximum ventilation.' 
   },
   { 
     id: '2', 
-    name: 'Mechanical Gaming Keyboard', 
-    price: 7499, 
-    desc: 'Hot-swappable linear switches with custom aluminum frame.', 
-    image: 'https://images.unsplash.com/photo-1587829741301-dc798b83add3?w=500&auto=format&fit=crop&q=80', 
-    details: 'Designed for comfort and precision. Featuring custom pre-lubed linear switches, hot-swappable PCB keys, customized doubleshot keycaps, and premium integrated RGB backlight profiles.' 
+    name: 'Phosphorescent Graphic Tee', 
+    price: 2499, 
+    desc: '100% heavy cotton tee featuring luminous neon print.', 
+    image: 'https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?w=500&auto=format&fit=crop&q=80', 
+    details: 'Standard-fit heavy combed cotton. Features an original glowing front graphic printed with phosphorescent eco-solvent ink that charges under sunlight and glows green/blue in dark environments.' 
   },
   { 
     id: '3', 
-    name: 'Minimalist Smart Watch', 
+    name: 'LED Smart Sneakers', 
     price: 12999, 
-    desc: 'AMOLED display with real-time health metrics and 14-day battery.', 
-    image: 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500&auto=format&fit=crop&q=80', 
-    details: 'A clean smart watch featuring a brilliant always-on AMOLED touchscreen. Integrates comprehensive heart-rate tracking, sleep cycle metrics, blood-oxygen monitoring, and water-resistance up to 50 meters.' 
+    desc: 'Waterproof knit sneakers with customizable light-up soles.', 
+    image: 'https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?w=500&auto=format&fit=crop&q=80', 
+    details: 'Futuristic footwear with breathable waterproof fly-knit fabric. The lightweight rubber sole features rechargeable LED lights with up to 8 hours of battery life and custom illumination modes.' 
   }
 ];
 
@@ -291,7 +291,7 @@ export function InteractiveStorePreview() {
         <div className="w-3 h-3 rounded-full bg-green-400" />
         <div className="flex-1 max-w-sm mx-auto bg-slate-100/80 border border-slate-200/20 py-1.5 px-4 rounded-lg flex items-center justify-center gap-1.5">
           <Globe size={11} className="text-slate-400" />
-          <span className="text-[10px] font-bold text-slate-500 font-mono">electronics.instant-store.in</span>
+          <span className="text-[10px] font-bold text-slate-500 font-mono">glowwear.instant-store.in</span>
         </div>
       </div>
 
@@ -301,10 +301,10 @@ export function InteractiveStorePreview() {
         {/* Mock Store Header */}
         <div className="flex items-center justify-between pb-6 border-b border-slate-100 mb-8 shrink-0">
           <div className="flex items-center gap-2.5">
-            <div className="w-9 h-9 rounded-lg bg-indigo-600 flex items-center justify-center text-white font-extrabold text-xs">E</div>
+            <div className="w-9 h-9 rounded-lg bg-indigo-600 flex items-center justify-center text-white font-extrabold text-xs">G</div>
             <div>
-              <h4 className="text-xs font-black text-slate-900 uppercase tracking-tight">Electronics Store</h4>
-              <p className="text-[8px] font-extrabold text-slate-400 tracking-wider uppercase">Premium Goods</p>
+              <h4 className="text-xs font-black text-slate-900 uppercase tracking-tight">GlowWear</h4>
+              <p className="text-[8px] font-extrabold text-slate-400 tracking-wider uppercase">Premium Streetwear</p>
             </div>
           </div>
           <div className="w-8 h-8 rounded-lg bg-slate-50 border border-slate-100 flex items-center justify-center text-slate-400">

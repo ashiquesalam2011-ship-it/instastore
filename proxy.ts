@@ -9,7 +9,7 @@ export const config = {
      * 3. /_static (inside /public)
      * 4. all static files (e.g. favicon.ico, logo.png, robots.txt, sitemap.xml)
      */
-    '/((?!api/|_next/|_static/|_next/image|favicon.ico|instantstore logo.png|manifest.json).*)',
+    '/((?!api/|_next/|_static/|_next/image|favicon.ico|instantstore logo.png|logo.png|manifest.json).*)',
   ],
 };
 

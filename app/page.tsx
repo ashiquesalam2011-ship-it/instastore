@@ -143,7 +143,7 @@ export default function LandingPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-4">
           <p className="text-[10px] font-bold uppercase tracking-widest text-slate-400">Trusted by top local stores</p>
           <div className="flex flex-wrap items-center justify-center gap-8 md:gap-16 opacity-60">
-            {['Mahi Collection', 'Swastika Arts', 'Electronics Store', 'Assam Crafts'].map((logo, i) => (
+            {['Mahi Collection', 'Swastika Arts', 'GlowWear', 'Assam Crafts'].map((logo, i) => (
               <span key={i} className="text-xs font-black text-slate-500 font-mono tracking-widest uppercase">{logo}</span>
             ))}
           </div>
@@ -351,10 +351,10 @@ export default function LandingPage() {
             <div className="col-span-1 md:col-span-2 space-y-4">
               <Link href="/" className="flex items-center justify-center md:justify-start gap-2.5">
                 <Image 
-                  src="/instantstore logo.png" 
+                  src="/logo.png" 
                   alt="Instant Store Logo" 
-                  width={28} 
-                  height={28} 
+                  width={24} 
+                  height={24} 
                   className="rounded shadow-sm"
                 />
                 <span className="text-lg font-bold tracking-tight text-slate-900">Instant Store</span>

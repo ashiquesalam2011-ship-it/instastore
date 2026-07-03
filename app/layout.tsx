@@ -8,8 +8,8 @@ export const metadata: Metadata = {
   description: "The easiest way for Instagram & WhatsApp sellers to create beautiful online stores and start selling instantly. No coding required.",
   keywords: "online store, instagram seller, whatsapp business, ecommerce, sell online",
   icons: {
-    icon: "/instantstore logo.png",
-    apple: "/instantstore logo.png",
+    icon: "/logo.png",
+    apple: "/logo.png",
   },
 };
 
