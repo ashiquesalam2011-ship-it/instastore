@@ -143,7 +143,7 @@ export default function LandingPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-4">
           <p className="text-[10px] font-bold uppercase tracking-widest text-slate-400">Trusted by top local stores</p>
           <div className="flex flex-wrap items-center justify-center gap-8 md:gap-16 opacity-60">
-            {['Mahi Collection', 'Swastika Arts', 'Pluto Store', 'Assam Crafts'].map((logo, i) => (
+            {['Mahi Collection', 'Swastika Arts', 'Electronics Store', 'Assam Crafts'].map((logo, i) => (
               <span key={i} className="text-xs font-black text-slate-500 font-mono tracking-widest uppercase">{logo}</span>
             ))}
           </div>

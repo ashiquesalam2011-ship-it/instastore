@@ -229,9 +229,30 @@ export function DashboardPreview() {
 
 // ── INTERACTIVE STORE PREVIEW WIDGET ──
 const previewProducts = [
-  { id: '1', name: 'Minimalist Leather Backpack', price: 4999, desc: 'Water-resistant full grain leather with dedicated laptop slot.', image: '/mock-backpack.jpg', details: 'Crafted from premium full-grain leather, this minimalist backpack is designed for daily commuters. It features a water-resistant zipper structure, a padded slot for 15-inch laptops, and secret quick-access slots.' },
-  { id: '2', name: 'Mechanical Gaming Keyboard', price: 7499, desc: 'Hot-swappable linear switches with custom dynamic keycaps.', image: '/mock-keyboard.jpg', details: 'Designed for comfort and performance. Featuring hot-swappable tactile linear switches, beautiful PBT dye-sub keycaps, and custom dynamic layouts. Complete with full-metal frame construction.' },
-  { id: '3', name: 'Double-walled Water Bottle', price: 1299, desc: 'Stays cold for 24 hours. Built with food-grade steel.', image: '/mock-bottle.jpg', details: 'Dual-wall vacuum insulation keeps your beverages cold for up to 24 hours or hot for 12. Manufactured using premium food-grade 18/8 stainless steel. Lifetime leakproof guarantee.' }
+  { 
+    id: '1', 
+    name: 'Wireless ANC Headphones', 
+    price: 14999, 
+    desc: 'Hybrid active noise cancelling with high-fidelity acoustic performance.', 
+    image: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500&auto=format&fit=crop&q=80', 
+    details: 'Immerse yourself in music with industry-leading hybrid active noise cancelling. Featuring high-res audio certification, customized acoustic drivers, and soft memory foam earcups for 40 hours of continuous wireless playback.' 
+  },
+  { 
+    id: '2', 
+    name: 'Mechanical Gaming Keyboard', 
+    price: 7499, 
+    desc: 'Hot-swappable linear switches with custom aluminum frame.', 
+    image: 'https://images.unsplash.com/photo-1587829741301-dc798b83add3?w=500&auto=format&fit=crop&q=80', 
+    details: 'Designed for comfort and precision. Featuring custom pre-lubed linear switches, hot-swappable PCB keys, customized doubleshot keycaps, and premium integrated RGB backlight profiles.' 
+  },
+  { 
+    id: '3', 
+    name: 'Minimalist Smart Watch', 
+    price: 12999, 
+    desc: 'AMOLED display with real-time health metrics and 14-day battery.', 
+    image: 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500&auto=format&fit=crop&q=80', 
+    details: 'A clean smart watch featuring a brilliant always-on AMOLED touchscreen. Integrates comprehensive heart-rate tracking, sleep cycle metrics, blood-oxygen monitoring, and water-resistance up to 50 meters.' 
+  }
 ];
 
 export function InteractiveStorePreview() {
@@ -270,7 +291,7 @@ export function InteractiveStorePreview() {
         <div className="w-3 h-3 rounded-full bg-green-400" />
         <div className="flex-1 max-w-sm mx-auto bg-slate-100/80 border border-slate-200/20 py-1.5 px-4 rounded-lg flex items-center justify-center gap-1.5">
           <Globe size={11} className="text-slate-400" />
-          <span className="text-[10px] font-bold text-slate-500 font-mono">pluto.instant-store.in</span>
+          <span className="text-[10px] font-bold text-slate-500 font-mono">electronics.instant-store.in</span>
         </div>
       </div>
 
@@ -280,9 +301,9 @@ export function InteractiveStorePreview() {
         {/* Mock Store Header */}
         <div className="flex items-center justify-between pb-6 border-b border-slate-100 mb-8 shrink-0">
           <div className="flex items-center gap-2.5">
-            <div className="w-9 h-9 rounded-lg bg-slate-900 flex items-center justify-center text-white font-extrabold text-xs">P</div>
+            <div className="w-9 h-9 rounded-lg bg-indigo-600 flex items-center justify-center text-white font-extrabold text-xs">E</div>
             <div>
-              <h4 className="text-xs font-black text-slate-900 uppercase tracking-tight">Pluto Store</h4>
+              <h4 className="text-xs font-black text-slate-900 uppercase tracking-tight">Electronics Store</h4>
               <p className="text-[8px] font-extrabold text-slate-400 tracking-wider uppercase">Premium Goods</p>
             </div>
           </div>
@@ -299,9 +320,9 @@ export function InteractiveStorePreview() {
               onClick={() => openDetails(p)}
               className="group cursor-pointer flex flex-col bg-slate-50/50 hover:bg-slate-50 border border-slate-100 hover:border-slate-200 rounded-xl p-3 transition-all duration-300"
             >
-              {/* Product Color Box (Mock Image representation) */}
-              <div className="aspect-[4/3] rounded-lg bg-slate-200/60 mb-3 flex items-center justify-center text-slate-400 overflow-hidden relative">
-                <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500">{p.name.split(' ')[2] || 'Item'}</span>
+              {/* Product Image */}
+              <div className="aspect-[4/3] rounded-lg bg-slate-100 mb-3 flex items-center justify-center overflow-hidden relative border border-slate-100">
+                <img src={p.image} alt={p.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
               </div>
               <h5 className="text-[10px] font-extrabold text-slate-800 line-clamp-1 uppercase tracking-tight">{p.name}</h5>
               <p className="text-[9px] font-bold text-indigo-600 mt-0.5">₹{p.price.toLocaleString()}</p>
@@ -323,8 +344,8 @@ export function InteractiveStorePreview() {
               {/* Step 0: Product Info & Detail */}
               {checkoutStep === 0 && (
                 <div className="space-y-4">
-                  <div className="w-full h-32 rounded-lg bg-slate-100 flex items-center justify-center text-slate-500 font-extrabold text-xs uppercase">
-                    {selectedProduct.name.split(' ')[2]}
+                  <div className="w-full h-32 rounded-lg bg-slate-100 flex items-center justify-center overflow-hidden border border-slate-100">
+                    <img src={selectedProduct.image} alt="" className="w-full h-full object-cover" />
                   </div>
                   <div>
                     <h5 className="text-sm font-extrabold text-slate-800 uppercase tracking-tight leading-tight">{selectedProduct.name}</h5>
