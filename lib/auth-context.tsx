@@ -43,12 +43,18 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     if (typeof window !== 'undefined') {
-      const searchParams = new URLSearchParams(window.location.search);
-      if (searchParams.get('demo') === 'true') {
-        sessionStorage.setItem('demo_mode', 'true');
+      const isInIframe = window.self !== window.top;
+      
+      if (!isInIframe) {
+        sessionStorage.removeItem('demo_mode');
+      } else {
+        const searchParams = new URLSearchParams(window.location.search);
+        if (searchParams.get('demo') === 'true') {
+          sessionStorage.setItem('demo_mode', 'true');
+        }
       }
 
-      if (sessionStorage.getItem('demo_mode') === 'true') {
+      if (isInIframe && sessionStorage.getItem('demo_mode') === 'true') {
         setUser({
           uid: 'demo-user',
           email: 'demo@instant-store.in',

@@ -123,7 +123,7 @@ export default async function LandingPage() {
             <h1 className="text-4xl sm:text-6xl md:text-7xl font-extrabold text-slate-900 tracking-tight leading-[1.05] max-w-3xl mx-auto uppercase">
               Build your <br />
               <span className="text-indigo-600">online store</span> <br />
-              in minutes.
+              in 1 minute.
             </h1>
 
             <p className="text-sm sm:text-lg md:text-xl text-slate-500 max-w-2xl mx-auto leading-relaxed font-semibold">
@@ -302,6 +302,104 @@ export default async function LandingPage() {
                 </div>
               </div>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Comparison Table Section */}
+      <section className="py-24 bg-white border-t border-slate-100">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+          <div className="text-center max-w-2xl mx-auto space-y-3">
+            <span className="text-[10px] font-bold uppercase tracking-widest text-indigo-600">Why Choose Us</span>
+            <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight uppercase">How We Compare</h2>
+            <p className="text-xs sm:text-sm text-slate-500 font-semibold">See how Instant Store stacks up against other e-commerce platforms.</p>
+          </div>
+
+          <div className="w-full overflow-x-auto pb-4 no-scrollbar">
+            <div className="min-w-[768px] max-w-4xl mx-auto border border-slate-200/80 rounded-3xl overflow-hidden shadow-sm bg-white">
+              <table className="w-full text-left border-collapse">
+                <thead>
+                  <tr className="bg-slate-900 text-white text-[10px] sm:text-xs font-black uppercase tracking-wider">
+                    <th className="p-4 sm:p-5 font-bold">Features</th>
+                    <th className="p-4 sm:p-5 text-center bg-indigo-600 text-white font-black border-x border-slate-800">Instant Store</th>
+                    <th className="p-4 sm:p-5 text-center font-bold">Dukaan</th>
+                    <th className="p-4 sm:p-5 text-center font-bold">WooCommerce</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-100 text-[11px] sm:text-xs font-bold text-slate-650">
+                  {/* Setup Time */}
+                  <tr className="hover:bg-slate-50/30 transition-colors">
+                    <td className="p-4 sm:p-5 text-slate-850 font-extrabold">Setup Time</td>
+                    <td className="p-4 sm:p-5 text-center font-black text-indigo-700 bg-indigo-55/40 border-x border-slate-150">1 Minute</td>
+                    <td className="p-4 sm:p-5 text-center">10 mins</td>
+                    <td className="p-4 sm:p-5 text-center">1-2 Days</td>
+                  </tr>
+                  {/* Monthly Cost */}
+                  <tr className="hover:bg-slate-50/30 transition-colors bg-emerald-500/5">
+                    <td className="p-4 sm:p-5 text-slate-850 font-extrabold">Monthly Cost</td>
+                    <td className="p-4 sm:p-5 text-center font-black text-emerald-700 bg-emerald-500/10 border-x border-slate-150">₹499</td>
+                    <td className="p-4 sm:p-5 text-center text-slate-700">₹999+</td>
+                    <td className="p-4 sm:p-5 text-center text-slate-700">₹1,200+</td>
+                  </tr>
+                  {/* Transaction Fees */}
+                  <tr className="hover:bg-slate-50/30 transition-colors">
+                    <td className="p-4 sm:p-5 text-slate-850 font-extrabold">Transaction Fees</td>
+                    <td className="p-4 sm:p-5 text-center font-black text-indigo-700 bg-indigo-55/40 border-x border-slate-150">0%</td>
+                    <td className="p-4 sm:p-5 text-center">2–3%</td>
+                    <td className="p-4 sm:p-5 text-center">1–2%</td>
+                  </tr>
+                  {/* No-Code Platform */}
+                  <tr className="hover:bg-slate-50/30 transition-colors">
+                    <td className="p-4 sm:p-5 text-slate-850 font-extrabold">No-Code Platform</td>
+                    <td className="p-4 sm:p-5 text-center font-black text-emerald-650 bg-indigo-55/40 border-x border-slate-150">Yes</td>
+                    <td className="p-4 sm:p-5 text-center">Yes</td>
+                    <td className="p-4 sm:p-5 text-center text-red-500">No</td>
+                  </tr>
+                  {/* Plugins Required */}
+                  <tr className="hover:bg-slate-50/30 transition-colors">
+                    <td className="p-4 sm:p-5 text-slate-850 font-extrabold">Plugins Required</td>
+                    <td className="p-4 sm:p-5 text-center font-black text-indigo-700 bg-indigo-55/40 border-x border-slate-150">No</td>
+                    <td className="p-4 sm:p-5 text-center">No</td>
+                    <td className="p-4 sm:p-5 text-center text-red-500">Yes</td>
+                  </tr>
+                  {/* Add-On */}
+                  <tr className="hover:bg-slate-50/30 transition-colors">
+                    <td className="p-4 sm:p-5 text-slate-850 font-extrabold">Add-On</td>
+                    <td className="p-4 sm:p-5 text-center font-black text-indigo-700 bg-indigo-55/40 border-x border-slate-150">Free</td>
+                    <td className="p-4 sm:p-5 text-center">₹5,759/year</td>
+                    <td className="p-4 sm:p-5 text-center">₹9,960/year</td>
+                  </tr>
+                  {/* Support */}
+                  <tr className="hover:bg-slate-50/30 transition-colors">
+                    <td className="p-4 sm:p-5 text-slate-850 font-extrabold">Support</td>
+                    <td className="p-4 sm:p-5 text-center font-black text-indigo-700 bg-indigo-55/40 border-x border-slate-150">100% Human Support</td>
+                    <td className="p-4 sm:p-5 text-center">Email Only</td>
+                    <td className="p-4 sm:p-5 text-center">Limited</td>
+                  </tr>
+                  {/* Templates */}
+                  <tr className="hover:bg-slate-50/30 transition-colors">
+                    <td className="p-4 sm:p-5 text-slate-850 font-extrabold">Templates</td>
+                    <td className="p-4 sm:p-5 text-center font-black text-indigo-700 bg-indigo-55/40 border-x border-slate-150">10+ Premium</td>
+                    <td className="p-4 sm:p-5 text-center">5+</td>
+                    <td className="p-4 sm:p-5 text-center">Free & Paid</td>
+                  </tr>
+                  {/* Automation */}
+                  <tr className="hover:bg-slate-50/30 transition-colors">
+                    <td className="p-4 sm:p-5 text-slate-850 font-extrabold">Automation</td>
+                    <td className="p-4 sm:p-5 text-center font-black text-indigo-700 bg-indigo-55/40 border-x border-slate-150">Built-in</td>
+                    <td className="p-4 sm:p-5 text-center">Limited</td>
+                    <td className="p-4 sm:p-5 text-center">Add-on</td>
+                  </tr>
+                  {/* Overall Rating */}
+                  <tr className="hover:bg-slate-50/30 transition-colors">
+                    <td className="p-4 sm:p-5 text-slate-850 font-extrabold">Overall Rating</td>
+                    <td className="p-4 sm:p-5 text-center font-black text-indigo-700 bg-indigo-55/40 border-x border-slate-150 text-amber-500">★ 4.9</td>
+                    <td className="p-4 sm:p-5 text-center text-amber-500">★ 4.2</td>
+                    <td className="p-4 sm:p-5 text-center text-amber-500">★ 4.0</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
           </div>
         </div>
       </section>
