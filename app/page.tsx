@@ -5,8 +5,7 @@ import {
   MessageSquare, CreditCard, Palette, ShoppingBag, ArrowRight,
   Check, Globe, TrendingUp, Sparkles, Layout, ShieldCheck, HelpCircle
 } from 'lucide-react';
-import { Navbar, DashboardPreview, FaqSection, InteractiveStorePreview } from './components/landing-components';
-import { getPartnerLogos } from '@/lib/admin-operations';
+import { Navbar, DashboardPreview, FaqSection, InteractiveStorePreview, PartnerMarquee } from './components/landing-components';
 
 export const dynamic = 'force-dynamic';
 export const revalidate = 0;
@@ -62,7 +61,6 @@ const faqs = [
 ];
 
 export default async function LandingPage() {
-  const logos = await getPartnerLogos();
   const softwareSchema = {
     '@context': 'https://schema.org',
     '@type': 'SoftwareApplication',
@@ -163,31 +161,7 @@ export default async function LandingPage() {
         <div className="w-full text-center space-y-4">
           <p className="text-[10px] font-bold uppercase tracking-widest text-slate-400">Trusted by top local stores</p>
           
-          <div className="relative w-full overflow-hidden flex select-none">
-            {logos.length === 0 ? (
-              <div className="marquee-container py-2">
-                {[
-                  'Mahi Collection', 'GlowWear', 'Assam Crafts',
-                  'Mahi Collection', 'GlowWear', 'Assam Crafts',
-                  'Mahi Collection', 'GlowWear', 'Assam Crafts',
-                  'Mahi Collection', 'GlowWear', 'Assam Crafts',
-                  'Mahi Collection', 'GlowWear', 'Assam Crafts'
-                ].map((logo, i) => (
-                  <span key={i} className="text-xs font-black text-slate-400 font-mono tracking-widest uppercase shrink-0 px-4">
-                    {logo}
-                  </span>
-                ))}
-              </div>
-            ) : (
-              <div className="marquee-container py-2">
-                {(logos.length > 0 ? Array.from({ length: Math.ceil(15 / logos.length) }).flatMap(() => logos) : []).map((logo, i) => (
-                  <div key={i} className="h-6 sm:h-8 flex items-center justify-center opacity-65 hover:opacity-100 transition-opacity duration-300 shrink-0 px-4">
-                    <img src={logo.logoUrl} alt={logo.name} className="h-full object-contain max-w-[110px]" />
-                  </div>
-                ))}
-              </div>
-            )}
-          </div>
+          <PartnerMarquee />
         </div>
       </section>
 

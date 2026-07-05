@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { Menu, X, ChevronDown, Check, ArrowRight, ShieldCheck, ShoppingCart, MessageSquare, CreditCard, Sparkles, Layout, Globe, TrendingUp, ExternalLink } from 'lucide-react';
+import { getPartnerLogos, PartnerLogoData } from '@/lib/admin-operations';
 
 // ── NAVBAR CLIENT COMPONENT ──
 export function Navbar() {
@@ -178,6 +179,51 @@ export function FaqSection({ faqs }: { faqs: FAQItem[] }) {
           )}
         </div>
       ))}
+    </div>
+  );
+}
+
+// ── PARTNER BRAND LOGOS SCROLLING MARQUEE CLIENT COMPONENT ──
+export function PartnerMarquee() {
+  const [logos, setLogos] = useState<PartnerLogoData[]>([]);
+
+  useEffect(() => {
+    const fetchLogos = async () => {
+      try {
+        const data = await getPartnerLogos();
+        setLogos(data);
+      } catch (err) {
+        console.error('Failed to fetch logos:', err);
+      }
+    };
+    fetchLogos();
+  }, []);
+
+  return (
+    <div className="relative w-full overflow-hidden flex select-none">
+      {logos.length === 0 ? (
+        <div className="marquee-container py-2">
+          {[
+            'Mahi Collection', 'GlowWear', 'Assam Crafts',
+            'Mahi Collection', 'GlowWear', 'Assam Crafts',
+            'Mahi Collection', 'GlowWear', 'Assam Crafts',
+            'Mahi Collection', 'GlowWear', 'Assam Crafts',
+            'Mahi Collection', 'GlowWear', 'Assam Crafts'
+          ].map((logo, i) => (
+            <span key={i} className="text-xs font-black text-slate-400 font-mono tracking-widest uppercase shrink-0 px-4">
+              {logo}
+            </span>
+          ))}
+        </div>
+      ) : (
+        <div className="marquee-container py-2">
+          {(logos.length > 0 ? Array.from({ length: Math.ceil(15 / logos.length) }).flatMap(() => logos) : []).map((logo, i) => (
+            <div key={i} className="h-6 sm:h-8 flex items-center justify-center opacity-65 hover:opacity-100 transition-opacity duration-300 shrink-0 px-4">
+              <img src={logo.logoUrl} alt={logo.name} className="h-full object-contain max-w-[110px]" />
+            </div>
+          ))}
+        </div>
+      )}
     </div>
   );
 }
