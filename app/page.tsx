@@ -165,16 +165,24 @@ export default async function LandingPage() {
           
           <div className="relative w-full overflow-hidden flex select-none">
             {logos.length === 0 ? (
-              <div className="flex flex-wrap items-center justify-center gap-8 md:gap-16 opacity-60 w-full px-4">
-                {['Mahi Collection', 'GlowWear', 'Assam Crafts'].map((logo, i) => (
-                  <span key={i} className="text-xs font-black text-slate-500 font-mono tracking-widest uppercase">{logo}</span>
+              <div className="marquee-container py-2">
+                {[
+                  'Mahi Collection', 'GlowWear', 'Assam Crafts',
+                  'Mahi Collection', 'GlowWear', 'Assam Crafts',
+                  'Mahi Collection', 'GlowWear', 'Assam Crafts',
+                  'Mahi Collection', 'GlowWear', 'Assam Crafts',
+                  'Mahi Collection', 'GlowWear', 'Assam Crafts'
+                ].map((logo, i) => (
+                  <span key={i} className="text-xs font-black text-slate-400 font-mono tracking-widest uppercase shrink-0 px-4">
+                    {logo}
+                  </span>
                 ))}
               </div>
             ) : (
               <div className="marquee-container py-2">
-                {[...logos, ...logos, ...logos].map((logo, i) => (
-                  <div key={i} className="h-6 sm:h-8 flex items-center justify-center opacity-60 hover:opacity-100 transition-opacity duration-300 shrink-0">
-                    <img src={logo.logoUrl} alt={logo.name} className="h-full object-contain max-w-[120px]" />
+                {(logos.length > 0 ? Array.from({ length: Math.ceil(15 / logos.length) }).flatMap(() => logos) : []).map((logo, i) => (
+                  <div key={i} className="h-6 sm:h-8 flex items-center justify-center opacity-65 hover:opacity-100 transition-opacity duration-300 shrink-0 px-4">
+                    <img src={logo.logoUrl} alt={logo.name} className="h-full object-contain max-w-[110px]" />
                   </div>
                 ))}
               </div>

@@ -81,7 +81,7 @@ export function Navbar() {
 export function DashboardPreview() {
   return (
     <div className="lg:col-span-8 w-full">
-      <div className="relative bg-white rounded-2xl border border-slate-200 shadow-xl overflow-hidden flex flex-col aspect-[16/10] min-h-[400px] sm:min-h-[500px]">
+      <div className="relative bg-white rounded-2xl border border-slate-200 shadow-xl overflow-hidden flex flex-col h-[350px] sm:h-[500px] sm:aspect-[16/10]">
         {/* Mock OS Bar */}
         <div className="h-8 bg-slate-50 border-b border-slate-100 flex items-center px-4 gap-2 shrink-0">
           <div className="w-2.5 h-2.5 rounded-full bg-red-400" />
@@ -107,7 +107,7 @@ export function DashboardPreview() {
 export function InteractiveStorePreview() {
   return (
     <div className="space-y-6">
-      <div className="w-full bg-slate-50 border border-slate-200 rounded-2xl shadow-xl overflow-hidden flex flex-col aspect-[16/11] min-h-[450px] sm:min-h-[580px]">
+      <div className="w-full bg-slate-50 border border-slate-200 rounded-2xl shadow-xl overflow-hidden flex flex-col h-[480px] sm:h-[580px] sm:aspect-[16/11]">
         {/* Mock Browser Header */}
         <div className="bg-white border-b border-slate-200/60 px-4 py-3 flex items-center gap-2 shrink-0">
           <div className="w-3 h-3 rounded-full bg-red-400" />
