@@ -116,8 +116,9 @@ export default function AdminDashboard() {
       setPartnerLogos(prev => [...prev, newLogo]);
       setBrandName('');
       toast.success('Logo added successfully!');
-    } catch (err) {
-      toast.error('Failed to add logo');
+    } catch (err: any) {
+      console.error("Add Logo Failed:", err);
+      toast.error(`Failed to add logo: ${err.message || err}`);
     }
     setUploadingLogo(false);
   };
@@ -128,8 +129,9 @@ export default function AdminDashboard() {
       await deletePartnerLogo(id);
       setPartnerLogos(prev => prev.filter(l => l.id !== id));
       toast.success('Logo deleted');
-    } catch (err) {
-      toast.error('Failed to delete logo');
+    } catch (err: any) {
+      console.error("Delete Logo Failed:", err);
+      toast.error(`Failed to delete logo: ${err.message || err}`);
     }
   };
 
@@ -177,8 +179,9 @@ export default function AdminDashboard() {
       await updatePlatformSettings({ dashboardPreview: url });
       setPlatformSettings((prev: any) => ({ ...prev, dashboardPreview: url }));
       toast.success('Preview image updated!');
-    } catch (err) {
-      toast.error('Failed to upload image');
+    } catch (err: any) {
+      console.error("Upload Preview Failed:", err);
+      toast.error(`Failed to upload image: ${err.message || err}`);
     }
     setUploading(false);
   };
