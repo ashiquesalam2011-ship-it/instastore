@@ -179,18 +179,17 @@ export default async function LandingPage() {
 
               <div className="mt-8 flex items-center gap-3">
                 <div className="flex -space-x-2">
-                  {[1, 2, 3, 4].map((i) => (
-                    <div key={i} className="w-8 h-8 rounded-full border-2 border-[var(--bg-primary)] bg-[var(--bg-surface)] overflow-hidden">
-                      <Image 
-                        src={`/avatars/avatar-${i}.jpg`} 
-                        alt="User" 
-                        width={32} 
-                        height={32}
-                        className="w-full h-full object-cover"
-                        onError={(e) => {
-                          e.currentTarget.style.display = 'none';
-                        }}
-                      />
+                  {[
+                    { bg: 'bg-emerald-700', text: 'RS' },
+                    { bg: 'bg-[#1E1B4B]', text: 'PG' },
+                    { bg: 'bg-amber-700', text: 'MK' },
+                    { bg: 'bg-slate-800', text: 'AS' },
+                  ].map((avatar, i) => (
+                    <div 
+                      key={i} 
+                      className={`w-8 h-8 rounded-full border-2 border-[var(--bg-primary)] ${avatar.bg} flex items-center justify-center text-[10px] font-bold text-white shadow-sm`}
+                    >
+                      {avatar.text}
                     </div>
                   ))}
                 </div>
