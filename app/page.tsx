@@ -164,8 +164,7 @@ export default async function LandingPage() {
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-5 gap-12 lg:gap-16 items-center">
             {/* Left column */}
             <div className="lg:col-span-3 flex flex-col items-start z-10">
-              <LiveTicker />
-              <h1 className="mt-6 text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold tracking-tighter leading-[0.95] text-balance font-['Syne']">
+              <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold tracking-tighter leading-[0.95] text-balance font-['Syne']">
                 Turn Social Traffic<br />
                 Into Instant<br />
                 <span className="text-[var(--accent-emerald)]">UPI Sales.</span>
@@ -176,27 +175,6 @@ export default async function LandingPage() {
               
               <div className="mt-8 w-full max-w-md">
                 <DomainClaimBar />
-              </div>
-
-              <div className="mt-8 flex items-center gap-3">
-                <div className="flex -space-x-2">
-                  {[
-                    { bg: 'bg-emerald-700', text: 'RS' },
-                    { bg: 'bg-[#1E1B4B]', text: 'PG' },
-                    { bg: 'bg-amber-700', text: 'MK' },
-                    { bg: 'bg-slate-800', text: 'AS' },
-                  ].map((avatar, i) => (
-                    <div 
-                      key={i} 
-                      className={`w-8 h-8 rounded-full border-2 border-[var(--bg-primary)] ${avatar.bg} flex items-center justify-center text-[10px] font-bold text-white shadow-sm`}
-                    >
-                      {avatar.text}
-                    </div>
-                  ))}
-                </div>
-                <p className="text-sm font-medium text-[var(--fg-secondary)]">
-                  Join 2,400+ merchants already selling
-                </p>
               </div>
             </div>
 

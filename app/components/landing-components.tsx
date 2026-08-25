@@ -140,7 +140,7 @@ export function DomainClaimBar() {
           type="text" 
           value={domain}
           onChange={(e) => setDomain(e.target.value)}
-          placeholder="yourname" 
+          placeholder="your-brand-name" 
           className="w-full pl-4 pr-32 py-3.5 rounded-lg border focus:outline-none focus:ring-2 min-h-[44px] text-base font-semibold transition-shadow"
           style={{ 
             backgroundColor: '#FDFBF7', 
