@@ -4,29 +4,21 @@ import { doc, getDoc } from 'firebase/firestore';
 import StorefrontClient from './StorefrontClient';
 import { notFound } from 'next/navigation';
 
-export async function generateMetadata({ params }: { params: Promise<{ slug: string }> | { slug: string } }) {
-  const resolvedParams = await Promise.resolve(params);
-  const slug = resolvedParams.slug;
-  const store = await getStoreBySlug(slug);
-  
-  if (!store) return { title: 'Store Not Found' };
-  
-  return {
-    title: store.name,
-    description: store.description || store.tagline || `${store.name} online shop`,
-    openGraph: {
-      title: store.name,
-      description: store.description || store.tagline,
-      images: store.banner || store.logo ? [store.banner || store.logo] : [],
-    }
-  };
-}
+export const dynamic = 'force-dynamic';
+export const revalidate = 0;
 
 export default async function StorefrontPage({ params }: { params: Promise<{ slug: string }> | { slug: string } }) {
   const resolvedParams = await Promise.resolve(params);
-  const slug = resolvedParams.slug;
+  const rawSlug = resolvedParams?.slug || '';
+  const slug = decodeURIComponent(rawSlug).toLowerCase().trim();
   
-  const store = await getStoreBySlug(slug);
+  if (!slug) return notFound();
+  
+  let store = await getStoreBySlug(slug);
+  if (!store && rawSlug !== slug) {
+    store = await getStoreBySlug(rawSlug);
+  }
+  
   if (!store) return notFound();
   
   const products = await getProducts(store.id);
