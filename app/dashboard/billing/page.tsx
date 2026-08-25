@@ -173,7 +173,7 @@ export default function BillingPage() {
           email: user.email || '',
         },
         theme: {
-          color: '#4f46e5',
+          color: '#1E1B4B',
         },
         handler: async (response: any) => {
           try {
@@ -211,10 +211,10 @@ export default function BillingPage() {
 
   const getPlanIcon = () => {
     switch (currentPlan) {
-      case 'pro': return <Crown size={24} className="text-amber-600" />;
-      case 'growth': return <TrendingUp size={24} className="text-emerald-600" />;
-      case 'basic': return <Zap size={24} className="text-slate-650" />;
-      default: return <Zap size={24} className="text-slate-400" />;
+      case 'pro': return <Crown size={24} className="text-[#D97706]" />;
+      case 'growth': return <TrendingUp size={24} className="text-[var(--accent-emerald)]" />;
+      case 'basic': return <Zap size={24} className="text-slate-600" />;
+      default: return <Zap size={24} className="text-[var(--fg-muted)]" />;
     }
   };
 
@@ -238,10 +238,10 @@ export default function BillingPage() {
 
   const getPlanColor = () => {
     switch (currentPlan) {
-      case 'pro': return 'bg-gradient-to-br from-amber-50 to-yellow-50 border border-amber-100 shadow-sm';
-      case 'growth': return 'bg-gradient-to-br from-emerald-50 to-teal-50 border border-emerald-100 shadow-sm';
-      case 'basic': return 'bg-gradient-to-br from-slate-50 to-zinc-100 border border-slate-200 shadow-sm';
-      default: return 'bg-slate-50 border border-slate-100';
+      case 'pro': return 'bg-[var(--accent-amber-light)] border border-[#D97706]/20 shadow-sm';
+      case 'growth': return 'bg-[var(--accent-emerald-light)] border border-[var(--accent-emerald)]/20 shadow-sm';
+      case 'basic': return 'bg-slate-50 border border-slate-200 shadow-sm';
+      default: return 'bg-[var(--bg-surface)] border border-[var(--border-color)]';
     }
   };
 
@@ -252,25 +252,25 @@ export default function BillingPage() {
       <div>
         <div className="flex flex-col gap-6 mb-10">
           <div>
-            <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-800 tracking-tight uppercase">Billing</h1>
-            <p className="text-slate-500 text-sm font-bold mt-1 uppercase tracking-widest">Subscription & Credits</p>
+            <h1 className="text-2xl sm:text-3xl font-extrabold text-[var(--fg-primary)] tracking-tight uppercase">Billing</h1>
+            <p className="text-[var(--fg-secondary)] text-sm font-bold mt-1 uppercase tracking-widest">Subscription & Credits</p>
           </div>
           
-          <div className="w-full flex flex-wrap items-center justify-center gap-1.5 bg-slate-100 p-1.5 rounded-xl border border-slate-200 shadow-sm">
+          <div className="w-full flex flex-wrap items-center justify-center gap-1.5 bg-[var(--bg-surface)] p-1.5 rounded-lg border border-[var(--border-color)] shadow-sm">
             {terms.map((term) => (
               <button
                 key={term.value}
                 onClick={() => setSelectedTerm(term)}
-                className={`px-4 py-2.5 rounded-lg text-xs font-bold transition-all flex items-center gap-2 flex-1 sm:flex-none min-w-[100px] justify-center cursor-pointer ${
+                className={`px-4 py-2.5 rounded-lg text-xs font-bold transition-all flex items-center gap-2 flex-1 sm:flex-none min-w-[100px] justify-center cursor-pointer min-h-[44px] ${
                   selectedTerm.value === term.value 
-                    ? 'bg-indigo-600 text-white shadow-sm' 
-                    : 'text-slate-500 hover:text-slate-800 hover:bg-white/50'
+                    ? 'bg-[var(--accent-indigo)] text-white shadow-sm' 
+                    : 'text-[var(--fg-muted)] hover:text-[var(--fg-primary)] hover:bg-white/50'
                 }`}
               >
                 <span>{term.label}</span>
                 {term.discount > 0 && (
                   <span className={`text-[8px] font-extrabold uppercase px-1.5 py-0.5 rounded ${
-                    selectedTerm.value === term.value ? 'bg-white/20 text-white' : 'bg-indigo-50 text-indigo-700'
+                    selectedTerm.value === term.value ? 'bg-white/20 text-white' : 'bg-[var(--accent-indigo-light)] text-[var(--accent-indigo)]'
                   }`}>
                     -{term.discount}%
                   </span>
@@ -281,29 +281,29 @@ export default function BillingPage() {
         </div>
 
         {/* Current Plan Card */}
-        <div className="glass-card !p-4 md:!p-6 mb-10 relative overflow-hidden group bg-white border border-slate-200">
-          <div className="absolute top-0 right-0 w-32 h-32 bg-indigo-500/5 blur-2xl -mr-16 -mt-16 group-hover:bg-indigo-500/10 transition-colors" />
+        <div className="card !p-4 md:!p-6 mb-10 relative overflow-hidden group bg-white border border-[var(--border-color)]">
+          <div className="absolute top-0 right-0 w-32 h-32 bg-[var(--accent-indigo)]/5 blur-2xl -mr-16 -mt-16 group-hover:bg-[var(--accent-indigo)]/10 transition-colors" />
           <div className="flex flex-col sm:flex-row items-center justify-between gap-6 relative z-10">
             <div className="flex flex-col sm:flex-row items-center gap-4 sm:gap-6 w-full sm:w-auto">
-              <div className={`w-14 h-14 sm:w-16 sm:h-16 rounded-2xl flex items-center justify-center shrink-0 ${getPlanColor()}`}>
+              <div className={`w-14 h-14 sm:w-16 sm:h-16 rounded-lg flex items-center justify-center shrink-0 ${getPlanColor()}`}>
                 {getPlanIcon()}
               </div>
               <div className="flex flex-col items-center sm:items-start text-center sm:text-left min-w-0 flex-1">
                 <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2 mb-1.5 w-full">
-                  <h3 className="text-lg md:text-xl font-extrabold text-slate-800 truncate uppercase tracking-tight">{getPlanName()}</h3>
+                  <h3 className="text-lg md:text-xl font-extrabold text-[var(--fg-primary)] truncate uppercase tracking-tight">{getPlanName()}</h3>
                   {currentPlan !== 'none' && (
-                    <span className="px-2.5 py-0.5 rounded-md bg-emerald-50 border border-emerald-100 text-[8px] text-emerald-700 font-extrabold uppercase tracking-wider shrink-0">
+                    <span className="px-2.5 py-0.5 rounded-md bg-[var(--accent-emerald-light)] border border-[var(--accent-emerald)]/30 text-[8px] text-[var(--accent-emerald)] font-extrabold uppercase tracking-wider shrink-0">
                       Active
                     </span>
                   )}
                 </div>
-                <p className="text-[10px] md:text-xs text-slate-500 font-bold leading-tight">{getPlanDesc()}</p>
+                <p className="text-[10px] md:text-xs text-[var(--fg-secondary)] font-bold leading-tight">{getPlanDesc()}</p>
               </div>
             </div>
             {currentPlan === 'none' && (
-              <div className="px-4 py-2 rounded-xl bg-amber-50 border border-amber-100 flex items-center gap-2 shrink-0">
-                <div className="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse" />
-                <span className="text-[10px] text-amber-600 font-bold uppercase tracking-widest">Setup Required</span>
+              <div className="px-4 py-2 rounded-lg bg-[var(--accent-amber-light)] border border-[#D97706]/20 flex items-center gap-2 shrink-0 min-h-[44px]">
+                <div className="w-1.5 h-1.5 rounded-full bg-[#D97706] animate-pulse" />
+                <span className="text-[10px] text-[#D97706] font-bold uppercase tracking-widest">Setup Required</span>
               </div>
             )}
           </div>
@@ -312,37 +312,37 @@ export default function BillingPage() {
         {/* Plans */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
           {/* Basic */}
-          <div className={`pricing-card group bg-white ${currentPlan === 'basic' ? 'border-indigo-650 ring-1 ring-indigo-150' : 'hover:border-slate-350 border-slate-200'}`}>
+          <div className={`pricing-card card bg-white ${currentPlan === 'basic' ? 'border-[var(--accent-indigo)] ring-1 ring-[var(--accent-indigo)]/20' : 'hover:border-[var(--accent-indigo)]/50 border-[var(--border-color)]'}`}>
             {currentPlan === 'basic' && (
               <div className="absolute -top-3 left-1/2 -translate-x-1/2 z-20">
-                <span className="px-4 py-1.5 rounded-full bg-slate-900 text-[8px] font-black text-white uppercase tracking-widest shadow-md">
+                <span className="px-4 py-1.5 rounded-full bg-[var(--fg-primary)] text-[8px] font-black text-white uppercase tracking-widest shadow-md">
                   Current
                 </span>
               </div>
             )}
             <div className="mb-8">
-              <div className="w-10 h-10 rounded-xl bg-slate-50 border border-slate-200 text-slate-500 flex items-center justify-center mb-4 group-hover:scale-105 transition-transform">
-                <Zap size={20} className="text-slate-650" />
+              <div className="w-10 h-10 rounded-lg bg-[var(--bg-surface)] border border-[var(--border-color)] text-[var(--fg-muted)] flex items-center justify-center mb-4 group-hover:scale-95 transition-transform">
+                <Zap size={20} className="text-[var(--fg-secondary)]" />
               </div>
-              <h3 className="text-2xl font-extrabold mb-1 tracking-tight uppercase text-slate-800">Basic</h3>
-              <p className="text-xs text-slate-400 font-bold">Perfect for starters</p>
+              <h3 className="text-2xl font-extrabold mb-1 tracking-tight uppercase text-[var(--fg-primary)]">Basic</h3>
+              <p className="text-xs text-[var(--fg-muted)] font-bold">Perfect for starters</p>
             </div>
             <div className="mb-8">
-              <div className="flex items-baseline gap-1 text-slate-800">
-                <span className="text-4xl font-extrabold">₹{calculatePrice('basic', selectedTerm)}</span>
-                <span className="text-slate-400 font-bold text-xs uppercase tracking-widest">/ {selectedTerm.label}</span>
+              <div className="flex items-baseline gap-1 text-[var(--fg-primary)]">
+                <span className="text-4xl font-extrabold font-mono-ui">₹{calculatePrice('basic', selectedTerm)}</span>
+                <span className="text-[var(--fg-muted)] font-bold text-xs uppercase tracking-widest">/ {selectedTerm.label}</span>
               </div>
               {selectedTerm.discount > 0 && (
-                <div className="mt-2 inline-flex items-center gap-2 px-2 py-1 rounded-md bg-indigo-50 border border-indigo-100">
-                  <TrendingUp size={12} className="text-indigo-600 animate-pulse" />
-                  <span className="text-[10px] text-indigo-700 font-extrabold uppercase tracking-tighter">Save {selectedTerm.discount}%</span>
+                <div className="mt-2 inline-flex items-center gap-2 px-2 py-1 rounded-md bg-[var(--accent-indigo-light)] border border-[var(--accent-indigo)]/20">
+                  <TrendingUp size={12} className="text-[var(--accent-indigo)] animate-pulse" />
+                  <span className="text-[10px] text-[var(--accent-indigo)] font-extrabold uppercase tracking-tighter">Save {selectedTerm.discount}%</span>
                 </div>
               )}
             </div>
             <ul className="space-y-4 mb-10">
               {basicFeatures.map((f, i) => (
-                <li key={i} className="flex items-center gap-3 text-xs text-slate-500 font-bold">
-                  <div className="w-5 h-5 rounded-full bg-slate-100 border border-slate-200 flex items-center justify-center shrink-0 text-slate-600">
+                <li key={i} className="flex items-center gap-3 text-xs text-[var(--fg-secondary)] font-bold">
+                  <div className="w-5 h-5 rounded-full bg-[var(--bg-surface)] border border-[var(--border-color)] flex items-center justify-center shrink-0 text-[var(--fg-secondary)]">
                     <Check size={10} />
                   </div>
                   {f}
@@ -350,49 +350,49 @@ export default function BillingPage() {
               ))}
             </ul>
             {currentPlan === 'basic' ? (
-              <div className="py-4 text-center text-xs font-black uppercase tracking-widest text-slate-400 border border-slate-200 rounded-2xl bg-slate-50">
+              <div className="py-4 text-center text-xs font-black uppercase tracking-widest text-[var(--fg-muted)] border border-[var(--border-color)] rounded-lg bg-[var(--bg-surface)]">
                 Current Plan
               </div>
             ) : (
-              <button id="upgrade-basic-btn" onClick={() => handleUpgradeClick('basic')} className="btn-secondary w-full !rounded-xl !py-3.5 font-bold uppercase tracking-wider text-xs cursor-pointer">
-                Upgrade Now <ArrowRight size={14} />
+              <button id="upgrade-basic-btn" onClick={() => handleUpgradeClick('basic')} className="btn-secondary w-full flex items-center justify-center font-bold uppercase tracking-wider text-xs cursor-pointer min-h-[44px]">
+                Upgrade Now <ArrowRight size={14} className="ml-1" />
               </button>
             )}
           </div>
 
           {/* Growth */}
-          <div className={`pricing-card group bg-white ${currentPlan === 'growth' ? 'border-indigo-650 ring-1 ring-indigo-150' : 'border-indigo-600/30'}`}>
-            <div className="absolute top-0 right-0 w-32 h-32 bg-indigo-500/5 blur-2xl -mr-16 -mt-16 rounded-full" />
+          <div className={`pricing-card card bg-white ${currentPlan === 'growth' ? 'border-[var(--accent-indigo)] ring-1 ring-[var(--accent-indigo)]/30' : 'border-[var(--accent-indigo)]/30'}`}>
+            <div className="absolute top-0 right-0 w-32 h-32 bg-[var(--accent-indigo)]/5 blur-2xl -mr-16 -mt-16 rounded-full" />
             {currentPlan === 'growth' && (
               <div className="absolute -top-3 left-1/2 -translate-x-1/2 z-20">
-                <span className="px-4 py-1.5 rounded-full bg-indigo-600 text-[8px] font-black text-white uppercase tracking-widest shadow-md">
+                <span className="px-4 py-1.5 rounded-full bg-[var(--accent-indigo)] text-[8px] font-black text-white uppercase tracking-widest shadow-md">
                   Current
                 </span>
               </div>
             )}
             <div className="mb-8 relative z-10">
-              <div className="w-10 h-10 rounded-xl bg-indigo-50 border border-indigo-100 flex items-center justify-center mb-4 group-hover:scale-105 transition-transform">
-                <TrendingUp size={20} className="text-indigo-600" />
+              <div className="w-10 h-10 rounded-lg bg-[var(--accent-indigo-light)] border border-[var(--accent-indigo)]/20 flex items-center justify-center mb-4 group-hover:scale-95 transition-transform">
+                <TrendingUp size={20} className="text-[var(--accent-indigo)]" />
               </div>
-              <h3 className="text-2xl font-extrabold mb-1 tracking-tight uppercase text-slate-800">Growth</h3>
-              <p className="text-xs text-slate-400 font-bold">For growing sellers</p>
+              <h3 className="text-2xl font-extrabold mb-1 tracking-tight uppercase text-[var(--fg-primary)]">Growth</h3>
+              <p className="text-xs text-[var(--fg-muted)] font-bold">For growing sellers</p>
             </div>
             <div className="mb-8 relative z-10">
-              <div className="flex items-baseline gap-1 text-indigo-600">
-                <span className="text-4xl font-extrabold">₹{calculatePrice('growth', selectedTerm)}</span>
-                <span className="text-slate-400 font-bold text-xs uppercase tracking-widest">/ {selectedTerm.label}</span>
+              <div className="flex items-baseline gap-1 text-[var(--accent-indigo)]">
+                <span className="text-4xl font-extrabold font-mono-ui">₹{calculatePrice('growth', selectedTerm)}</span>
+                <span className="text-[var(--fg-muted)] font-bold text-xs uppercase tracking-widest">/ {selectedTerm.label}</span>
               </div>
               {selectedTerm.discount > 0 && (
-                <div className="mt-2 inline-flex items-center gap-2 px-2 py-1 rounded-md bg-indigo-50 border border-indigo-100">
-                  <TrendingUp size={12} className="text-indigo-600" />
-                  <span className="text-[10px] text-indigo-700 font-extrabold uppercase tracking-tighter">Save {selectedTerm.discount}%</span>
+                <div className="mt-2 inline-flex items-center gap-2 px-2 py-1 rounded-md bg-[var(--accent-indigo-light)] border border-[var(--accent-indigo)]/20">
+                  <TrendingUp size={12} className="text-[var(--accent-indigo)]" />
+                  <span className="text-[10px] text-[var(--accent-indigo)] font-extrabold uppercase tracking-tighter">Save {selectedTerm.discount}%</span>
                 </div>
               )}
             </div>
             <ul className="space-y-4 mb-10 relative z-10">
               {growthFeatures.map((f, i) => (
-                <li key={i} className="flex items-center gap-3 text-xs text-slate-500 font-bold">
-                  <div className="w-5 h-5 rounded-full bg-indigo-50 border border-indigo-100 flex items-center justify-center shrink-0 text-indigo-600">
+                <li key={i} className="flex items-center gap-3 text-xs text-[var(--fg-secondary)] font-bold">
+                  <div className="w-5 h-5 rounded-full bg-[var(--accent-indigo-light)] border border-[var(--accent-indigo)]/20 flex items-center justify-center shrink-0 text-[var(--accent-indigo)]">
                     <Check size={10} />
                   </div>
                   {f}
@@ -400,49 +400,49 @@ export default function BillingPage() {
               ))}
             </ul>
             {currentPlan === 'growth' ? (
-              <div className="py-4 text-center text-xs font-black uppercase tracking-widest text-indigo-600 border border-indigo-100 rounded-2xl bg-indigo-50/50 relative z-10">
+              <div className="py-4 text-center text-xs font-black uppercase tracking-widest text-[var(--accent-indigo)] border border-[var(--accent-indigo)]/20 rounded-lg bg-[var(--accent-indigo-light)] relative z-10">
                 ✨ Current Plan
               </div>
             ) : (
-              <button id="upgrade-growth-btn" onClick={() => handleUpgradeClick('growth')} className="btn-primary w-full !rounded-xl !py-3.5 font-bold uppercase tracking-wider text-xs relative z-10 shadow-sm cursor-pointer">
-                Upgrade Now <ArrowRight size={14} />
+              <button id="upgrade-growth-btn" onClick={() => handleUpgradeClick('growth')} className="btn-primary w-full flex items-center justify-center font-bold uppercase tracking-wider text-xs relative z-10 shadow-sm cursor-pointer min-h-[44px]">
+                Upgrade Now <ArrowRight size={14} className="ml-1" />
               </button>
             )}
           </div>
 
           {/* Pro */}
-          <div className={`pricing-card group bg-white ${currentPlan === 'pro' ? 'border-amber-600 ring-1 ring-amber-150' : 'hover:border-slate-350 border-slate-200'}`}>
-            <div className="absolute top-0 right-0 w-32 h-32 bg-amber-500/5 blur-2xl -mr-16 -mt-16 rounded-full" />
+          <div className={`pricing-card popular card bg-white ${currentPlan === 'pro' ? 'border-[#D97706] ring-1 ring-[#D97706]/30' : 'hover:border-[var(--accent-indigo)]/50 border-[var(--border-color)]'}`}>
+            <div className="absolute top-0 right-0 w-32 h-32 bg-[#D97706]/5 blur-2xl -mr-16 -mt-16 rounded-full" />
             {currentPlan === 'pro' && (
               <div className="absolute -top-3 left-1/2 -translate-x-1/2 z-20">
-                <span className="px-4 py-1.5 rounded-full bg-amber-500 text-[8px] font-black text-white uppercase tracking-widest shadow-md">
+                <span className="px-4 py-1.5 rounded-full bg-[#D97706] text-[8px] font-black text-white uppercase tracking-widest shadow-md">
                   Current
                 </span>
               </div>
             )}
             <div className="mb-8 relative z-10">
-              <div className="w-10 h-10 rounded-xl bg-amber-50 border border-amber-100 flex items-center justify-center mb-4 group-hover:scale-105 transition-transform">
-                <Crown size={20} className="text-amber-600" />
+              <div className="w-10 h-10 rounded-lg bg-[var(--accent-amber-light)] border border-[#D97706]/20 flex items-center justify-center mb-4 group-hover:scale-95 transition-transform">
+                <Crown size={20} className="text-[#D97706]" />
               </div>
-              <h3 className="text-2xl font-extrabold mb-1 tracking-tight uppercase text-slate-800">Pro</h3>
-              <p className="text-xs text-slate-400 font-bold">For serious brands</p>
+              <h3 className="text-2xl font-extrabold mb-1 tracking-tight uppercase text-[var(--fg-primary)]">Pro</h3>
+              <p className="text-xs text-[var(--fg-muted)] font-bold">For serious brands</p>
             </div>
             <div className="mb-8 relative z-10">
-              <div className="flex items-baseline gap-1 text-amber-650">
-                <span className="text-4xl font-extrabold">₹{calculatePrice('pro', selectedTerm)}</span>
-                <span className="text-slate-400 font-bold text-xs uppercase tracking-widest">/ {selectedTerm.label}</span>
+              <div className="flex items-baseline gap-1 text-[#D97706]">
+                <span className="text-4xl font-extrabold font-mono-ui">₹{calculatePrice('pro', selectedTerm)}</span>
+                <span className="text-[var(--fg-muted)] font-bold text-xs uppercase tracking-widest">/ {selectedTerm.label}</span>
               </div>
               {selectedTerm.discount > 0 && (
-                <div className="mt-2 inline-flex items-center gap-2 px-2 py-1 rounded-md bg-amber-50 border border-amber-100">
-                  <TrendingUp size={12} className="text-amber-600" />
-                  <span className="text-[10px] text-amber-700 font-extrabold uppercase tracking-tighter">Save {selectedTerm.discount}%</span>
+                <div className="mt-2 inline-flex items-center gap-2 px-2 py-1 rounded-md bg-[var(--accent-amber-light)] border border-[#D97706]/20">
+                  <TrendingUp size={12} className="text-[#D97706]" />
+                  <span className="text-[10px] text-[#D97706] font-extrabold uppercase tracking-tighter">Save {selectedTerm.discount}%</span>
                 </div>
               )}
             </div>
             <ul className="space-y-4 mb-10 relative z-10">
               {proFeatures.map((f, i) => (
-                <li key={i} className="flex items-center gap-3 text-xs text-slate-500 font-bold">
-                  <div className="w-5 h-5 rounded-full bg-amber-50 border border-amber-100 flex items-center justify-center shrink-0 text-amber-600">
+                <li key={i} className="flex items-center gap-3 text-xs text-[var(--fg-secondary)] font-bold">
+                  <div className="w-5 h-5 rounded-full bg-[var(--accent-amber-light)] border border-[#D97706]/20 flex items-center justify-center shrink-0 text-[#D97706]">
                     <Check size={10} />
                   </div>
                   {f}
@@ -450,12 +450,12 @@ export default function BillingPage() {
               ))}
             </ul>
             {currentPlan === 'pro' ? (
-              <div className="py-4 text-center text-xs font-black uppercase tracking-widest text-amber-600 border border-amber-200 rounded-2xl bg-amber-50 relative z-10">
+              <div className="py-4 text-center text-xs font-black uppercase tracking-widest text-[#D97706] border border-[#D97706]/20 rounded-lg bg-[var(--accent-amber-light)] relative z-10">
                 👑 Current Plan
               </div>
             ) : (
-              <button id="upgrade-pro-btn" onClick={() => handleUpgradeClick('pro')} className="btn-secondary w-full !rounded-xl !py-3.5 font-bold uppercase tracking-wider text-xs relative z-10 hover:bg-amber-50 hover:text-amber-700 hover:border-amber-200 cursor-pointer">
-                <Sparkles size={14} className="inline mr-1" /> Upgrade Now <ArrowRight size={14} className="inline" />
+              <button id="upgrade-pro-btn" onClick={() => handleUpgradeClick('pro')} className="btn-secondary w-full flex items-center justify-center font-bold uppercase tracking-wider text-xs relative z-10 hover:bg-[var(--accent-amber-light)] hover:text-[#D97706] hover:border-[#D97706]/20 cursor-pointer min-h-[44px]">
+                <Sparkles size={14} className="inline mr-1" /> Upgrade Now <ArrowRight size={14} className="inline ml-1" />
               </button>
             )}
           </div>
@@ -463,22 +463,22 @@ export default function BillingPage() {
 
         {/* Razorpay Confirm Modal */}
         {showConfirmModal && selectedPlan && (
-          <div className="fixed inset-0 z-[100] flex items-end sm:items-center justify-center p-0 sm:p-4 bg-slate-900/60 backdrop-blur-sm animate-in fade-in duration-300">
-            <div className="bg-white border-t sm:border border-slate-200 rounded-t-3xl sm:rounded-3xl w-full max-w-md max-h-[90vh] overflow-y-auto no-scrollbar animate-in slide-in-from-bottom duration-300 shadow-2xl relative">
-              <div className="absolute top-0 left-1/2 -translate-x-1/2 w-12 h-1 bg-slate-200 rounded-full mt-3 sm:hidden" />
+          <div className="fixed inset-0 z-[100] flex items-end sm:items-center justify-center p-0 sm:p-4 bg-[#0F172A]/60 backdrop-blur-sm animate-in fade-in duration-300">
+            <div className="bg-white border-t sm:border border-[var(--border-color)] rounded-t-lg sm:rounded-lg w-full max-w-md max-h-[90vh] overflow-y-auto no-scrollbar animate-in slide-in-from-bottom duration-300 shadow-xl relative">
+              <div className="absolute top-0 left-1/2 -translate-x-1/2 w-12 h-1 bg-[var(--border-color)] rounded-full mt-3 sm:hidden" />
               
               {/* Header */}
-              <div className="flex items-center justify-between p-6 sm:p-8 border-b border-slate-100 pt-10 sm:pt-8">
+              <div className="flex items-center justify-between p-6 sm:p-8 border-b border-[var(--border-color)] pt-10 sm:pt-8">
                 <div>
-                  <h3 className="text-xl font-extrabold tracking-tight flex items-center gap-3 text-slate-800">
-                    <CreditCard size={20} className="text-indigo-600" />
+                  <h3 className="text-xl font-extrabold tracking-tight flex items-center gap-3 text-[var(--fg-primary)]">
+                    <CreditCard size={20} className="text-[var(--accent-indigo)]" />
                     Checkout
                   </h3>
-                  <p className="text-[9px] text-slate-400 font-extrabold uppercase tracking-widest mt-1">Review your subscription</p>
+                  <p className="text-[9px] text-[var(--fg-muted)] font-extrabold uppercase tracking-widest mt-1">Review your subscription</p>
                 </div>
                 <button
                   onClick={() => { setShowConfirmModal(false); setIsProcessing(false); }}
-                  className="p-2 rounded-xl bg-slate-50 border border-slate-200 text-slate-400 hover:text-slate-650 cursor-pointer"
+                  className="p-2 rounded-lg bg-[var(--bg-surface)] border border-[var(--border-color)] text-[var(--fg-muted)] hover:text-[var(--fg-primary)] cursor-pointer min-h-[44px] min-w-[44px] flex items-center justify-center"
                 >
                   <X size={18} />
                 </button>
@@ -486,23 +486,23 @@ export default function BillingPage() {
 
               <div className="p-6 sm:p-8 space-y-6">
                 {/* Plan summary */}
-                <div className="bg-slate-50 border border-slate-150 rounded-2xl p-6 space-y-4">
+                <div className="bg-[var(--bg-surface)] border border-[var(--border-color)] rounded-lg p-6 space-y-4">
                   <div className="flex justify-between items-center text-xs">
-                    <span className="text-slate-450 font-bold uppercase tracking-wider">Plan</span>
-                    <span className="font-extrabold uppercase bg-white border border-slate-200 px-3 py-1 rounded-lg text-slate-800">{selectedPlan}</span>
+                    <span className="text-[var(--fg-secondary)] font-bold uppercase tracking-wider">Plan</span>
+                    <span className="font-extrabold uppercase bg-white border border-[var(--border-color)] px-3 py-1 rounded-lg text-[var(--fg-primary)]">{selectedPlan}</span>
                   </div>
                   <div className="flex justify-between items-center text-xs">
-                    <span className="text-slate-450 font-bold uppercase tracking-wider">Duration</span>
-                    <span className="text-slate-800 font-extrabold">{selectedTerm.label}</span>
+                    <span className="text-[var(--fg-secondary)] font-bold uppercase tracking-wider">Duration</span>
+                    <span className="text-[var(--fg-primary)] font-extrabold">{selectedTerm.label}</span>
                   </div>
                   
                   {appliedCoupon ? (
-                    <div className="flex justify-between items-center py-3 border-y border-slate-200">
-                      <div className="flex items-center gap-2 text-indigo-650">
+                    <div className="flex justify-between items-center py-3 border-y border-[var(--border-color)]">
+                      <div className="flex items-center gap-2 text-[var(--accent-indigo)]">
                         <Tag size={14} />
                         <span className="text-xs font-black uppercase tracking-widest">{appliedCoupon.code}</span>
                       </div>
-                      <span className="text-sm font-black text-indigo-600">
+                      <span className="text-sm font-black text-[var(--accent-indigo)] font-mono-ui">
                         -{appliedCoupon.discountType === 'percentage' ? `${appliedCoupon.discountValue}%` : `₹${appliedCoupon.discountValue}`}
                       </span>
                     </div>
@@ -513,22 +513,22 @@ export default function BillingPage() {
                         value={couponCode}
                         onChange={e => setCouponCode(e.target.value.toUpperCase())}
                         placeholder="COUPON CODE"
-                        className="flex-1 bg-white border border-slate-200 rounded-xl px-4 py-2.5 text-xs font-bold uppercase tracking-widest outline-none focus:border-indigo-600 transition-all placeholder:text-slate-300 text-slate-800"
+                        className="flex-1 bg-white border border-[var(--border-color)] rounded-lg px-4 py-2.5 text-xs font-bold uppercase tracking-widest outline-none focus:border-[var(--accent-indigo)] transition-all placeholder:text-[var(--fg-muted)] text-[var(--fg-primary)] min-h-[44px]"
                       />
                       <button
                         onClick={handleApplyCoupon}
                         disabled={isValidatingCoupon || !couponCode}
-                        className="px-6 py-2.5 bg-indigo-600 hover:bg-indigo-750 text-white rounded-xl text-[10px] font-bold uppercase tracking-widest disabled:opacity-35 transition-all cursor-pointer shadow-sm"
+                        className="px-6 py-2.5 bg-[var(--accent-indigo)] hover:bg-[#1E1B4B]/90 text-white rounded-lg text-[10px] font-bold uppercase tracking-widest disabled:opacity-35 transition-all cursor-pointer shadow-sm min-h-[44px]"
                       >
                         {isValidatingCoupon ? <Loader2 size={14} className="animate-spin" /> : 'Apply'}
                       </button>
                     </div>
                   )}
 
-                  <div className="pt-4 flex justify-between items-end border-t border-slate-150 mt-4">
+                  <div className="pt-4 flex justify-between items-end border-t border-[var(--border-color)] mt-4">
                     <div>
-                      <p className="text-[10px] text-slate-400 font-black uppercase tracking-[0.2em] mb-1">Total Payable</p>
-                      <span className="text-3xl font-extrabold tracking-tighter text-slate-800">₹{calculatePrice(selectedPlan, selectedTerm, appliedCoupon)}</span>
+                      <p className="text-[10px] text-[var(--fg-muted)] font-black uppercase tracking-[0.2em] mb-1">Total Payable</p>
+                      <span className="text-3xl font-extrabold tracking-tighter text-[var(--fg-primary)] font-mono-ui">₹{calculatePrice(selectedPlan, selectedTerm, appliedCoupon)}</span>
                     </div>
                   </div>
                   <div className="pt-2 flex items-center gap-3">
@@ -537,9 +537,9 @@ export default function BillingPage() {
                       id="autoRenew"
                       checked={autoRenew} 
                       onChange={(e) => setAutoRenew(e.target.checked)} 
-                      className="w-4 h-4 rounded border-slate-200 bg-white text-indigo-600 focus:ring-indigo-650 focus:ring-offset-0 cursor-pointer" 
+                      className="w-4 h-4 rounded border-[var(--border-color)] bg-white text-[var(--accent-indigo)] focus:ring-[var(--accent-indigo)] focus:ring-offset-0 cursor-pointer min-h-[44px]" 
                     />
-                    <label htmlFor="autoRenew" className="text-xs text-slate-500 font-bold cursor-pointer select-none">
+                    <label htmlFor="autoRenew" className="text-xs text-[var(--fg-secondary)] font-bold cursor-pointer select-none">
                       Enable Autopay (Recurring payment optional)
                     </label>
                   </div>
@@ -550,7 +550,7 @@ export default function BillingPage() {
                     id="pay-now-btn"
                     onClick={handleRazorpayPayment}
                     disabled={isProcessing}
-                    className="w-full bg-slate-900 hover:bg-slate-800 text-white disabled:bg-slate-100 disabled:text-slate-400 py-4.5 rounded-xl font-bold uppercase tracking-wider text-xs flex items-center justify-center gap-3 transition-all shadow-sm active:scale-[0.99] cursor-pointer border border-slate-900"
+                    className="w-full bg-[var(--fg-primary)] hover:bg-[#000000] text-white disabled:bg-[var(--bg-surface)] disabled:text-[var(--fg-muted)] py-3 rounded-lg font-bold uppercase tracking-wider text-xs flex items-center justify-center gap-3 transition-all shadow-sm active:scale-95 cursor-pointer border border-[var(--fg-primary)] min-h-[44px]"
                   >
                     {isProcessing ? (
                       <><Loader2 size={16} className="animate-spin" /> Connecting...</>
@@ -559,8 +559,8 @@ export default function BillingPage() {
                     )}
                   </button>
 
-                  <p className="text-[9px] text-center text-slate-450 font-bold uppercase tracking-widest flex items-center justify-center gap-1.5">
-                    <Shield size={11} className="text-slate-400" />
+                  <p className="text-[9px] text-center text-[var(--fg-muted)] font-bold uppercase tracking-widest flex items-center justify-center gap-1.5">
+                    <Shield size={11} className="text-[var(--fg-muted)]" />
                     Encrypted · SSL Secured Checkout
                   </p>
                 </div>

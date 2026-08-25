@@ -91,20 +91,20 @@ export default function StoreDesignPage() {
   if (loading) {
     return (
       <div className="flex flex-col items-center justify-center py-20 space-y-4">
-        <div className="w-10 h-10 border-2 border-slate-200 border-t-indigo-600 rounded-full animate-spin" />
+        <div className="w-10 h-10 border-2 border-[var(--border-color)] border-t-[var(--accent-indigo)] rounded-full animate-spin" />
       </div>
     );
   }
 
   if (!store) {
     return (
-      <div className="glass-card p-12 text-center max-w-lg mx-auto mt-20 bg-white">
-        <div className="w-16 h-16 rounded-2xl bg-slate-50 flex items-center justify-center mx-auto mb-6 border border-slate-200">
-          <Palette size={24} className="text-slate-400" />
+      <div className="card p-12 text-center max-w-lg mx-auto mt-20 bg-white">
+        <div className="w-16 h-16 rounded-lg bg-[var(--bg-surface)] flex items-center justify-center mx-auto mb-6 border border-[var(--border-color)]">
+          <Palette size={24} className="text-[var(--fg-muted)]" />
         </div>
-        <h2 className="text-xl font-bold text-slate-800 mb-2">Setup Your Store First</h2>
-        <p className="text-slate-500 text-sm mb-8">You need to create a store before customizing the design.</p>
-        <button onClick={() => window.location.href = '/dashboard/store'} className="btn-primary w-full cursor-pointer">Go to Store Setup</button>
+        <h2 className="text-xl font-bold text-[var(--fg-primary)] mb-2">Setup Your Store First</h2>
+        <p className="text-[var(--fg-secondary)] text-sm mb-8">You need to create a store before customizing the design.</p>
+        <button onClick={() => window.location.href = '/dashboard/store'} className="btn-primary w-full cursor-pointer min-h-[44px]">Go to Store Setup</button>
       </div>
     );
   }
@@ -114,10 +114,10 @@ export default function StoreDesignPage() {
       {/* ── Header ── */}
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 mb-10">
         <div>
-          <h1 className="text-3xl font-extrabold text-slate-800 tracking-tight uppercase">Store Design</h1>
-          <p className="text-sm font-bold text-slate-500 mt-1">Customize your store look and feel</p>
+          <h1 className="text-3xl font-extrabold text-[var(--fg-primary)] tracking-tight uppercase">Store Design</h1>
+          <p className="text-sm font-bold text-[var(--fg-secondary)] mt-1">Customize your store look and feel</p>
         </div>
-        <button onClick={handleSave} className="btn-primary flex items-center gap-2 w-full sm:w-auto cursor-pointer" disabled={saving}>
+        <button onClick={handleSave} className="btn-primary flex items-center justify-center gap-2 w-full sm:w-auto cursor-pointer min-h-[44px]" disabled={saving}>
           {saving ? <Loader2 size={18} className="animate-spin" /> : <Save size={18} />}
           <span className="font-bold">Save Design</span>
         </button>
@@ -127,39 +127,39 @@ export default function StoreDesignPage() {
         {/* ── Design Controls ── */}
         <div className="space-y-6">
           {/* Color Pickers */}
-          <div className="glass-card p-6 bg-white">
+          <div className="card p-6 bg-white border-[var(--border-color)]">
             <div className="flex items-center gap-3 mb-8">
-              <div className="w-10 h-10 rounded-xl bg-indigo-50 flex items-center justify-center border border-indigo-100">
-                <Palette size={18} className="text-indigo-600" />
+              <div className="w-10 h-10 rounded-lg bg-[var(--accent-indigo-light)] flex items-center justify-center border border-[var(--accent-indigo)]/20">
+                <Palette size={18} className="text-[var(--accent-indigo)]" />
               </div>
-              <h2 className="text-lg font-bold text-slate-800">Store Colors</h2>
+              <h2 className="text-lg font-bold text-[var(--fg-primary)]">Store Colors</h2>
             </div>
             <div className="space-y-4">
               {colorFields.map((field) => (
                 <div key={field.key} className="relative">
                   <div
-                    className={`flex items-center justify-between p-4 rounded-xl bg-slate-50/50 border transition-all cursor-pointer ${activeColorPicker === field.key ? 'border-indigo-650 bg-indigo-50/20' : 'border-slate-200 hover:border-slate-350'}`}
+                    className={`flex items-center justify-between p-4 rounded-lg bg-[var(--bg-surface)] border transition-all cursor-pointer min-h-[44px] ${activeColorPicker === field.key ? 'border-[var(--accent-indigo)] bg-[var(--accent-indigo-light)]' : 'border-[var(--border-color)] hover:border-[var(--accent-indigo)]/50'}`}
                     onClick={() => setActiveColorPicker(activeColorPicker === field.key ? null : field.key)}
                   >
                     <div className="flex items-center gap-3">
-                      <div className="text-slate-400" style={{ color: activeColorPicker === field.key ? '#4f46e5' : undefined }}>
+                      <div className="text-[var(--fg-muted)]" style={{ color: activeColorPicker === field.key ? 'var(--accent-indigo)' : undefined }}>
                         {field.icon}
                       </div>
                       <div>
-                        <p className="text-sm font-bold text-slate-800">{field.label}</p>
-                        <p className="text-[10px] font-bold text-slate-400">{field.desc}</p>
+                        <p className="text-sm font-bold text-[var(--fg-primary)]">{field.label}</p>
+                        <p className="text-[10px] font-bold text-[var(--fg-secondary)]">{field.desc}</p>
                       </div>
                     </div>
                     <div className="flex items-center gap-3">
-                      <span className="text-[10px] font-bold text-slate-500 font-mono">{String(store[field.key]).toUpperCase()}</span>
+                      <span className="text-[10px] font-bold text-[var(--fg-muted)] font-mono-ui">{String(store[field.key]).toUpperCase()}</span>
                       <div
-                        className="w-8 h-8 rounded-lg border border-slate-200 shadow-sm"
+                        className="w-8 h-8 rounded-lg border border-[var(--border-color)] shadow-sm"
                         style={{ backgroundColor: String(store[field.key]) }}
                       />
                     </div>
                   </div>
                   {activeColorPicker === field.key && (
-                    <div className="mt-4 p-4 rounded-xl bg-slate-50 border border-slate-200 animate-in slide-in-from-top-2 duration-300">
+                    <div className="mt-4 p-4 rounded-lg bg-[var(--bg-surface)] border border-[var(--border-color)] animate-in slide-in-from-top-2 duration-300">
                       <HexColorPicker
                         color={String(store[field.key])}
                         onChange={(color) => handleColorChange(field.key, color)}
@@ -170,7 +170,7 @@ export default function StoreDesignPage() {
                           type="text"
                           value={String(store[field.key])}
                           onChange={(e) => handleColorChange(field.key, e.target.value)}
-                          className="input-field border-slate-200 !py-3 text-center font-mono font-bold text-sm uppercase tracking-widest"
+                          className="input-field !py-3 text-center font-mono-ui font-bold text-sm uppercase tracking-widest"
                           placeholder="#000000"
                         />
                       </div>
@@ -182,21 +182,21 @@ export default function StoreDesignPage() {
           </div>
 
           {/* Font Selection */}
-          <div className="glass-card p-6 bg-white">
+          <div className="card p-6 bg-white border-[var(--border-color)]">
              <div className="flex items-center gap-3 mb-8">
-              <div className="w-10 h-10 rounded-xl bg-amber-50 flex items-center justify-center border border-amber-100">
-                <Type size={18} className="text-amber-600" />
+              <div className="w-10 h-10 rounded-lg bg-[var(--accent-amber-light)] flex items-center justify-center border border-[#D97706]/20">
+                <Type size={18} className="text-[#D97706]" />
               </div>
-              <h2 className="text-lg font-bold text-slate-800">Typography</h2>
+              <h2 className="text-lg font-bold text-[var(--fg-primary)]">Typography</h2>
             </div>
             <div>
-              <label className="block text-xs font-bold text-indigo-600 mb-3 uppercase tracking-widest">Select Font</label>
+              <label className="block text-xs font-bold text-[var(--accent-indigo)] mb-3 uppercase tracking-widest">Select Font</label>
               <div className="grid grid-cols-2 gap-3">
                 {fonts.map(font => (
                   <button
                     key={font.value}
                     onClick={() => setStore(prev => prev ? { ...prev, fontFamily: font.value } as StoreData : null)}
-                    className={`p-4 rounded-xl border text-sm font-black transition-all text-left flex flex-col gap-1 cursor-pointer ${store.fontFamily === font.value ? 'bg-indigo-50 border-indigo-600 text-indigo-700' : 'bg-slate-50 border-slate-200 text-slate-500 hover:border-slate-350'}`}
+                    className={`p-4 rounded-lg border text-sm font-black transition-all text-left flex flex-col gap-1 cursor-pointer min-h-[44px] ${store.fontFamily === font.value ? 'bg-[var(--accent-indigo-light)] border-[var(--accent-indigo)] text-[var(--accent-indigo)]' : 'bg-[var(--bg-surface)] border-[var(--border-color)] text-[var(--fg-secondary)] hover:border-[var(--accent-indigo)]/50'}`}
                     style={{ fontFamily: font.value }}
                   >
                     <span className="text-xs opacity-50 uppercase tracking-tighter">{font.name.split(' (')[0]}</span>
@@ -208,31 +208,31 @@ export default function StoreDesignPage() {
           </div>
 
           {/* Toggle Options */}
-          <div className="glass-card p-6 bg-white">
+          <div className="card p-6 bg-white border-[var(--border-color)]">
             <div className="flex items-center gap-3 mb-8">
-              <div className="w-10 h-10 rounded-xl bg-emerald-50 flex items-center justify-center border border-emerald-100">
-                <Layout size={18} className="text-emerald-600" />
+              <div className="w-10 h-10 rounded-lg bg-[var(--accent-emerald-light)] flex items-center justify-center border border-[var(--accent-emerald)]/20">
+                <Layout size={18} className="text-[var(--accent-emerald)]" />
               </div>
-              <h2 className="text-lg font-bold text-slate-800">Other Settings</h2>
+              <h2 className="text-lg font-bold text-[var(--fg-primary)]">Other Settings</h2>
             </div>
             <div className="space-y-4">
               {[
                 { label: 'Show Banner', desc: 'Display your store banner image', key: 'showBanner', icon: <ImageIcon size={16} /> },
                 { label: 'WhatsApp Button', desc: 'Show WhatsApp floating button', key: 'showWhatsappButton', icon: <MessageCircle size={16} /> }
               ].map((opt) => (
-                <div key={opt.key} className="flex items-center justify-between p-4 rounded-xl bg-slate-50/50 border border-slate-200">
+                <div key={opt.key} className="flex items-center justify-between p-4 rounded-lg bg-[var(--bg-surface)] border border-[var(--border-color)] min-h-[44px]">
                   <div className="flex items-center gap-3">
-                    <div className="text-slate-400">{opt.icon}</div>
+                    <div className="text-[var(--fg-muted)]">{opt.icon}</div>
                     <div>
-                      <p className="text-sm font-bold text-slate-800">{opt.label}</p>
-                      <p className="text-[10px] font-bold text-slate-400">{opt.desc}</p>
+                      <p className="text-sm font-bold text-[var(--fg-primary)]">{opt.label}</p>
+                      <p className="text-[10px] font-bold text-[var(--fg-secondary)]">{opt.desc}</p>
                     </div>
                   </div>
                   <div
                     onClick={() => setStore(prev => prev ? { ...prev, [opt.key]: !prev[opt.key as keyof StoreData] } as StoreData : null)}
-                    className={`w-10 h-5 rounded-full p-0.5 cursor-pointer transition-all duration-300 ${store[opt.key as keyof StoreData] ? 'bg-indigo-600' : 'bg-slate-250'}`}
+                    className={`w-11 h-6 rounded-full p-0.5 cursor-pointer transition-all duration-300 flex items-center min-h-[44px] ${store[opt.key as keyof StoreData] ? 'bg-[var(--accent-indigo)]' : 'bg-[var(--border-color)]'}`}
                   >
-                    <div className={`w-4 h-4 rounded-full bg-white transition-all duration-300 ${store[opt.key as keyof StoreData] ? 'translate-x-5' : 'translate-x-0'}`} />
+                    <div className={`w-5 h-5 rounded-full bg-white transition-all duration-300 ${store[opt.key as keyof StoreData] ? 'translate-x-5' : 'translate-x-0'}`} />
                   </div>
                 </div>
               ))}
@@ -242,16 +242,16 @@ export default function StoreDesignPage() {
 
         {/* ── Live Preview ── */}
         <div className="sticky top-12">
-          <div className="glass-card !p-0 overflow-hidden border-slate-200 shadow-xl bg-white">
-            <div className="p-4 border-b border-slate-100 flex items-center justify-between bg-slate-50/50">
+          <div className="card !p-0 overflow-hidden border-[var(--border-color)] shadow-xl bg-white">
+            <div className="p-4 border-b border-[var(--border-color)] flex items-center justify-between bg-[var(--bg-surface)]">
               <div className="flex items-center gap-2">
-                <Eye size={16} className="text-indigo-600" />
-                <span className="text-xs font-black uppercase tracking-widest text-slate-800">Live Preview</span>
+                <Eye size={16} className="text-[var(--accent-indigo)]" />
+                <span className="text-xs font-black uppercase tracking-widest text-[var(--fg-primary)]">Live Preview</span>
               </div>
               <div className="flex gap-1.5">
-                <div className="w-2.5 h-2.5 rounded-full bg-slate-200" />
-                <div className="w-2.5 h-2.5 rounded-full bg-slate-200" />
-                <div className="w-2.5 h-2.5 rounded-full bg-slate-200" />
+                <div className="w-2.5 h-2.5 rounded-full bg-slate-300" />
+                <div className="w-2.5 h-2.5 rounded-full bg-slate-300" />
+                <div className="w-2.5 h-2.5 rounded-full bg-slate-300" />
               </div>
             </div>
 
@@ -266,22 +266,22 @@ export default function StoreDesignPage() {
               {/* Preview Content */}
               <div className="relative">
                  {/* Navigation Preview */}
-                 <div className="sticky top-0 z-10 px-4 py-4 flex items-center justify-between bg-white/90 border-b border-slate-150">
+                 <div className="sticky top-0 z-10 px-4 py-4 flex items-center justify-between bg-white/90 border-b border-black/5">
                     <div className="flex items-center gap-2">
-                       <div className="w-8 h-8 rounded-lg bg-slate-100 flex items-center justify-center">
+                       <div className="w-8 h-8 rounded-lg bg-black/5 flex items-center justify-center">
                           {store.logo ? <img src={store.logo} className="w-full h-full rounded-lg object-cover" /> : <ShoppingBag size={14} />}
                        </div>
-                       <span className="text-[10px] font-black tracking-tighter truncate max-w-[80px] text-slate-800">{store.name || 'Store'}</span>
+                       <span className="text-[10px] font-black tracking-tighter truncate max-w-[80px] text-inherit">{store.name || 'Store'}</span>
                     </div>
                     <div className="flex gap-2">
-                       <div className="w-7 h-7 rounded-lg bg-slate-50 border border-slate-200 flex items-center justify-center text-slate-500"><Share2 size={12} /></div>
-                       <div className="w-7 h-7 rounded-lg bg-slate-50 border border-slate-200 flex items-center justify-center text-slate-500"><ShoppingBag size={12} /></div>
+                       <div className="w-7 h-7 rounded-lg bg-black/5 border border-black/10 flex items-center justify-center text-inherit"><Share2 size={12} /></div>
+                       <div className="w-7 h-7 rounded-lg bg-black/5 border border-black/10 flex items-center justify-center text-inherit"><ShoppingBag size={12} /></div>
                     </div>
                  </div>
 
                  <div className="p-5">
                     {/* Hero Preview */}
-                    <div className="relative h-48 rounded-[1.5rem] overflow-hidden mb-12 flex items-center justify-center text-center px-4">
+                    <div className="relative h-48 rounded-lg overflow-hidden mb-12 flex items-center justify-center text-center px-4">
                        <div className="absolute inset-0 opacity-40" style={{ 
                           background: `radial-gradient(circle at 20% 30%, ${store.primaryColor}40 0%, transparent 50%), radial-gradient(circle at 80% 70%, ${store.secondaryColor}40 0%, transparent 50%)` 
                        }} />
@@ -305,18 +305,18 @@ export default function StoreDesignPage() {
                        <div className="grid grid-cols-2 gap-6">
                           {[1, 2, 3, 4].map(i => (
                             <div key={i} className="group">
-                               <div className="aspect-[4/5] rounded-[1.5rem] bg-slate-50 border border-slate-200 mb-3 relative overflow-hidden">
+                               <div className="aspect-[4/5] rounded-lg bg-black/5 border border-black/10 mb-3 relative overflow-hidden">
                                   <div className="absolute inset-0 flex items-center justify-center">
                                      <ImageIcon size={24} className="opacity-10" />
                                   </div>
-                                  <div className="absolute inset-x-2 bottom-2 p-2 rounded-xl bg-white/80 border border-slate-100 opacity-0 group-hover:opacity-100 transition-all">
+                                  <div className="absolute inset-x-2 bottom-2 p-2 rounded-lg bg-white/80 border border-black/5 opacity-0 group-hover:opacity-100 transition-all">
                                      <div className="w-full h-4 rounded-lg flex items-center justify-center" style={{ backgroundColor: store.buttonColor }}>
                                         <ArrowRight size={10} style={{ color: getContrastColor(store.buttonColor || '#000000') }} />
                                      </div>
                                   </div>
                                </div>
                                <div className="px-1">
-                                  <div className="h-2 w-2/3 rounded-full bg-slate-200 mb-2" />
+                                  <div className="h-2 w-2/3 rounded-full bg-black/10 mb-2" />
                                   <div className="h-3 w-1/3 rounded-full" style={{ backgroundColor: store.primaryColor }} />
                                 </div>
                             </div>
@@ -325,12 +325,12 @@ export default function StoreDesignPage() {
                     </div>
 
                     {/* Footer Preview */}
-                    <div className="mt-16 pt-10 border-t border-slate-200 text-center">
+                    <div className="mt-16 pt-10 border-t border-black/10 text-center">
                        <div className="flex items-center justify-center gap-2 mb-6">
-                          <div className="w-6 h-6 rounded-lg bg-slate-100" />
-                          <span className="text-[8px] font-black tracking-tighter text-slate-800">INSTANT STORE</span>
+                          <div className="w-6 h-6 rounded-lg bg-black/5" />
+                          <span className="text-[8px] font-black tracking-tighter text-inherit">INSTANT STORE</span>
                        </div>
-                       <p className="text-[6px] font-black opacity-20 uppercase tracking-[0.3em] text-slate-800">All Rights Reserved © 2026</p>
+                       <p className="text-[6px] font-black opacity-20 uppercase tracking-[0.3em] text-inherit">All Rights Reserved © 2026</p>
                     </div>
                  </div>
               </div>

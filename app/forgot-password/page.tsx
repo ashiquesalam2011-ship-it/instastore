@@ -5,7 +5,6 @@ import { useState } from 'react';
 import { useAuth } from '@/lib/auth-context';
 import { Store, ArrowLeft, Mail, Loader2, CheckCircle } from 'lucide-react';
 import toast from 'react-hot-toast';
-import Image from 'next/image';
 
 export default function ForgotPasswordPage() {
   const [email, setEmail] = useState('');
@@ -24,72 +23,67 @@ export default function ForgotPasswordPage() {
       await resetPassword(email);
       setSent(true);
       toast.success('Reset email sent!');
-    } catch (err: unknown) {
-      const error = err as { message?: string };
-      toast.error(error.message || 'Failed to send reset email');
+    } catch (err: any) {
+      toast.error(err.message || 'Failed to send reset email');
     } finally {
       setLoading(false);
     }
   };
 
   return (
-    <div className="min-h-screen bg-slate-50/50 flex items-center justify-center p-4 relative">
-      {/* Background Effect */}
-      <div className="bg-mesh opacity-40" />
-
-      <div className="w-full max-w-md relative z-10">
+    <div className="min-h-screen flex items-center justify-center p-4 bg-[var(--bg-primary)]">
+      <div className="w-full max-w-md">
         <div className="text-center mb-8">
-          <Link href="/" className="inline-flex items-center gap-2.5 mb-6 group">
-            <Image 
-              src="/logo.png" 
-              alt="Instant Store Logo" 
-              width={32} 
-              height={32} 
-              className="rounded-xl shadow-sm group-hover:scale-105 transition-transform"
-            />
-            <span className="text-xl font-extrabold tracking-tight text-slate-900">Instant Store</span>
+          <Link href="/" className="inline-flex items-center gap-2 mb-6 hover:opacity-80 transition-opacity">
+            <div className="w-8 h-8 bg-[var(--accent-indigo)] rounded-lg flex items-center justify-center">
+              <Store size={18} className="text-white" />
+            </div>
+            <span className="text-xl font-extrabold tracking-tight text-[var(--fg-primary)]">Instant Store</span>
           </Link>
-          <h1 className="text-2xl font-extrabold text-slate-800 mb-2 uppercase tracking-tight">Reset password</h1>
-          <p className="text-slate-500 text-sm font-bold">We&apos;ll send you a reset link</p>
+          <h1 className="text-2xl font-extrabold text-[var(--fg-primary)] mb-2">Reset Password</h1>
+          <p className="text-sm text-slate-500 font-medium">We&apos;ll send you a link to reset it</p>
         </div>
 
-        <div className="glass-card p-8 bg-white border border-slate-200 shadow-xl">
+        <div className="bg-white border border-[var(--card-border)] rounded-lg p-6 sm:p-8 shadow-sm">
           {sent ? (
-            <div className="text-center py-8">
-              <div className="w-16 h-16 rounded-full bg-emerald-50 border border-emerald-100 flex items-center justify-center mx-auto mb-4">
-                <CheckCircle size={32} className="text-emerald-600 animate-pulse" />
+            <div className="text-center py-6">
+              <div className="w-16 h-16 rounded-full bg-[var(--accent-emerald)]/10 border border-[var(--accent-emerald)]/20 flex items-center justify-center mx-auto mb-6">
+                <CheckCircle size={32} className="text-[var(--accent-emerald)]" />
               </div>
-              <h3 className="text-lg font-bold text-slate-800 mb-2">Check your inbox</h3>
-              <p className="text-sm text-slate-500 mb-6 font-bold leading-relaxed">
+              <h3 className="text-xl font-extrabold text-[var(--fg-primary)] mb-3">Check your inbox</h3>
+              <p className="text-slate-500 font-medium mb-8">
                 We sent a password reset link to <br />
-                <span className="text-slate-800 font-extrabold font-mono">{email}</span>
+                <span className="text-[var(--fg-primary)] font-bold">{email}</span>
               </p>
-              <Link href="/login" className="btn-primary cursor-pointer w-full !py-3.5">
-                <ArrowLeft size={16} /> <span>Back to Login</span>
+              <Link href="/login" className="btn-primary w-full flex items-center justify-center gap-2 !py-3.5">
+                <ArrowLeft size={16} />
+                Back to Login
               </Link>
             </div>
           ) : (
-            <form onSubmit={handleSubmit} className="space-y-5">
+            <form onSubmit={handleSubmit} className="space-y-6">
               <div>
-                <label className="block text-xs font-bold text-indigo-650 mb-2 uppercase tracking-widest">Email Address</label>
+                <label className="block text-xs font-bold text-[var(--accent-indigo)] mb-1.5 uppercase tracking-wider">Email Address</label>
                 <div className="relative">
+                  <Mail size={18} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
                   <input
                     type="email"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="you@example.com"
-                    className="input-field pl-11 border-slate-200 font-bold"
-                    id="reset-email"
+                    className="input-field pl-10"
+                    required
                   />
-                  <Mail size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400" />
                 </div>
               </div>
-              <button type="submit" className="btn-primary w-full !py-3.5 cursor-pointer" disabled={loading} id="reset-submit">
+              <button type="submit" className="btn-primary w-full !py-3.5 flex items-center justify-center gap-2" disabled={loading}>
                 {loading ? <Loader2 size={18} className="animate-spin" /> : 'Send Reset Link'}
               </button>
-              <div className="text-center">
-                <Link href="/login" className="text-xs font-bold text-slate-500 hover:text-indigo-650 transition-colors">
-                  <ArrowLeft size={12} className="inline mr-1" /> Back to login
+              
+              <div className="text-center pt-2">
+                <Link href="/login" className="inline-flex items-center gap-1.5 text-sm font-bold text-slate-500 hover:text-[var(--accent-indigo)] transition-colors">
+                  <ArrowLeft size={14} />
+                  Back to login
                 </Link>
               </div>
             </form>

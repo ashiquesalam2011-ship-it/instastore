@@ -5,6 +5,7 @@ import { usePathname, useRouter } from 'next/navigation';
 import { useAuth } from '@/lib/auth-context';
 import { useEffect, useState } from 'react';
 import Image from 'next/image';
+import { motion, AnimatePresence } from 'framer-motion';
 import {
   Store, LayoutDashboard, ShoppingBag, Package, ClipboardList,
   Palette, CreditCard, Settings, LogOut, Menu, X, ChevronDown, ShieldAlert
@@ -30,8 +31,8 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [profileOpen, setProfileOpen] = useState(false);
 
-  const isAdmin = user?.email && ADMIN_EMAILS.includes(user.email.toLowerCase()) || 
-                  userData?.phone && ADMIN_PHONES.includes(userData.phone);
+  const isAdmin = (user?.email && ADMIN_EMAILS.includes(user.email.toLowerCase())) || 
+                  (userData?.phone && ADMIN_PHONES.includes(userData.phone));
 
   useEffect(() => {
     if (sidebarOpen) {
@@ -52,8 +53,8 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-slate-50 flex items-center justify-center">
-        <div className="w-10 h-10 border-2 border-slate-200 border-t-indigo-600 rounded-full animate-spin" />
+      <div className="min-h-screen flex items-center justify-center bg-[var(--bg-primary)]">
+        <div className="w-10 h-10 border-2 border-[var(--border-color)] border-t-[var(--accent-indigo)] rounded-full animate-spin" />
       </div>
     );
   }
@@ -71,12 +72,9 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
   }
 
   return (
-    <div className="min-h-screen bg-slate-50/50 text-slate-800 flex relative overflow-hidden">
-      {/* Background Effect */}
-      <div className="bg-mesh opacity-40" />
-
+    <div className="min-h-screen bg-[var(--bg-primary)] text-[var(--fg-primary)] flex relative overflow-hidden">
       {/* ── Sidebar (Desktop) ── */}
-      <aside className="hidden md:flex fixed left-0 top-0 bottom-0 w-72 bg-white border-r border-slate-100 flex-col z-40 shadow-sm">
+      <aside className="hidden md:flex fixed left-0 top-0 bottom-0 w-72 bg-white border-r border-[var(--border-color)] flex-col z-40 shadow-sm">
         {/* Logo */}
         <div className="p-8 pb-10">
           <Link href="/" className="flex items-center gap-3 group">
@@ -85,144 +83,157 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
               alt="Instant Store Logo" 
               width={32} 
               height={32} 
-              className="rounded-lg shadow-sm group-hover:scale-105 transition-transform"
+              className="rounded-lg shadow-sm group-hover:scale-95 transition-transform"
             />
             <div className="flex flex-col">
-              <span className="text-lg font-extrabold tracking-tight leading-none text-slate-900">Instant Store</span>
-              <span className="text-[9px] font-extrabold uppercase tracking-[0.2em] text-indigo-600 mt-1.5">Store Manager</span>
+              <span className="text-lg font-extrabold tracking-tight leading-none text-[var(--fg-primary)]">Instant Store</span>
+              <span className="text-[9px] font-extrabold uppercase tracking-[0.2em] text-[var(--accent-indigo)] mt-1.5">Store Manager</span>
             </div>
           </Link>
         </div>
 
         {/* Nav Links */}
         <nav className="flex-1 px-4 space-y-1.5 overflow-y-auto no-scrollbar">
-          {menuItems.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className={`sidebar-link flex items-center gap-4 px-5 py-3.5 rounded-xl text-sm font-bold transition-all duration-300 ${
-                pathname === item.href 
-                ? 'bg-indigo-50 text-indigo-700 border-l-2 border-indigo-600 font-bold' 
-                : 'text-slate-500 hover:text-slate-800 hover:bg-slate-100'
-              }`}
-            >
-              <item.icon size={18} strokeWidth={pathname === item.href ? 2.5 : 2} className={pathname === item.href ? 'text-indigo-600' : 'text-slate-400'} />
-              {item.label}
-            </Link>
-          ))}
+          {menuItems.map((item) => {
+            const isActive = pathname === item.href;
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                className={`sidebar-link flex items-center gap-4 px-5 py-3.5 rounded-lg text-sm font-bold transition-all duration-300 min-h-[44px] ${
+                  isActive 
+                  ? 'active bg-[var(--accent-indigo-light)] text-[var(--accent-indigo)] font-semibold' 
+                  : 'text-[var(--fg-muted)] hover:text-[var(--fg-primary)] hover:bg-[var(--bg-surface)]'
+                }`}
+              >
+                <item.icon size={18} strokeWidth={isActive ? 2.5 : 2} className={isActive ? 'text-[var(--accent-indigo)]' : 'text-[var(--fg-muted)]'} />
+                {item.label}
+              </Link>
+            );
+          })}
         </nav>
 
         {/* User Profile */}
-        <div className="p-6">
+        <div className="p-6 border-t border-[var(--border-color)]">
           <div className="relative">
             <button
               onClick={() => setProfileOpen(!profileOpen)}
-              className="w-full flex items-center gap-3 p-3 rounded-xl bg-slate-50 border border-slate-100 hover:border-slate-200 transition-all group"
+              className="w-full flex items-center gap-3 p-3 rounded-lg bg-[var(--bg-surface)] border border-[var(--border-color)] hover:border-[#1E1B4B]/30 transition-all group min-h-[44px]"
             >
-              <div className="w-9 h-9 rounded-lg bg-indigo-600 text-white flex items-center justify-center text-sm font-bold shrink-0 shadow-sm group-hover:scale-105 transition-transform">
+              <div className="w-9 h-9 rounded-lg bg-[var(--accent-indigo)] text-white flex items-center justify-center text-sm font-bold shrink-0 shadow-sm group-hover:scale-95 transition-transform">
                 {user.displayName?.[0] || user.email?.[0]?.toUpperCase() || 'U'}
               </div>
               <div className="flex-1 text-left min-w-0">
-                <p className="text-xs font-bold truncate leading-tight text-slate-800">{user.displayName || 'User'}</p>
-                <p className="text-[9px] font-bold uppercase tracking-widest text-indigo-600 mt-0.5">{userData?.plan || 'Starter'}</p>
+                <p className="text-xs font-bold truncate leading-tight text-[var(--fg-primary)]">{user.displayName || 'User'}</p>
+                <p className="text-[9px] font-bold uppercase tracking-widest text-[var(--accent-indigo)] mt-0.5">{userData?.plan || 'Starter'}</p>
               </div>
-              <ChevronDown size={14} className={`text-slate-400 shrink-0 transition-transform ${profileOpen ? 'rotate-180' : ''}`} />
+              <ChevronDown size={14} className={`text-[var(--fg-muted)] shrink-0 transition-transform ${profileOpen ? 'rotate-180' : ''}`} />
             </button>
-            {profileOpen && (
-              <div className="absolute bottom-full left-0 right-0 mb-3 bg-white border border-slate-200 rounded-xl overflow-hidden shadow-lg animate-in fade-in slide-in-from-bottom-2 duration-200">
-                <button
-                  onClick={handleLogout}
-                  className="w-full flex items-center gap-3 px-5 py-4 text-xs font-bold text-red-600 hover:bg-red-50 transition-colors text-left"
+            <AnimatePresence>
+              {profileOpen && (
+                <motion.div
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: 10 }}
+                  className="absolute bottom-full left-0 right-0 mb-3 bg-white border border-[var(--border-color)] rounded-lg overflow-hidden shadow-md"
                 >
-                  <LogOut size={16} />
-                  Sign Out Account
-                </button>
-              </div>
-            )}
+                  <button
+                    onClick={handleLogout}
+                    className="w-full flex items-center gap-3 px-5 py-4 text-xs font-bold text-red-600 hover:bg-red-50 transition-colors text-left min-h-[44px]"
+                  >
+                    <LogOut size={16} />
+                    Sign Out Account
+                  </button>
+                </motion.div>
+              )}
+            </AnimatePresence>
           </div>
         </div>
       </aside>
 
       {/* Mobile Top Header */}
-      <div className="md:hidden fixed top-0 left-0 right-0 h-16 bg-white/80 backdrop-blur-md border-b border-slate-100 flex items-center justify-between px-6 z-[90] shadow-sm">
-          <Link href="/" className="flex items-center gap-3">
+      <div className="md:hidden fixed top-0 left-0 right-0 h-16 bg-white/90 backdrop-blur-md border-b border-[var(--border-color)] flex items-center justify-between px-6 z-[90] shadow-sm">
+          <Link href="/" className="flex items-center gap-3 min-h-[44px]">
              <Image 
                 src="/logo.png" 
                 alt="Instant Store Logo" 
                 width={28} 
                 height={28} 
-                className="rounded shadow-sm"
+                className="rounded-lg shadow-sm"
              />
-             <span className="text-lg font-extrabold tracking-tight text-slate-900">Instant Store</span>
+             <span className="text-lg font-extrabold tracking-tight text-[var(--fg-primary)]">Instant Store</span>
           </Link>
-        <button onClick={() => setSidebarOpen(!sidebarOpen)} className="w-9 h-9 rounded-lg bg-slate-50 flex items-center justify-center border border-slate-200">
-          {sidebarOpen ? <X size={18} className="text-indigo-600" /> : <Menu size={18} className="text-slate-600" />}
+        <button onClick={() => setSidebarOpen(!sidebarOpen)} className="w-11 h-11 rounded-lg bg-[var(--bg-surface)] flex items-center justify-center border border-[var(--border-color)] min-h-[44px]">
+          {sidebarOpen ? <X size={18} className="text-[var(--accent-indigo)]" /> : <Menu size={18} className="text-[var(--fg-secondary)]" />}
         </button>
       </div>
 
       {/* ── Mobile Sidebar Overlay ── */}
-      {sidebarOpen && (
-        <>
-          <div className="md:hidden fixed inset-0 bg-slate-950/40 backdrop-blur-sm z-[100]" onClick={() => setSidebarOpen(false)} />
-          <aside className="md:hidden fixed left-0 top-0 bottom-0 w-[85%] bg-white z-[101] flex flex-col animate-in slide-in-from-left duration-300 border-r border-slate-100 shadow-xl">
-            <div className="p-8 pb-8 flex items-center justify-between">
-              <Link href="/" className="flex items-center gap-3">
-                <Image 
-                  src="/logo.png" 
-                  alt="Instant Store Logo" 
-                  width={32} 
-                  height={32} 
-                  className="rounded shadow-sm"
-                />
-                <span className="text-lg font-extrabold tracking-tight text-slate-900">Instant Store</span>
-              </Link>
-              <button onClick={() => setSidebarOpen(false)} className="text-slate-400 hover:text-slate-600">
-                <X size={20} />
-              </button>
-            </div>
-            <nav className="flex-1 px-4 space-y-1.5 overflow-y-auto no-scrollbar">
-              {menuItems.map((item) => (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  onClick={() => setSidebarOpen(false)}
-                  className={`flex items-center gap-4 px-5 py-3.5 rounded-xl text-sm font-bold transition-all ${
-                    pathname === item.href 
-                    ? 'bg-indigo-50 text-indigo-700 border-l-2 border-indigo-600' 
-                    : 'text-slate-500 hover:text-slate-800 hover:bg-slate-100'
-                  }`}
-                >
-                  <item.icon size={18} strokeWidth={pathname === item.href ? 2.5 : 2} className={pathname === item.href ? 'text-indigo-600' : 'text-slate-400'} />
-                  {item.label}
+      <AnimatePresence>
+        {sidebarOpen && (
+          <>
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              className="md:hidden fixed inset-0 bg-[#0F172A]/40 backdrop-blur-sm z-[100]" 
+              onClick={() => setSidebarOpen(false)} 
+            />
+            <motion.aside
+              initial={{ x: '-100%' }}
+              animate={{ x: 0 }}
+              exit={{ x: '-100%' }}
+              transition={{ type: 'spring', damping: 25, stiffness: 200 }}
+              className="md:hidden fixed left-0 top-0 bottom-0 w-[85%] bg-white z-[101] flex flex-col border-r border-[var(--border-color)] shadow-lg"
+            >
+              <div className="p-8 pb-8 flex items-center justify-between">
+                <Link href="/" className="flex items-center gap-3 min-h-[44px]">
+                  <Image 
+                    src="/logo.png" 
+                    alt="Instant Store Logo" 
+                    width={32} 
+                    height={32} 
+                    className="rounded-lg shadow-sm"
+                  />
+                  <span className="text-lg font-extrabold tracking-tight text-[var(--fg-primary)]">Instant Store</span>
                 </Link>
-              ))}
-              {isAdmin && (
-                <Link
-                  href="/dashboard/admin"
-                  onClick={() => setSidebarOpen(false)}
-                  className={`flex items-center gap-4 px-5 py-3.5 rounded-xl text-sm font-bold transition-all ${
-                    pathname === '/dashboard/admin' 
-                    ? 'bg-indigo-50 text-indigo-700 border-l-2 border-indigo-600' 
-                    : 'text-slate-500 hover:text-slate-800 hover:bg-slate-100'
-                  }`}
+                <button onClick={() => setSidebarOpen(false)} className="text-[var(--fg-muted)] hover:text-[var(--fg-primary)] min-h-[44px] min-w-[44px] flex items-center justify-center">
+                  <X size={20} />
+                </button>
+              </div>
+              <nav className="flex-1 px-4 space-y-1.5 overflow-y-auto no-scrollbar">
+                {menuItems.map((item) => {
+                  const isActive = pathname === item.href;
+                  return (
+                    <Link
+                      key={item.href}
+                      href={item.href}
+                      onClick={() => setSidebarOpen(false)}
+                      className={`sidebar-link flex items-center gap-4 px-5 py-3.5 rounded-lg text-sm font-bold transition-all min-h-[44px] ${
+                        isActive 
+                        ? 'active bg-[var(--accent-indigo-light)] text-[var(--accent-indigo)] font-semibold' 
+                        : 'text-[var(--fg-muted)] hover:text-[var(--fg-primary)] hover:bg-[var(--bg-surface)]'
+                      }`}
+                    >
+                      <item.icon size={18} strokeWidth={isActive ? 2.5 : 2} className={isActive ? 'text-[var(--accent-indigo)]' : 'text-[var(--fg-muted)]'} />
+                      {item.label}
+                    </Link>
+                  );
+                })}
+              </nav>
+              <div className="p-6 border-t border-[var(--border-color)]">
+                <button
+                  onClick={handleLogout}
+                  className="w-full flex items-center justify-center gap-3 p-4 rounded-lg bg-red-50 text-red-600 font-bold text-xs uppercase tracking-wider transition-colors border border-red-100 min-h-[44px]"
                 >
-                  <ShieldAlert size={18} strokeWidth={pathname === '/dashboard/admin' ? 2.5 : 2} className={pathname === '/dashboard/admin' ? 'text-indigo-600' : 'text-slate-400'} />
-                  Admin Panel
-                </Link>
-              )}
-            </nav>
-            <div className="p-6">
-              <button
-                onClick={handleLogout}
-                className="w-full flex items-center justify-center gap-3 p-4 rounded-xl bg-red-50 text-red-600 font-bold text-xs uppercase tracking-wider transition-colors border border-red-100"
-              >
-                <LogOut size={16} />
-                Logout Account
-              </button>
-            </div>
-          </aside>
-        </>
-      )}
+                  <LogOut size={16} />
+                  Logout Account
+                </button>
+              </div>
+            </motion.aside>
+          </>
+        )}
+      </AnimatePresence>
 
       {/* ── Main Content ── */}
       <main className="flex-1 md:ml-72 min-h-screen pt-16 md:pt-0 relative z-10">

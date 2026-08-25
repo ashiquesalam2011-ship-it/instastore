@@ -4,9 +4,9 @@ import { AuthProvider } from "@/lib/auth-context";
 import { Toaster } from "react-hot-toast";
 
 export const metadata: Metadata = {
-  title: "Instant Store — Create Your Online Store in 60 Seconds",
-  description: "The easiest way for Instagram & WhatsApp sellers to create beautiful online stores and start selling instantly. No coding required.",
-  keywords: "online store, instagram seller, whatsapp business, ecommerce, sell online",
+  title: "Instant Store — Turn Social Traffic Into Instant UPI Sales",
+  description: "Zero-commission storefronts for Instagram & WhatsApp sellers. Create your shoppable bio link and start accepting direct UPI payments in 60 seconds. No coding required.",
+  keywords: "instagram store builder, whatsapp catalog creator, link in bio store, sell on instagram india, direct upi storefront, online store builder india",
   icons: {
     icon: "/logo.png",
     apple: "/logo.png",
@@ -28,12 +28,13 @@ export default function RootLayout({
             toastOptions={{
               duration: 3000,
               style: {
-                background: '#1e1e3a',
-                color: '#e2e8f0',
-                border: '1px solid rgba(255,255,255,0.1)',
-                borderRadius: '12px',
+                background: '#1E1B4B',
+                color: '#E8E7F0',
+                border: '1px solid rgba(255,255,255,0.08)',
+                borderRadius: '8px',
                 padding: '12px 16px',
-                fontSize: '0.9rem',
+                fontSize: '0.875rem',
+                fontFamily: "'Plus Jakarta Sans', sans-serif",
               },
             }}
           />
