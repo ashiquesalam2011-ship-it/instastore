@@ -8,8 +8,8 @@ export const metadata: Metadata = {
   description: "Zero-commission storefronts for Instagram & WhatsApp sellers. Create your shoppable bio link and start accepting direct UPI payments in 60 seconds. No coding required.",
   keywords: "instagram store builder, whatsapp catalog creator, link in bio store, sell on instagram india, direct upi storefront, online store builder india",
   icons: {
-    icon: "/logo.png",
-    apple: "/logo.png",
+    icon: "/icon.svg",
+    apple: "/icon.svg",
   },
 };
 
