@@ -7,6 +7,7 @@ import { useRouter } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X, ChevronDown, CreditCard, MessageSquare, Layout, TrendingUp, ExternalLink } from 'lucide-react';
 import { getPartnerLogos, PartnerLogoData } from '@/lib/admin-operations';
+import { BrandLogo } from './BrandLogo';
 
 // 1. Navbar
 export function Navbar() {
@@ -21,16 +22,9 @@ export function Navbar() {
 
   return (
     <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 border-b ${scrolled ? 'shadow-sm' : ''}`} style={{ backgroundColor: 'var(--bg-primary)', borderColor: 'var(--border-color)' }}>
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between py-4">
-        <Link href="/" className="flex items-center gap-2 group">
-          <Image 
-            src="/logo.png" 
-            alt="Instant Store Logo" 
-            width={24} 
-            height={24} 
-            className="rounded-lg shadow-sm group-hover:scale-95 transition-transform"
-          />
-          <span className="text-xl font-extrabold tracking-tight" style={{ fontFamily: 'var(--font-syne, inherit)', color: 'var(--fg-primary)' }}>Instant Store</span>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between py-3.5">
+        <Link href="/" className="flex items-center group hover:opacity-90 transition-opacity">
+          <BrandLogo size="md" />
         </Link>
 
         {/* Desktop nav */}

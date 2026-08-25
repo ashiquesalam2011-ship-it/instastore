@@ -10,6 +10,7 @@ import {
   Store, LayoutDashboard, ShoppingBag, Package, ClipboardList,
   Palette, CreditCard, Settings, LogOut, Menu, X, ChevronDown, ShieldAlert
 } from 'lucide-react';
+import { BrandLogo } from '@/app/components/BrandLogo';
 
 const sidebarItems = [
   { href: '/dashboard', label: 'Overview', icon: LayoutDashboard },
@@ -76,19 +77,9 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
       {/* ── Sidebar (Desktop) ── */}
       <aside className="hidden md:flex fixed left-0 top-0 bottom-0 w-72 bg-white border-r border-[var(--border-color)] flex-col z-40 shadow-sm">
         {/* Logo */}
-        <div className="p-8 pb-10">
-          <Link href="/" className="flex items-center gap-3 group">
-            <Image 
-              src="/logo.png" 
-              alt="Instant Store Logo" 
-              width={32} 
-              height={32} 
-              className="rounded-lg shadow-sm group-hover:scale-95 transition-transform"
-            />
-            <div className="flex flex-col">
-              <span className="text-lg font-extrabold tracking-tight leading-none text-[var(--fg-primary)]">Instant Store</span>
-              <span className="text-[9px] font-extrabold uppercase tracking-[0.2em] text-[var(--accent-indigo)] mt-1.5">Store Manager</span>
-            </div>
+        <div className="p-6 pb-8">
+          <Link href="/" className="inline-block hover:opacity-90 transition-opacity">
+            <BrandLogo size="md" />
           </Link>
         </div>
 
@@ -153,16 +144,9 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
 
       {/* Mobile Top Header */}
       <div className="md:hidden fixed top-0 left-0 right-0 h-16 bg-white/90 backdrop-blur-md border-b border-[var(--border-color)] flex items-center justify-between px-6 z-[90] shadow-sm">
-          <Link href="/" className="flex items-center gap-3 min-h-[44px]">
-             <Image 
-                src="/logo.png" 
-                alt="Instant Store Logo" 
-                width={28} 
-                height={28} 
-                className="rounded-lg shadow-sm"
-             />
-             <span className="text-lg font-extrabold tracking-tight text-[var(--fg-primary)]">Instant Store</span>
-          </Link>
+        <Link href="/" className="flex items-center min-h-[44px]">
+          <BrandLogo size="sm" />
+        </Link>
         <button onClick={() => setSidebarOpen(!sidebarOpen)} className="w-11 h-11 rounded-lg bg-[var(--bg-surface)] flex items-center justify-center border border-[var(--border-color)] min-h-[44px]">
           {sidebarOpen ? <X size={18} className="text-[var(--accent-indigo)]" /> : <Menu size={18} className="text-[var(--fg-secondary)]" />}
         </button>
@@ -186,16 +170,9 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
               transition={{ type: 'spring', damping: 25, stiffness: 200 }}
               className="md:hidden fixed left-0 top-0 bottom-0 w-[85%] bg-white z-[101] flex flex-col border-r border-[var(--border-color)] shadow-lg"
             >
-              <div className="p-8 pb-8 flex items-center justify-between">
-                <Link href="/" className="flex items-center gap-3 min-h-[44px]">
-                  <Image 
-                    src="/logo.png" 
-                    alt="Instant Store Logo" 
-                    width={32} 
-                    height={32} 
-                    className="rounded-lg shadow-sm"
-                  />
-                  <span className="text-lg font-extrabold tracking-tight text-[var(--fg-primary)]">Instant Store</span>
+              <div className="p-6 pb-6 flex items-center justify-between">
+                <Link href="/" className="flex items-center min-h-[44px]">
+                  <BrandLogo size="md" />
                 </Link>
                 <button onClick={() => setSidebarOpen(false)} className="text-[var(--fg-muted)] hover:text-[var(--fg-primary)] min-h-[44px] min-w-[44px] flex items-center justify-center">
                   <X size={20} />

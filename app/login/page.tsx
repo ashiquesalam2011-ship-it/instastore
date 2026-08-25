@@ -6,6 +6,7 @@ import { useRouter } from 'next/navigation';
 import { useAuth } from '@/lib/auth-context';
 import { ArrowRight, Eye, EyeOff, Loader2, Store } from 'lucide-react';
 import toast from 'react-hot-toast';
+import { BrandLogo } from '@/app/components/BrandLogo';
 
 export default function LoginPage() {
   const [email, setEmail] = useState('');
@@ -51,11 +52,8 @@ export default function LoginPage() {
       {/* Left Panel - Hidden on Mobile */}
       <div className="hidden lg:flex lg:w-1/2 bg-[var(--accent-indigo)] text-white p-12 flex-col justify-between relative overflow-hidden">
         <div className="relative z-10">
-          <Link href="/" className="inline-flex items-center gap-3 hover:opacity-90 transition-opacity">
-            <div className="w-10 h-10 bg-white rounded-lg flex items-center justify-center">
-              <Store size={22} className="text-[var(--accent-indigo)]" />
-            </div>
-            <span className="text-2xl font-extrabold tracking-tight">Instant Store</span>
+          <Link href="/" className="inline-block hover:opacity-90 transition-opacity">
+            <BrandLogo size="lg" />
           </Link>
         </div>
 
@@ -68,20 +66,17 @@ export default function LoginPage() {
           </p>
         </div>
 
-        {/* Decorative Pattern */}
-        <div className="absolute -bottom-24 -left-24 w-96 h-96 bg-white opacity-5 rounded-full blur-3xl"></div>
-        <div className="absolute top-1/4 -right-24 w-80 h-80 bg-[var(--accent-emerald)] opacity-10 rounded-full blur-3xl"></div>
+        <div className="relative z-10 text-sm text-indigo-300 font-medium">
+          &copy; {new Date().getFullYear()} Instant Store. All rights reserved.
+        </div>
       </div>
 
-      {/* Right Panel - Login Form */}
-      <div className="w-full lg:w-1/2 flex items-center justify-center p-6 sm:p-12">
+      {/* Right Panel - Form */}
+      <div className="flex-1 flex flex-col justify-center items-center p-6 sm:p-12">
         <div className="w-full max-w-md">
-          <div className="lg:hidden mb-10">
-            <Link href="/" className="inline-flex items-center gap-2 mb-2">
-              <div className="w-8 h-8 bg-[var(--accent-indigo)] rounded-lg flex items-center justify-center">
-                <Store size={18} className="text-white" />
-              </div>
-              <span className="text-xl font-extrabold tracking-tight text-[var(--fg-primary)]">Instant Store</span>
+          <div className="lg:hidden mb-8">
+            <Link href="/" className="inline-block mb-2 hover:opacity-90 transition-opacity">
+              <BrandLogo size="md" />
             </Link>
           </div>
 

@@ -5,6 +5,7 @@ import { useState } from 'react';
 import { useAuth } from '@/lib/auth-context';
 import { Store, ArrowLeft, Mail, Loader2, CheckCircle } from 'lucide-react';
 import toast from 'react-hot-toast';
+import { BrandLogo } from '@/app/components/BrandLogo';
 
 export default function ForgotPasswordPage() {
   const [email, setEmail] = useState('');
@@ -34,11 +35,8 @@ export default function ForgotPasswordPage() {
     <div className="min-h-screen flex items-center justify-center p-4 bg-[var(--bg-primary)]">
       <div className="w-full max-w-md">
         <div className="text-center mb-8">
-          <Link href="/" className="inline-flex items-center gap-2 mb-6 hover:opacity-80 transition-opacity">
-            <div className="w-8 h-8 bg-[var(--accent-indigo)] rounded-lg flex items-center justify-center">
-              <Store size={18} className="text-white" />
-            </div>
-            <span className="text-xl font-extrabold tracking-tight text-[var(--fg-primary)]">Instant Store</span>
+          <Link href="/" className="inline-block mb-6 hover:opacity-90 transition-opacity">
+            <BrandLogo size="lg" />
           </Link>
           <h1 className="text-2xl font-extrabold text-[var(--fg-primary)] mb-2">Reset Password</h1>
           <p className="text-sm text-slate-500 font-medium">We&apos;ll send you a link to reset it</p>

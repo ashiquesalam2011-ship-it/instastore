@@ -9,6 +9,7 @@ import { createStore, updateStore, getStoreBySlug } from '@/lib/store-operations
 import { ArrowRight, ArrowLeft, Eye, EyeOff, Loader2, Check, Store, Tag, Link2, MessageCircle } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { motion, AnimatePresence, type Variants } from 'framer-motion';
+import { BrandLogo } from '@/app/components/BrandLogo';
 
 export default function SignupPage() {
   const [step, setStep] = useState(1);
@@ -156,11 +157,8 @@ export default function SignupPage() {
     <div className="min-h-screen flex flex-col items-center justify-center p-4 bg-[var(--bg-primary)]">
       
       {/* Brand Header */}
-      <Link href="/" className="inline-flex items-center gap-2 mb-8 hover:opacity-80 transition-opacity">
-        <div className="w-8 h-8 bg-[var(--accent-indigo)] rounded-lg flex items-center justify-center">
-          <Store size={18} className="text-white" />
-        </div>
-        <span className="text-xl font-extrabold tracking-tight text-[var(--fg-primary)]">Instant Store</span>
+      <Link href="/" className="inline-block mb-8 hover:opacity-90 transition-opacity">
+        <BrandLogo size="lg" />
       </Link>
 
       <div className="w-full max-w-lg bg-white border border-[var(--card-border)] rounded-lg shadow-sm p-6 sm:p-8 overflow-hidden relative">

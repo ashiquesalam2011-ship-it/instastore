@@ -24,6 +24,7 @@ import {
   BentoFeatureGrid,
   PhoneMockup
 } from './components/landing-components';
+import { BrandLogo } from './components/BrandLogo';
 
 export const dynamic = 'force-dynamic';
 export const revalidate = 0;
@@ -493,11 +494,8 @@ export default async function LandingPage() {
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
               <div className="md:col-span-2">
-                <Link href="/" className="flex items-center gap-2 mb-4">
-                  <div className="w-8 h-8 bg-[var(--accent-indigo)] rounded-lg flex items-center justify-center shadow-sm">
-                    <span className="text-white font-bold text-lg">I</span>
-                  </div>
-                  <span className="font-bold text-xl tracking-tight">Instant Store</span>
+                <Link href="/" className="inline-block mb-4 hover:opacity-90 transition-opacity">
+                  <BrandLogo size="md" />
                 </Link>
                 <p className="text-[var(--fg-secondary)] max-w-sm">
                   The zero-commission storefront builder for modern social commerce brands. Handcrafted in Assam, India.
