@@ -36,6 +36,7 @@ export interface StoreData {
   fontFamily: string;
   showBanner: boolean;
   showWhatsappButton: boolean;
+  enableCod?: boolean;
   createdAt: Timestamp;
   updatedAt: Timestamp;
 }
@@ -135,6 +136,16 @@ export interface OrderData {
   productName: string;
   amount: number;
   paymentStatus: 'pending' | 'paid' | 'failed';
+  paymentMethod?: 'upi' | 'cod' | string;
+  items?: Array<{
+    productId: string;
+    productName: string;
+    price: number;
+    quantity: number;
+    size?: string;
+    color?: string;
+    image?: string;
+  }>;
   orderStatus: 'new' | 'processing' | 'shipped' | 'delivered';
   createdAt: Timestamp;
 }

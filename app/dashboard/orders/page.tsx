@@ -100,15 +100,15 @@ export default function OrdersPage() {
               <thead>
                 <tr className="border-b border-[var(--border-color)] bg-[var(--bg-surface)]">
                   <th className="text-xs font-bold text-[var(--fg-secondary)] uppercase tracking-wider px-5 py-4">
-                    <div className="flex items-center gap-2"><User size={12} /> Customer</div>
+                    <div className="flex items-center gap-2"><User size={12} /> Customer & Address</div>
                   </th>
                   <th className="text-xs font-bold text-[var(--fg-secondary)] uppercase tracking-wider px-5 py-4">
-                    <div className="flex items-center gap-2"><Package size={12} /> Product</div>
+                    <div className="flex items-center gap-2"><Package size={12} /> Product Details</div>
                   </th>
                   <th className="text-xs font-bold text-[var(--fg-secondary)] uppercase tracking-wider px-5 py-4">
                     <div className="flex items-center gap-2"><CreditCard size={12} /> Amount</div>
                   </th>
-                  <th className="text-xs font-bold text-[var(--fg-secondary)] uppercase tracking-wider px-5 py-4">Payment</th>
+                  <th className="text-xs font-bold text-[var(--fg-secondary)] uppercase tracking-wider px-5 py-4">Method & Status</th>
                   <th className="text-xs font-bold text-[var(--fg-secondary)] uppercase tracking-wider px-5 py-4">
                     <div className="flex items-center gap-2"><Calendar size={12} /> Date</div>
                   </th>
@@ -120,13 +120,31 @@ export default function OrdersPage() {
                     <td className="px-5 py-4">
                       <p className="text-sm font-bold text-[var(--fg-primary)]">{order.customerName}</p>
                       <p className="text-xs text-[var(--fg-muted)] font-bold">{order.customerPhone}</p>
+                      {order.customerAddress && (
+                        <p className="text-[11px] text-[var(--fg-secondary)] mt-1 line-clamp-1 max-w-xs font-normal">
+                          {order.customerAddress}
+                        </p>
+                      )}
                     </td>
-                    <td className="px-5 py-4 text-sm font-bold text-[var(--fg-secondary)]">{order.productName}</td>
+                    <td className="px-5 py-4 text-sm font-bold text-[var(--fg-secondary)] max-w-xs">
+                      <p className="line-clamp-2">{order.productName}</p>
+                    </td>
                     <td className="px-5 py-4 text-sm font-extrabold text-[var(--accent-indigo)] font-mono-ui">₹{order.amount}</td>
                     <td className="px-5 py-4">
-                      <span className={`badge ${getStatusColor(order.paymentStatus)}`}>
-                        {order.paymentStatus}
-                      </span>
+                      <div className="flex flex-col gap-1 items-start">
+                        <span className={`badge ${getStatusColor(order.paymentStatus)}`}>
+                          {order.paymentStatus}
+                        </span>
+                        {order.paymentMethod === 'cod' ? (
+                          <span className="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 border border-emerald-200">
+                            💵 COD
+                          </span>
+                        ) : order.paymentMethod === 'upi' ? (
+                          <span className="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded bg-indigo-100 text-indigo-800 border border-indigo-200">
+                            ⚡ UPI
+                          </span>
+                        ) : null}
+                      </div>
                     </td>
                     <td className="px-5 py-4 text-sm font-bold text-[var(--fg-muted)] font-mono-ui">
                       {order.createdAt?.toDate?.()?.toLocaleDateString() || '-'}

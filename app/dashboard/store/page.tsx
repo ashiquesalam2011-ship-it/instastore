@@ -23,6 +23,7 @@ export default function MyStorePage() {
     email: '',
     address: '',
     upiId: '',
+    enableCod: true,
   });
 
   const logoRef = useRef<HTMLInputElement>(null);
@@ -284,6 +285,37 @@ export default function MyStorePage() {
                 rows={3}
               />
             </div>
+          </div>
+        </div>
+
+        {/* Order & Payment Options */}
+        <div className="card p-8 bg-white border-[var(--border-color)]">
+          <div className="flex items-center gap-3 mb-6">
+            <div className="w-10 h-10 rounded-lg bg-[var(--accent-indigo-light)] flex items-center justify-center border border-[var(--accent-indigo)]/20">
+              <CreditCard size={18} className="text-[var(--accent-indigo)]" />
+            </div>
+            <div>
+              <h2 className="text-lg font-bold text-[var(--fg-primary)]">Checkout & Delivery Options</h2>
+              <p className="text-xs text-[var(--fg-secondary)] font-medium">Control how customers pay and place orders</p>
+            </div>
+          </div>
+
+          <div className="p-5 rounded-lg border border-[var(--border-color)] bg-[var(--bg-surface)] flex items-center justify-between gap-4 mb-6">
+            <div>
+              <p className="text-sm font-bold text-[var(--fg-primary)] mb-1">Cash on Delivery (COD)</p>
+              <p className="text-xs text-[var(--fg-secondary)] font-medium">
+                Allow customers to place orders directly without paying upfront. Orders are automatically logged and sent to WhatsApp.
+              </p>
+            </div>
+            <label className="relative inline-flex items-center cursor-pointer shrink-0">
+              <input 
+                type="checkbox" 
+                checked={storeData.enableCod ?? true} 
+                onChange={(e) => setStoreData(prev => ({ ...prev, enableCod: e.target.checked }))}
+                className="sr-only peer"
+              />
+              <div className="w-11 h-6 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[var(--accent-emerald)]"></div>
+            </label>
           </div>
         </div>
 
