@@ -11,6 +11,7 @@ import {
   Palette, CreditCard, Settings, LogOut, Menu, X, ChevronDown, ShieldAlert
 } from 'lucide-react';
 import { BrandLogo } from '@/app/components/BrandLogo';
+import { PwaInstallPrompt } from '@/app/components/PwaInstallPrompt';
 
 const sidebarItems = [
   { href: '/dashboard', label: 'Overview', icon: LayoutDashboard },
@@ -218,6 +219,9 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
           {children}
         </div>
       </main>
+
+      {/* PWA Home Screen Prompt */}
+      <PwaInstallPrompt />
     </div>
   );
 }

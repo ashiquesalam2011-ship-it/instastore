@@ -1,0 +1,23 @@
+{
+  "name": "Instant Store — Seller Dashboard",
+  "short_name": "InstantStore",
+  "description": "Manage your store, products, and orders on Instant Store.",
+  "start_url": "/dashboard",
+  "display": "standalone",
+  "background_color": "#FDFBF7",
+  "theme_color": "#1E1B4B",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

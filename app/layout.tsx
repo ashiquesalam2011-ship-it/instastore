@@ -11,6 +11,7 @@ export const metadata: Metadata = {
     icon: "/icon.svg",
     apple: "/icon.svg",
   },
+  manifest: "/manifest.json",
 };
 
 export default function RootLayout({

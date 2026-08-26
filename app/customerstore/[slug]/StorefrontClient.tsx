@@ -80,7 +80,8 @@ export default function StorefrontClient({ store, products, ownerPlan }: Storefr
   // ── Plan & Payment Capability Checks ──
   // Pro plan (₹3,499 pack) unlocks direct UPI payments with merchant's personal UPI ID
   const hasUpi = Boolean(store.upiId && (ownerPlan === 'pro' || ownerPlan === 'growth' || store.upiId.trim().length > 0));
-  const hasCod = store.enableCod !== false; // defaults to true unless merchant turned it off
+  // STRICT: COD option is ONLY enabled if the seller has enabled COD in their dashboard
+  const hasCod = store.enableCod === true;
 
   // ── LocalStorage Sync ──
   useEffect(() => {
@@ -524,15 +525,9 @@ Please confirm my order and shipping status! ✨`
                 : 0;
 
               return (
-                <div
+                <Link
                   key={product.id}
-                  onClick={() => {
-                    setSelectedProduct(product);
-                    setSelectedImageIndex(0);
-                    setSelectedSize(product.sizes?.[0] || '');
-                    setSelectedColor(product.colors?.[0] || '');
-                    setQuantity(1);
-                  }}
+                  href={`/customerstore/${store.slug}/product/${product.id}`}
                   className="group cursor-pointer flex flex-col gap-2.5 rounded-lg hover:-translate-y-1 transition-all duration-200"
                 >
                   {/* Product Card Image Frame */}
@@ -568,8 +563,12 @@ Please confirm my order and shipping status! ✨`
 
                     {/* Wishlist Button (Top Right) */}
                     <button
-                      onClick={(e) => toggleWishlist(product.id, e)}
-                      className="absolute top-2.5 right-2.5 w-8 h-8 rounded-full bg-white/90 backdrop-blur-xs border border-[#E8E6E1] flex items-center justify-center shadow-sm hover:scale-110 active:scale-95 transition-transform"
+                      onClick={(e) => {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        toggleWishlist(product.id, e);
+                      }}
+                      className="absolute top-2.5 right-2.5 w-8 h-8 rounded-full bg-white/90 backdrop-blur-xs border border-[#E8E6E1] flex items-center justify-center shadow-sm hover:scale-110 active:scale-95 transition-transform z-20"
                       title={isWishlisted ? "Remove from wishlist" : "Add to wishlist"}
                     >
                       <Heart 
@@ -581,7 +580,7 @@ Please confirm my order and shipping status! ✨`
                   
                   {/* Product Metadata */}
                   <div className="flex flex-col gap-0.5 px-1">
-                    <h3 className="font-[Plus_Jakarta_Sans] font-semibold text-sm text-[#0F172A] line-clamp-1">
+                    <h3 className="font-[Plus_Jakarta_Sans] font-semibold text-sm text-[#0F172A] line-clamp-1 group-hover:text-[#1E1B4B]">
                       {product.name}
                     </h3>
                     <div className="flex items-center gap-2">
@@ -595,7 +594,7 @@ Please confirm my order and shipping status! ✨`
                       )}
                     </div>
                   </div>
-                </div>
+                </Link>
               );
             })}
           </div>
