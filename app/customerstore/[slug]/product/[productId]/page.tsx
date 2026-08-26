@@ -9,7 +9,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import {
   ArrowLeft, ArrowRight, ShoppingBag, ShoppingCart, Heart, Share2, MessageCircle,
   ShieldCheck, Truck, RotateCcw, Award, Check, ChevronRight, X,
-  Minus, Plus, QrCode, Banknote, CheckCircle2, Loader2, Ruler, Star
+  Minus, Plus, QrCode, Banknote, CheckCircle2, Loader2, Ruler, Star, Copy, ExternalLink
 } from 'lucide-react';
 import toast, { Toaster } from 'react-hot-toast';
 import Link from 'next/link';
@@ -895,22 +895,44 @@ Please confirm my order and shipping dispatch! ✨`
                       </div>
                     </div>
 
+                    {/* Clean UPI App Redirection & ID Copy Block */}
                     {paymentMethod === 'upi' && hasUpi && (
-                      <div className="p-4 rounded-lg border border-[#E8E6E1] bg-[#FDFBF7] flex flex-col items-center text-center">
-                        <p className="text-xs font-bold text-[#0F172A] mb-3">Scan with any UPI App to Pay</p>
-                        <div className="w-40 h-40 bg-white p-2.5 rounded-lg border border-[#E8E6E1] shadow-xs flex items-center justify-center">
-                          <img 
-                            src={`https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=upi://pay?pa=${store.upiId}&pn=${encodeURIComponent(store.name)}&am=${totalAmount}&tn=Order`} 
-                            alt="UPI QR Code" 
-                            className="w-full h-full"
-                          />
+                      <div className="p-4 rounded-xl border border-[#E8E6E1] bg-[#FDFBF7] flex flex-col gap-3.5">
+                        <div className="flex items-center justify-between px-1">
+                          <span className="text-xs font-semibold text-[#64748b]">Total Payable:</span>
+                          <span className="font-[JetBrains_Mono] font-extrabold text-base text-[#059669]">
+                            ₹{totalAmount}
+                          </span>
                         </div>
-                        <p className="font-[JetBrains_Mono] font-bold text-xs text-[#0F172A] mt-2">
-                          UPI ID: <span className="text-[#059669]">{store.upiId}</span>
-                        </p>
-                        <p className="font-[JetBrains_Mono] font-extrabold text-sm text-[#0F172A] mt-0.5">
-                          Amount: ₹{totalAmount}
-                        </p>
+
+                        {/* Direct 1-Tap UPI Intent Link (Opens GPay, PhonePe, Paytm, BHIM) */}
+                        <a
+                          href={`upi://pay?pa=${store.upiId}&pn=${encodeURIComponent(store.name)}&am=${totalAmount}&cu=INR&tn=Order`}
+                          className="w-full h-12 rounded-lg text-white font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-md active:scale-95 transition-all text-center"
+                          style={{ backgroundColor: '#1E1B4B' }}
+                        >
+                          <ExternalLink size={16} /> Pay via UPI App (GPay / PhonePe / Paytm)
+                        </a>
+
+                        {/* Copy UPI ID Box */}
+                        <div className="flex items-center justify-between p-3 rounded-lg border border-[#E8E6E1] bg-white">
+                          <div className="overflow-hidden mr-2">
+                            <p className="text-[10px] uppercase font-bold text-[#94A3B8] tracking-wider">UPI ID</p>
+                            <p className="font-[JetBrains_Mono] font-extrabold text-xs sm:text-sm text-[#0F172A] truncate">
+                              {store.upiId}
+                            </p>
+                          </div>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              navigator.clipboard.writeText(store.upiId);
+                              toast.success('UPI ID copied!');
+                            }}
+                            className="px-3 py-1.5 rounded-md bg-[#F4EAE1] hover:bg-[#E8E6E1] text-[#1E1B4B] text-xs font-bold transition-colors flex items-center gap-1 shrink-0"
+                          >
+                            <Copy size={13} /> Copy ID
+                          </button>
+                        </div>
                       </div>
                     )}
 
