@@ -8,8 +8,17 @@ export const metadata: Metadata = {
   description: "Zero-commission storefronts for Instagram & WhatsApp sellers. Create your shoppable bio link and start accepting direct UPI payments in 60 seconds. No coding required.",
   keywords: "instagram store builder, whatsapp catalog creator, link in bio store, sell on instagram india, direct upi storefront, online store builder india",
   icons: {
-    icon: "/icon.svg",
-    apple: "/icon.svg",
+    icon: [
+      { url: '/favicon.ico', sizes: '48x48' },
+      { url: '/favicon-48x48.png', sizes: '48x48', type: 'image/png' },
+      { url: '/favicon-96x96.png', sizes: '96x96', type: 'image/png' },
+      { url: '/icon.svg', type: 'image/svg+xml' },
+      { url: '/icon-192.png', sizes: '192x192', type: 'image/png' },
+    ],
+    shortcut: '/favicon.ico',
+    apple: [
+      { url: '/apple-touch-icon.png', sizes: '180x180', type: 'image/png' },
+    ],
   },
   manifest: "/manifest.json",
 };
