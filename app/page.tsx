@@ -94,8 +94,8 @@ const faqs = [
     answer: "Not at all. If you can use Instagram or WhatsApp, you can use Instant Store. Simply add your products, set your prices, and share your unique store link."
   },
   {
-    question: "How do I get paid?",
-    answer: "Payments are settled directly to your bank account via UPI. We do not hold your funds or charge any commission on your sales."
+    question: "How do payments and Cash on Delivery (COD) work?",
+    answer: "You have complete flexibility: accept instant 0% commission payments directly to your bank account via UPI QR, or easily enable Cash on Delivery (COD) in your merchant settings."
   },
   {
     question: "Can I use my own custom domain?",

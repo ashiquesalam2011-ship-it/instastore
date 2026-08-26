@@ -245,7 +245,7 @@ export function InteractiveStorePreview() {
 export function BentoFeatureGrid() {
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 w-full">
-      {/* Card 1 - Direct UPI (Large, spans 2 cols desktop) */}
+      {/* Card 1 - Direct UPI & Cash on Delivery (Large, spans 2 cols desktop) */}
       <div className="card rounded-lg border shadow-sm hover:shadow-md transition-all duration-300 md:col-span-2 p-8 flex flex-col justify-center relative overflow-hidden group hover:-translate-y-0.5" style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-color)' }}>
         <div className="absolute top-0 right-0 p-6 opacity-10 transform translate-x-4 -translate-y-4 group-hover:scale-110 transition-transform duration-500">
           <CreditCard size={120} />
@@ -253,9 +253,9 @@ export function BentoFeatureGrid() {
         <div className="w-12 h-12 rounded-lg bg-[#059669]/10 flex items-center justify-center mb-6 text-[#059669]">
           <CreditCard size={24} />
         </div>
-        <h3 className="text-xl lg:text-2xl font-extrabold mb-3" style={{ fontFamily: 'var(--font-syne, inherit)', color: 'var(--fg-primary)' }}>Direct UPI Payments</h3>
+        <h3 className="text-xl lg:text-2xl font-extrabold mb-3" style={{ fontFamily: 'var(--font-syne, inherit)', color: 'var(--fg-primary)' }}>Direct UPI & Cash on Delivery (COD)</h3>
         <p className="text-sm lg:text-base font-medium max-w-md" style={{ color: 'var(--fg-secondary)' }}>
-          0% platform fee. Money goes directly to your bank account instantly via UPI. No settlement delays, no hidden charges.
+          0% platform fee. Accept instant zero-fee bank payments via dynamic UPI QR, or enable Cash on Delivery (COD) in your dashboard for maximum checkout conversions.
         </p>
       </div>
 

@@ -83,8 +83,11 @@ export default function StorefrontClient({ store, products, ownerPlan }: Storefr
   // STRICT: COD option is ONLY enabled if the seller has enabled COD in their dashboard
   const hasCod = store.enableCod === true;
 
-  // ── LocalStorage Sync ──
+  // ── LocalStorage & Title Sync ──
   useEffect(() => {
+    if (typeof document !== 'undefined' && store?.name) {
+      document.title = `${store.name} — Instant Store`;
+    }
     try {
       const savedWishlist = localStorage.getItem(`instastore_wishlist_${store.id}`);
       if (savedWishlist) setWishlistIds(JSON.parse(savedWishlist));
@@ -94,7 +97,17 @@ export default function StorefrontClient({ store, products, ownerPlan }: Storefr
     } catch (e) {
       console.error('Storage sync error', e);
     }
-  }, [store.id]);
+  }, [store.id, store.name]);
+
+  const getProductHref = (prodId: string) => {
+    if (typeof window !== 'undefined') {
+      const host = window.location.host.toLowerCase();
+      if (host.includes(store.slug)) {
+        return `/product/${prodId}`;
+      }
+    }
+    return `/customerstore/${store.slug}/product/${prodId}`;
+  };
 
   const saveWishlist = (newIds: string[]) => {
     setWishlistIds(newIds);
@@ -527,7 +540,7 @@ Please confirm my order and shipping status! ✨`
               return (
                 <Link
                   key={product.id}
-                  href={`/customerstore/${store.slug}/product/${product.id}`}
+                  href={getProductHref(product.id)}
                   className="group cursor-pointer flex flex-col gap-2.5 rounded-lg hover:-translate-y-1 transition-all duration-200"
                 >
                   {/* Product Card Image Frame */}

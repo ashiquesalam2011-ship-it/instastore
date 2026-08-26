@@ -79,6 +79,11 @@ export default function ProductDetailPage() {
             setProduct(currentProd);
             setSelectedSize(currentProd.sizes?.[0] || '');
             setSelectedColor(currentProd.colors?.[0] || '');
+            if (typeof document !== 'undefined') {
+              document.title = `${currentProd.name} | ${storeData.name} — Instant Store`;
+            }
+          } else if (typeof document !== 'undefined') {
+            document.title = `${storeData.name} — Instant Store`;
           }
 
           if (userDoc && userDoc.exists()) {
@@ -105,6 +110,26 @@ export default function ProductDetailPage() {
 
     loadData();
   }, [slug, rawSlug, productId]);
+
+  const getStoreHomeHref = () => {
+    if (typeof window !== 'undefined') {
+      const host = window.location.host.toLowerCase();
+      if (host.includes(slug)) {
+        return '/';
+      }
+    }
+    return `/customerstore/${slug}`;
+  };
+
+  const getProductHref = (prodId: string) => {
+    if (typeof window !== 'undefined') {
+      const host = window.location.host.toLowerCase();
+      if (host.includes(slug)) {
+        return `/product/${prodId}`;
+      }
+    }
+    return `/customerstore/${slug}/product/${prodId}`;
+  };
 
   // Colors & Options
   const primaryColor = store?.primaryColor || '#1E1B4B';
@@ -308,7 +333,7 @@ Please confirm my order and shipping dispatch! ✨`
           This item might have been unlisted or removed.
         </p>
         <Link 
-          href={`/customerstore/${slug}`}
+          href={getStoreHomeHref()}
           className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-[#1E1B4B] text-white text-xs font-bold uppercase tracking-wider hover:opacity-90 transition-opacity"
         >
           <ArrowLeft size={16} /> Back to Store
@@ -334,7 +359,7 @@ Please confirm my order and shipping dispatch! ✨`
       >
         <div className="max-w-6xl mx-auto flex items-center justify-between gap-4">
           <Link 
-            href={`/customerstore/${slug}`} 
+            href={getStoreHomeHref()} 
             className="flex items-center gap-2 font-bold text-xs uppercase tracking-wider hover:opacity-80 transition-opacity"
             style={{ color: textColor }}
           >
@@ -366,7 +391,7 @@ Please confirm my order and shipping dispatch! ✨`
         
         {/* Breadcrumb */}
         <nav className="flex items-center gap-2 text-xs text-[#64748b] mb-6">
-          <Link href={`/customerstore/${slug}`} className="hover:text-[#0F172A]">Store Home</Link>
+          <Link href={getStoreHomeHref()} className="hover:text-[#0F172A]">Store Home</Link>
           <ChevronRight size={12} />
           <span className="text-[#0F172A] font-semibold truncate">{product.name}</span>
         </nav>
@@ -604,7 +629,7 @@ Please confirm my order and shipping dispatch! ✨`
                 More from {store.name}
               </h2>
               <Link 
-                href={`/customerstore/${slug}`} 
+                href={getStoreHomeHref()} 
                 className="text-xs font-bold text-[#1E1B4B] hover:underline"
               >
                 View All Items →
@@ -615,7 +640,7 @@ Please confirm my order and shipping dispatch! ✨`
               {relatedProducts.map(rel => (
                 <Link 
                   key={rel.id} 
-                  href={`/customerstore/${slug}/product/${rel.id}`}
+                  href={getProductHref(rel.id)}
                   className="group flex flex-col gap-2 rounded-lg"
                 >
                   <div className="aspect-[4/5] rounded-lg overflow-hidden border border-[#E8E6E1] bg-white group-hover:shadow-md transition-shadow">

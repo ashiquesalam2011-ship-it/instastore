@@ -48,8 +48,16 @@ export function middleware(request: NextRequest) {
   }
 
   // Internal rewrite: Map subdomain to storefront page
+  // If pathname already starts with /customerstore, do not double-prefix
+  if (url.pathname.startsWith(`/customerstore/${subdomain}`)) {
+    return NextResponse.rewrite(url);
+  }
+  if (url.pathname.startsWith('/customerstore/')) {
+    return NextResponse.rewrite(url);
+  }
+
   // e.g. host: glowwear.instant-store.in/ -> /customerstore/glowwear
-  // e.g. host: glowwear.instant-store.in/checkout -> /customerstore/glowwear/checkout
+  // e.g. host: glowwear.instant-store.in/product/123 -> /customerstore/glowwear/product/123
   const cleanPath = url.pathname === '/' ? '' : url.pathname;
   url.pathname = `/customerstore/${subdomain}${cleanPath}`;
   return NextResponse.rewrite(url);

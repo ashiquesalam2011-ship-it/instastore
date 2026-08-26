@@ -54,6 +54,7 @@ export async function createStore(ownerId: string, data: Partial<StoreData>) {
     fontFamily: 'Inter',
     showBanner: true,
     showWhatsappButton: true,
+    enableCod: false,
     createdAt: serverTimestamp(),
     updatedAt: serverTimestamp(),
   });

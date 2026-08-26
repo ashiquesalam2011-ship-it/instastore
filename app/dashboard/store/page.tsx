@@ -23,7 +23,7 @@ export default function MyStorePage() {
     email: '',
     address: '',
     upiId: '',
-    enableCod: true,
+    enableCod: false,
   });
 
   const logoRef = useRef<HTMLInputElement>(null);
@@ -310,7 +310,7 @@ export default function MyStorePage() {
             <label className="relative inline-flex items-center cursor-pointer shrink-0">
               <input 
                 type="checkbox" 
-                checked={storeData.enableCod ?? true} 
+                checked={Boolean(storeData.enableCod)} 
                 onChange={(e) => setStoreData(prev => ({ ...prev, enableCod: e.target.checked }))}
                 className="sr-only peer"
               />

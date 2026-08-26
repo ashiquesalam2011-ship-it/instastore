@@ -35,6 +35,9 @@ export default function StorefrontPage() {
 
         if (storeData) {
           setStore(storeData);
+          if (typeof document !== 'undefined') {
+            document.title = `${storeData.name} — Instant Store`;
+          }
           const [productsData, userDoc] = await Promise.all([
             getProducts(storeData.id),
             getDoc(doc(db, 'users', storeData.ownerId)).catch(() => null),
