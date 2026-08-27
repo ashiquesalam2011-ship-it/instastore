@@ -23,7 +23,7 @@ const sidebarItems = [
   { href: '/dashboard/settings', label: 'Settings', icon: Settings },
 ];
 
-const ADMIN_EMAILS = ['ashiquesalam2011@gmail.com', 'ashiqueesalam2011@gmail.com', 'ashiqesalam2011@gmail.com'];
+const ADMIN_EMAILS = ['support@instant-store.in', 'ashiquesalam2011@gmail.com', 'ashiqueesalam2011@gmail.com', 'ashiqesalam2011@gmail.com'];
 const ADMIN_PHONES = ['+917002386345', '7002386345'];
 
 export default function DashboardLayout({ children }: { children: React.ReactNode }) {

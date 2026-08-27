@@ -40,51 +40,50 @@ const pricingPlans = [
     name: "Basic",
     price: "₹499",
     period: "/month",
-    description: "Perfect for starting your social commerce journey.",
+    description: "Perfect for starting your social commerce storefront.",
     features: [
-      "Up to 50 products",
-      "UPI payment link integration",
-      "Basic WhatsApp order formatting",
-      "Standard theme customization",
-      "Email support"
+      "Store website link (.instant-store.in)",
+      "Up to 20 products catalog",
+      "Direct WhatsApp order checkout",
+      "Custom brand colors & styling",
+      "Cash on Delivery (COD) toggle support"
     ],
     popular: false,
-    ctaText: "Start Free Trial",
-    ctaLink: "/auth"
+    ctaText: "Start Free Store",
+    ctaLink: "/signup"
   },
   {
     name: "Growth",
     price: "₹1,499",
     period: "/month",
-    description: "For growing brands with steady daily orders.",
+    description: "For scaling Instagram & WhatsApp sellers.",
     features: [
-      "Unlimited products",
-      "Direct WhatsApp checkout",
-      "Abandoned cart recovery",
-      "Advanced analytics dashboard",
-      "Custom domain support",
+      "Everything in Basic",
+      "Up to 50 products catalog",
+      "Dedicated Product Pages & Size Charts",
+      "Wishlist & Multi-item Cart bag",
       "Priority WhatsApp support"
     ],
     popular: true,
-    ctaText: "Get Started Now",
-    ctaLink: "/auth"
+    ctaText: "Start Growth Plan",
+    ctaLink: "/signup"
   },
   {
     name: "Pro",
     price: "₹3,499",
     period: "/month",
-    description: "Advanced tools for high-volume merchants.",
+    description: "Full power social commerce for high-volume stores.",
     features: [
       "Everything in Growth",
-      "Multiple staff accounts",
-      "API access & webhooks",
-      "Inventory management sync",
-      "White-label checkout",
-      "Dedicated account manager"
+      "Up to 100 products catalog",
+      "Direct UPI & QR payment collection",
+      "0% platform commission on sales",
+      "Complete Order management dashboard",
+      "VIP priority support"
     ],
     popular: false,
-    ctaText: "Contact Sales",
-    ctaLink: "mailto:sales@instastore.in"
+    ctaText: "Launch Pro Store",
+    ctaLink: "/signup"
   }
 ];
 
@@ -485,18 +484,18 @@ export default async function LandingPage() {
                 <ul className="space-y-3">
                   <li><Link href="#features" className="text-[var(--fg-secondary)] hover:text-[var(--accent-indigo)] text-sm transition-colors">Features</Link></li>
                   <li><Link href="#pricing" className="text-[var(--fg-secondary)] hover:text-[var(--accent-indigo)] text-sm transition-colors">Pricing</Link></li>
-                  <li><Link href="/auth" className="text-[var(--fg-secondary)] hover:text-[var(--accent-indigo)] text-sm transition-colors">Dashboard</Link></li>
+                  <li><Link href="/login" className="text-[var(--fg-secondary)] hover:text-[var(--accent-indigo)] text-sm transition-colors">Seller Dashboard</Link></li>
                   <li><Link href="#demo-preview" className="text-[var(--fg-secondary)] hover:text-[var(--accent-indigo)] text-sm transition-colors">Live Demo</Link></li>
                 </ul>
               </div>
               
               <div>
-                <h4 className="font-bold mb-4">Connect</h4>
+                <h4 className="font-bold mb-4">Connect & Help</h4>
                 <ul className="space-y-3">
-                  <li><a href="#" className="text-[var(--fg-secondary)] hover:text-[var(--accent-indigo)] text-sm transition-colors">Instagram</a></li>
-                  <li><a href="#" className="text-[var(--fg-secondary)] hover:text-[var(--accent-indigo)] text-sm transition-colors">WhatsApp Support</a></li>
-                  <li><a href="#" className="text-[var(--fg-secondary)] hover:text-[var(--accent-indigo)] text-sm transition-colors">Twitter / X</a></li>
-                  <li><a href="#" className="text-[var(--fg-secondary)] hover:text-[var(--accent-indigo)] text-sm transition-colors">Contact Us</a></li>
+                  <li><a href="mailto:support@instant-store.in" className="text-[var(--fg-secondary)] hover:text-[var(--accent-indigo)] text-sm transition-colors">support@instant-store.in</a></li>
+                  <li><Link href="/signup" className="text-[var(--fg-secondary)] hover:text-[var(--accent-indigo)] text-sm transition-colors">Create Free Store</Link></li>
+                  <li><Link href="/login" className="text-[var(--fg-secondary)] hover:text-[var(--accent-indigo)] text-sm transition-colors">Merchant Login</Link></li>
+                  <li><a href="mailto:support@instant-store.in" className="text-[var(--fg-secondary)] hover:text-[var(--accent-indigo)] text-sm transition-colors">Contact Support</a></li>
                 </ul>
               </div>
             </div>
@@ -506,7 +505,7 @@ export default async function LandingPage() {
                 © {new Date().getFullYear()} Instant Store. All rights reserved.
               </p>
               <div className="flex items-center gap-2 text-sm text-[var(--fg-muted)]">
-                Built by <span className="font-medium text-[var(--fg-primary)]">Ashique Salam</span>
+                Direct Help: <a href="mailto:support@instant-store.in" className="font-bold text-[var(--accent-indigo)] hover:underline">support@instant-store.in</a>
               </div>
             </div>
           </div>

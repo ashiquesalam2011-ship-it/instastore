@@ -15,7 +15,7 @@ import { uploadFile } from '@/lib/store-operations';
 import { getPlatformSettings, updatePlatformSettings } from '@/lib/admin-operations';
 import toast from 'react-hot-toast';
 
-const ADMIN_EMAILS = ['ashiquesalam2011@gmail.com', 'ashiqueesalam2011@gmail.com', 'ashiqesalam2011@gmail.com'];
+const ADMIN_EMAILS = ['support@instant-store.in', 'ashiquesalam2011@gmail.com', 'ashiqueesalam2011@gmail.com', 'ashiqesalam2011@gmail.com'];
 const ADMIN_PHONES = ['+917002386345', '7002386345'];
 
 export default function AdminDashboard() {
