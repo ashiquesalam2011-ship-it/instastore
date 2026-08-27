@@ -24,15 +24,23 @@ export interface UserData {
   createdAt: any;
 }
 
+export interface UserStoreSummary {
+  id: string;
+  name: string;
+  slug: string;
+}
+
 interface AuthContextType {
   user: User | null;
   userData: UserData | null;
+  userStores: UserStoreSummary[];
   loading: boolean;
   login: (email: string, password: string) => Promise<void>;
   signup: (email: string, password: string, fullName: string, phone: string) => Promise<void>;
   logout: () => Promise<void>;
   resetPassword: (email: string) => Promise<void>;
   signInWithGoogle: () => Promise<void>;
+  switchStore: (storeId: string) => Promise<void>;
 }
 
 const AuthContext = createContext<AuthContextType>({} as AuthContextType);
@@ -40,6 +48,7 @@ const AuthContext = createContext<AuthContextType>({} as AuthContextType);
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
   const [userData, setUserData] = useState<UserData | null>(null);
+  const [userStores, setUserStores] = useState<UserStoreSummary[]>([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -70,6 +79,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
           storeId: 'vLpHtHCFM2Jh41S1J2Rd',
           createdAt: new Date(),
         });
+        setUserStores([{ id: 'vLpHtHCFM2Jh41S1J2Rd', name: 'GLOW WEAR', slug: 'glowwear' }]);
         setLoading(false);
         return;
       }
@@ -97,15 +107,44 @@ export function AuthProvider({ children }: { children: ReactNode }) {
             await setDoc(userDocRef, uData);
           }
 
-          // Auto-link storeId if missing in user doc
-          if (!uData.storeId) {
-            const storesQuery = query(collection(db, 'stores'), where('ownerId', '==', user.uid));
-            const storeSnap = await getDocs(storesQuery);
-            if (!storeSnap.empty) {
-              const foundStoreId = storeSnap.docs[0].id;
-              uData.storeId = foundStoreId;
-              await updateDoc(userDocRef, { storeId: foundStoreId });
+          // Fetch all stores owned by this user
+          const storesQuery = query(collection(db, 'stores'), where('ownerId', '==', user.uid));
+          const storeSnap = await getDocs(storesQuery);
+          const storesList: UserStoreSummary[] = [];
+          storeSnap.forEach(docSnap => {
+            const d = docSnap.data();
+            storesList.push({ id: docSnap.id, name: d.name || 'My Store', slug: d.slug || '' });
+          });
+          setUserStores(storesList);
+
+          // Determine preferred active store
+          let activeStoreId = typeof window !== 'undefined' ? localStorage.getItem('active_store_id') : null;
+          
+          // Verify if activeStoreId belongs to user
+          if (activeStoreId && !storesList.some(s => s.id === activeStoreId)) {
+            activeStoreId = null;
+          }
+
+          // If no active store selected in localStorage:
+          if (!activeStoreId) {
+            // If user has Glowwear store, prioritize Glowwear
+            const glowStore = storesList.find(s => s.slug === 'glowwear' || s.id === 'vLpHtHCFM2Jh41S1J2Rd');
+            if (glowStore) {
+              activeStoreId = glowStore.id;
+            } else if (uData.storeId && storesList.some(s => s.id === uData.storeId)) {
+              activeStoreId = uData.storeId;
+            } else if (storesList.length > 0) {
+              activeStoreId = storesList[0].id;
             }
+          }
+
+          if (activeStoreId && activeStoreId !== uData.storeId) {
+            uData.storeId = activeStoreId;
+            await updateDoc(userDocRef, { storeId: activeStoreId });
+          }
+
+          if (activeStoreId && typeof window !== 'undefined') {
+            localStorage.setItem('active_store_id', activeStoreId);
           }
 
           setUserData(uData);
@@ -114,11 +153,23 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         }
       } else {
         setUserData(null);
+        setUserStores([]);
       }
       setLoading(false);
     });
     return () => unsubscribe();
   }, []);
+
+  const switchStore = async (newStoreId: string) => {
+    if (!user || !newStoreId) return;
+    if (typeof window !== 'undefined') {
+      localStorage.setItem('active_store_id', newStoreId);
+    }
+    const userDocRef = doc(db, 'users', user.uid);
+    await updateDoc(userDocRef, { storeId: newStoreId });
+    setUserData(prev => prev ? { ...prev, storeId: newStoreId } : null);
+    window.location.reload();
+  };
 
   const login = async (email: string, password: string) => {
     if (typeof window !== 'undefined') {
@@ -150,6 +201,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const logout = async () => {
     if (typeof window !== 'undefined') {
       sessionStorage.removeItem('demo_mode');
+      localStorage.removeItem('active_store_id');
     }
     await signOut(auth);
   };
@@ -179,7 +231,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   };
 
   return (
-    <AuthContext.Provider value={{ user, userData, loading, login, signup, logout, resetPassword, signInWithGoogle }}>
+    <AuthContext.Provider value={{ user, userData, userStores, loading, login, signup, logout, resetPassword, signInWithGoogle, switchStore }}>
       {children}
     </AuthContext.Provider>
   );

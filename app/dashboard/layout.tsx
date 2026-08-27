@@ -29,7 +29,7 @@ const ADMIN_PHONES = ['+917002386345', '7002386345'];
 export default function DashboardLayout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const router = useRouter();
-  const { user, userData, loading, logout } = useAuth();
+  const { user, userData, userStores, switchStore, loading, logout } = useAuth();
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [profileOpen, setProfileOpen] = useState(false);
 
@@ -73,16 +73,47 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
     menuItems.push({ href: '/dashboard/admin', label: 'Admin', icon: ShieldAlert });
   }
 
+  const currentStore = userStores.find(s => s.id === userData?.storeId) || userStores[0];
+
   return (
     <div className="min-h-screen bg-[var(--bg-primary)] text-[var(--fg-primary)] flex relative overflow-hidden">
       {/* ── Sidebar (Desktop) ── */}
       <aside className="hidden md:flex fixed left-0 top-0 bottom-0 w-72 bg-white border-r border-[var(--border-color)] flex-col z-40 shadow-sm">
         {/* Logo */}
-        <div className="p-6 pb-8">
+        <div className="p-6 pb-5">
           <Link href="/" className="inline-block hover:opacity-90 transition-opacity">
             <BrandLogo size="md" />
           </Link>
         </div>
+
+        {/* Store Selector (Switch between Glowwear, etc.) */}
+        {userStores.length > 0 && (
+          <div className="px-5 mb-5">
+            <div className="p-3 rounded-lg border border-[var(--border-color)] bg-[var(--bg-surface)]">
+              <div className="flex items-center justify-between mb-1.5">
+                <span className="text-[9px] font-extrabold uppercase tracking-widest text-[var(--fg-muted)]">Active Store</span>
+                <span className="w-2 h-2 rounded-full bg-[#059669] animate-pulse" />
+              </div>
+              {userStores.length > 1 ? (
+                <select
+                  value={userData?.storeId || currentStore?.id || ''}
+                  onChange={(e) => switchStore(e.target.value)}
+                  className="w-full bg-white border border-[var(--border-color)] rounded-md px-2.5 py-1.5 text-xs font-bold text-[#0F172A] focus:outline-none focus:border-[#1E1B4B] cursor-pointer"
+                >
+                  {userStores.map(st => (
+                    <option key={st.id} value={st.id}>
+                      {st.name} ({st.slug})
+                    </option>
+                  ))}
+                </select>
+              ) : (
+                <div className="font-extrabold text-xs text-[#0F172A] truncate">
+                  {currentStore?.name} <span className="text-[10px] text-[#64748b]">({currentStore?.slug})</span>
+                </div>
+              )}
+            </div>
+          </div>
+        )}
 
         {/* Nav Links */}
         <nav className="flex-1 px-4 space-y-1.5 overflow-y-auto no-scrollbar">
