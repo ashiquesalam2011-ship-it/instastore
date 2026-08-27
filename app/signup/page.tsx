@@ -5,6 +5,7 @@ import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import Image from 'next/image';
 import { useAuth } from '@/lib/auth-context';
+import { auth } from '@/lib/firebase';
 import { createStore, updateStore, getStoreBySlug } from '@/lib/store-operations';
 import { ArrowRight, ArrowLeft, Eye, EyeOff, Loader2, Check, Store, Tag, Link2, MessageCircle } from 'lucide-react';
 import toast from 'react-hot-toast';
@@ -96,13 +97,14 @@ export default function SignupPage() {
       toast.error('Store link is not available');
       return;
     }
-    if (!user) {
-      toast.error('User not authenticated');
+    const currentUid = auth.currentUser?.uid || user?.uid;
+    if (!currentUid) {
+      toast.error('User not authenticated. Please try signing up again.');
       return;
     }
     setLoading(true);
     try {
-      const newStoreId = await createStore(user.uid, { name: storeName, slug: storeSlug });
+      const newStoreId = await createStore(currentUid, { name: storeName, slug: storeSlug });
       setStoreId(newStoreId);
       setStep(3);
     } catch (err: any) {

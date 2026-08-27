@@ -10,7 +10,7 @@ import {
   sendPasswordResetEmail,
   updateProfile,
 } from 'firebase/auth';
-import { doc, setDoc, getDoc, serverTimestamp, Timestamp } from 'firebase/firestore';
+import { doc, setDoc, getDoc, getDocs, collection, query, where, updateDoc, serverTimestamp, Timestamp } from 'firebase/firestore';
 import { auth, db } from './firebase';
 
 export interface UserData {
@@ -78,9 +78,39 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     const unsubscribe = onAuthStateChanged(auth, async (user) => {
       setUser(user);
       if (user) {
-        const userDoc = await getDoc(doc(db, 'users', user.uid));
-        if (userDoc.exists()) {
-          setUserData(userDoc.data() as UserData);
+        try {
+          const userDocRef = doc(db, 'users', user.uid);
+          const userDoc = await getDoc(userDocRef);
+          let uData: UserData | null = userDoc.exists() ? (userDoc.data() as UserData) : null;
+
+          if (!uData) {
+            const trialEnd = new Date(Date.now() + 14 * 24 * 60 * 60 * 1000);
+            uData = {
+              uid: user.uid,
+              email: user.email || '',
+              fullName: user.displayName || 'Merchant',
+              phone: user.phoneNumber || '',
+              plan: 'growth',
+              trialExpiresAt: Timestamp.fromDate(trialEnd),
+              createdAt: serverTimestamp(),
+            };
+            await setDoc(userDocRef, uData);
+          }
+
+          // Auto-link storeId if missing in user doc
+          if (!uData.storeId) {
+            const storesQuery = query(collection(db, 'stores'), where('ownerId', '==', user.uid));
+            const storeSnap = await getDocs(storesQuery);
+            if (!storeSnap.empty) {
+              const foundStoreId = storeSnap.docs[0].id;
+              uData.storeId = foundStoreId;
+              await updateDoc(userDocRef, { storeId: foundStoreId });
+            }
+          }
+
+          setUserData(uData);
+        } catch (e) {
+          console.error("Auth context user sync error:", e);
         }
       } else {
         setUserData(null);
