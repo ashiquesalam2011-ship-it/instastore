@@ -216,6 +216,103 @@ export default function BillingPage() {
     }
   };
 
+  const handleStartTrial = async (plan: string) => {
+    if (!user) {
+      toast.error('Please log in to start trial');
+      return;
+    }
+    setIsProcessing(true);
+    try {
+      const res = await fetch('/api/create-subscription', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          plan,
+          userId: user.uid,
+        }),
+      });
+
+      const data = await res.json();
+      if (!res.ok) {
+        throw new Error(data.details || data.error || 'Failed to initialize trial');
+      }
+
+      if (typeof window.Razorpay === 'undefined') {
+        throw new Error('Razorpay SDK failed to load. Please check your connection.');
+      }
+
+      const razorpayKey = process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID?.trim();
+      if (!razorpayKey) {
+        throw new Error('Razorpay Key ID is missing in configuration.');
+      }
+
+      const isSub = data.type === 'subscription';
+      const options: any = {
+        key: razorpayKey,
+        name: 'Instant Store',
+        description: `14-Day Free Trial (${plan.toUpperCase()}) — ₹2 Refundable Verification`,
+        image: '/logo.png',
+        prefill: {
+          name: user.displayName || '',
+          email: user.email || '',
+        },
+        theme: {
+          color: '#1E1B4B',
+        },
+        handler: async (response: any) => {
+          try {
+            const userRef = doc(db, 'users', user.uid);
+            const trialEnd = new Date(Date.now() + 14 * 24 * 60 * 60 * 1000);
+            await updateDoc(userRef, {
+              plan,
+              trialExpiresAt: trialEnd.toISOString(),
+              subscriptionId: response.razorpay_subscription_id || data.subscriptionId || response.razorpay_payment_id,
+              autoRenew: true,
+            });
+
+            await addPlatformPayment({
+              userId: user.uid,
+              userEmail: user.email,
+              plan,
+              amount: 2,
+              termMonths: 1,
+              autoRenew: true,
+            });
+
+            toast.success(`🎉 14-Day Free Trial activated! ₹2 auth will be refunded.`);
+            setShowConfirmModal(false);
+            setTimeout(() => window.location.reload(), 1500);
+          } catch (err: any) {
+            console.error('Trial activation error:', err);
+            toast.error('Trial authorization succeeded but plan setup failed.');
+          }
+        },
+        modal: {
+          ondismiss: () => setIsProcessing(false),
+        },
+      };
+
+      if (isSub) {
+        options.subscription_id = data.subscriptionId;
+      } else {
+        options.order_id = data.orderId;
+        options.amount = data.amount;
+        options.currency = data.currency;
+      }
+
+      const rzp = new window.Razorpay(options);
+      rzp.on('payment.failed', (response: any) => {
+        toast.error(`Trial authorization failed: ${response.error.description || 'Please try again'}`);
+        setIsProcessing(false);
+      });
+      rzp.open();
+    } catch (err: any) {
+      console.error('Trial setup error:', err);
+      toast.error(err.message || 'Trial setup failed');
+      setIsProcessing(false);
+    }
+  };
+
   const getPlanIcon = () => {
     switch (currentPlan) {
       case 'pro': return <Crown size={24} className="text-[#D97706]" />;
@@ -361,9 +458,21 @@ export default function BillingPage() {
                 Current Plan
               </div>
             ) : (
-              <button id="upgrade-basic-btn" onClick={() => handleUpgradeClick('basic')} className="btn-secondary w-full flex items-center justify-center font-bold uppercase tracking-wider text-xs cursor-pointer min-h-[44px]">
-                Upgrade Now <ArrowRight size={14} className="ml-1" />
-              </button>
+              <div className="flex flex-col gap-2.5">
+                <button
+                  onClick={() => handleStartTrial('basic')}
+                  disabled={isProcessing}
+                  className="btn-primary w-full flex items-center justify-center font-bold uppercase tracking-wider text-xs cursor-pointer min-h-[44px] shadow-sm"
+                >
+                  ✨ Start 14-Day Free Trial (₹2 Auth)
+                </button>
+                <button
+                  onClick={() => handleUpgradeClick('basic')}
+                  className="btn-secondary w-full flex items-center justify-center font-bold uppercase tracking-wider text-[11px] cursor-pointer min-h-[38px]"
+                >
+                  Prepay Term & Save →
+                </button>
+              </div>
             )}
           </div>
 
@@ -411,9 +520,21 @@ export default function BillingPage() {
                 ✨ Current Plan
               </div>
             ) : (
-              <button id="upgrade-growth-btn" onClick={() => handleUpgradeClick('growth')} className="btn-primary w-full flex items-center justify-center font-bold uppercase tracking-wider text-xs relative z-10 shadow-sm cursor-pointer min-h-[44px]">
-                Upgrade Now <ArrowRight size={14} className="ml-1" />
-              </button>
+              <div className="flex flex-col gap-2.5 relative z-10">
+                <button
+                  onClick={() => handleStartTrial('growth')}
+                  disabled={isProcessing}
+                  className="btn-primary w-full flex items-center justify-center font-bold uppercase tracking-wider text-xs shadow-md cursor-pointer min-h-[44px]"
+                >
+                  ✨ Start 14-Day Free Trial (₹2 Auth)
+                </button>
+                <button
+                  onClick={() => handleUpgradeClick('growth')}
+                  className="btn-secondary w-full flex items-center justify-center font-bold uppercase tracking-wider text-[11px] cursor-pointer min-h-[38px]"
+                >
+                  Prepay Term & Save →
+                </button>
+              </div>
             )}
           </div>
 
@@ -461,9 +582,21 @@ export default function BillingPage() {
                 👑 Current Plan
               </div>
             ) : (
-              <button id="upgrade-pro-btn" onClick={() => handleUpgradeClick('pro')} className="btn-secondary w-full flex items-center justify-center font-bold uppercase tracking-wider text-xs relative z-10 hover:bg-[var(--accent-amber-light)] hover:text-[#D97706] hover:border-[#D97706]/20 cursor-pointer min-h-[44px]">
-                <Sparkles size={14} className="inline mr-1" /> Upgrade Now <ArrowRight size={14} className="inline ml-1" />
-              </button>
+              <div className="flex flex-col gap-2.5 relative z-10">
+                <button
+                  onClick={() => handleStartTrial('pro')}
+                  disabled={isProcessing}
+                  className="w-full bg-[#D97706] hover:bg-[#B45309] text-white flex items-center justify-center font-bold uppercase tracking-wider text-xs shadow-md rounded-lg cursor-pointer min-h-[44px]"
+                >
+                  <Crown size={14} className="inline mr-1" /> Start 14-Day Free Trial (₹2 Auth)
+                </button>
+                <button
+                  onClick={() => handleUpgradeClick('pro')}
+                  className="btn-secondary w-full flex items-center justify-center font-bold uppercase tracking-wider text-[11px] cursor-pointer min-h-[38px]"
+                >
+                  Prepay Term & Save →
+                </button>
+              </div>
             )}
           </div>
         </div>
