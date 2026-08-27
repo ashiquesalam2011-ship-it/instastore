@@ -507,8 +507,12 @@ export default async function LandingPage() {
               <p className="text-sm text-[var(--fg-muted)]">
                 © {new Date().getFullYear()} Instant Store. All rights reserved.
               </p>
-              <div className="flex items-center gap-2 text-sm text-[var(--fg-muted)]">
-                Direct Help: <a href="mailto:support@instant-store.in" className="font-bold text-[var(--accent-indigo)] hover:underline">support@instant-store.in</a>
+              <div className="flex items-center gap-4 text-xs text-[var(--fg-muted)]">
+                <Link href="/privacy" className="hover:underline">Privacy Policy</Link>
+                <span>•</span>
+                <Link href="/terms" className="hover:underline">Terms of Service</Link>
+                <span>•</span>
+                <a href="mailto:support@instant-store.in" className="font-bold text-[var(--accent-indigo)] hover:underline">support@instant-store.in</a>
               </div>
             </div>
           </div>
