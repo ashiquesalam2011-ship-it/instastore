@@ -10,17 +10,18 @@ import {
   sendPasswordResetEmail,
   updateProfile,
 } from 'firebase/auth';
-import { doc, setDoc, getDoc, serverTimestamp } from 'firebase/firestore';
+import { doc, setDoc, getDoc, serverTimestamp, Timestamp } from 'firebase/firestore';
 import { auth, db } from './firebase';
 
-interface UserData {
+export interface UserData {
   uid: string;
   email: string;
   fullName: string;
   phone: string;
   plan: 'none' | 'basic' | 'growth' | 'pro';
   storeId?: string;
-  createdAt: Date;
+  trialExpiresAt?: any;
+  createdAt: any;
 }
 
 interface AuthContextType {
@@ -102,12 +103,16 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }
     const cred = await createUserWithEmailAndPassword(auth, email, password);
     await updateProfile(cred.user, { displayName: fullName });
+    
+    // 14-Day Free Trial Auto-Activation
+    const trialEnd = new Date(Date.now() + 14 * 24 * 60 * 60 * 1000);
     await setDoc(doc(db, 'users', cred.user.uid), {
       uid: cred.user.uid,
       email,
       fullName,
       phone,
-      plan: 'none',
+      plan: 'growth',
+      trialExpiresAt: Timestamp.fromDate(trialEnd),
       createdAt: serverTimestamp(),
     });
   };
@@ -130,12 +135,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     
     const userDoc = await getDoc(doc(db, 'users', cred.user.uid));
     if (!userDoc.exists()) {
+      const trialEnd = new Date(Date.now() + 14 * 24 * 60 * 60 * 1000);
       await setDoc(doc(db, 'users', cred.user.uid), {
         uid: cred.user.uid,
         email: cred.user.email,
         fullName: cred.user.displayName || 'Google User',
         phone: cred.user.phoneNumber || '',
-        plan: 'none',
+        plan: 'growth',
+        trialExpiresAt: Timestamp.fromDate(trialEnd),
         createdAt: serverTimestamp(),
       });
     }

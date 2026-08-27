@@ -38,31 +38,33 @@ export const metadata: Metadata = {
 const pricingPlans = [
   {
     name: "Basic",
-    price: "₹499",
+    price: "₹299",
     period: "/month",
-    description: "Perfect for starting your social commerce storefront.",
+    description: "Perfect for starting your Instagram & WhatsApp shop.",
     features: [
-      "Store website link (.instant-store.in)",
-      "Up to 20 products catalog",
-      "Direct WhatsApp order checkout",
-      "Custom brand colors & styling",
-      "Cash on Delivery (COD) toggle support"
+      "Store subdomain (.instant-store.in)",
+      "Up to 25 products catalog",
+      "Direct 1-click WhatsApp order formatting",
+      "Cash on Delivery (COD) toggle support",
+      "Standard brand theme styling",
+      "Basic sales analytics"
     ],
     popular: false,
-    ctaText: "Start Free Store",
+    ctaText: "Start 14-Day Free Trial",
     ctaLink: "/signup"
   },
   {
     name: "Growth",
-    price: "₹1,499",
+    price: "₹799",
     period: "/month",
-    description: "For scaling Instagram & WhatsApp sellers.",
+    description: "For scaling sellers wanting limitless sales and rich catalogs.",
     features: [
       "Everything in Basic",
-      "Up to 50 products catalog",
+      "🔥 Unlimited Products (0 Restrictions)",
       "Dedicated Product Pages & Size Charts",
-      "Wishlist & Multi-item Cart bag",
-      "Priority WhatsApp support"
+      "Multi-item Shopping Bag & Wishlist",
+      "14-Day Free Trial included",
+      "Priority WhatsApp seller support"
     ],
     popular: true,
     ctaText: "Start Growth Plan",
@@ -70,16 +72,17 @@ const pricingPlans = [
   },
   {
     name: "Pro",
-    price: "₹3,499",
+    price: "₹1,499",
     period: "/month",
-    description: "Full power social commerce for high-volume stores.",
+    description: "The ultimate power pack: Direct 0% fee UPI payments & CRM.",
     features: [
       "Everything in Growth",
-      "Up to 100 products catalog",
-      "Direct UPI & QR payment collection",
-      "0% platform commission on sales",
-      "Complete Order management dashboard",
-      "VIP priority support"
+      "⚡ Direct 1-Tap UPI & QR Payments (0% Fee)",
+      "Instant money settlement to your UPI ID",
+      "Live Order Tracking & CRM Dashboard",
+      "Custom CSS Styling & Advanced Visuals",
+      "High-converting FOMO conversion badges",
+      "VIP 24/7 Dedicated Support"
     ],
     popular: false,
     ctaText: "Launch Pro Store",
@@ -97,16 +100,16 @@ const faqs = [
     answer: "You have complete flexibility: accept instant 0% commission payments directly to your bank account via UPI QR, or easily enable Cash on Delivery (COD) in your merchant settings."
   },
   {
-    question: "Can I use my own custom domain?",
-    answer: "Yes, custom domain support is available on our Growth and Pro plans. You can easily connect your existing domain (like yourbrand.com)."
+    question: "What web address / link will my store get?",
+    answer: "Every store gets a fast, memorable branded link like yourbrand.instant-store.in ready to paste directly into your Instagram Bio, WhatsApp catalog, and social bios."
   },
   {
     question: "What happens when I hit my product limit?",
-    answer: "If you're on the Basic plan, you'll be notified when you approach the 50 product limit. You can easily upgrade to the Growth plan which offers unlimited products."
+    answer: "The Basic plan includes up to 25 products. Growth and Pro plans give you 100% Unlimited Products so your catalog can expand without limits."
   },
   {
     question: "Is there a free trial?",
-    answer: "Yes, all plans come with a 14-day free trial so you can test the platform and see the results for yourself before committing."
+    answer: "Yes! Every new merchant gets an instant 14-day full-access free trial on signup with zero credit card required."
   }
 ];
 

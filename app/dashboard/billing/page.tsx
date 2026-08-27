@@ -20,29 +20,36 @@ declare global {
 }
 
 const basicFeatures = [
-  'Store website link',
-  'Up to 20 products catalog',
-  'WhatsApp orders',
-  'Custom colors & branding',
+  'Store subdomain (.instant-store.in)',
+  'Up to 25 products catalog',
+  'WhatsApp 1-click order checkout',
+  'Cash on Delivery (COD) toggle support',
+  'Custom brand colors & styling',
 ];
 
 const growthFeatures = [
   'Everything in Basic',
-  'Up to 50 products catalog',
-  'Priority support',
+  '🔥 Unlimited Products (No Product Limits)',
+  'Dedicated Product Pages & Size Charts',
+  'Multi-item Shopping Bag & Wishlist',
+  '14-Day Free Trial included',
+  'Priority WhatsApp merchant support',
 ];
 
 const proFeatures = [
   'Everything in Growth',
-  'Up to 100 products catalog',
-  'Online UPI payments',
-  'Order tracking system',
+  '⚡ Direct 1-Tap UPI & QR Payments (0% Fee)',
+  'Instant settlement directly to your UPI ID',
+  'Live Order Tracking & Management CRM',
+  'Custom CSS Styling & Advanced Visual Themes',
+  'High-converting FOMO conversion badges',
+  'VIP 24/7 Priority Support',
 ];
 
 const planPrices: Record<string, number> = {
-  basic: 499,
-  growth: 1499,
-  pro: 3499,
+  basic: 299,
+  growth: 799,
+  pro: 1499,
 };
 
 const terms = [
@@ -229,10 +236,10 @@ export default function BillingPage() {
 
   const getPlanDesc = () => {
     switch (currentPlan) {
-      case 'pro': return '₹3499/month • Up to 100 products & UPI';
-      case 'growth': return '₹1499/month • Up to 50 products';
-      case 'basic': return '₹499/month • Up to 20 products';
-      default: return 'Select a plan and term to activate your store.';
+      case 'pro': return '₹1,499/month • Unlimited products, Direct UPI & QR, Custom CSS & Live CRM';
+      case 'growth': return '₹799/month • Unlimited products, Dedicated product pages, Cart & Wishlist';
+      case 'basic': return '₹299/month • Up to 25 products & WhatsApp checkout';
+      default: return 'Select a plan or enjoy your 14-day free trial.';
     }
   };
 

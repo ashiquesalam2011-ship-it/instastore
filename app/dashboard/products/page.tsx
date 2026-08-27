@@ -59,13 +59,14 @@ export default function ProductsPage() {
   const currentPlan = userData?.plan || 'none';
 
   const productLimits: Record<string, number> = {
-    none: 0,
-    basic: 20,
-    growth: 50,
-    pro: 100,
+    none: 25,
+    basic: 25,
+    growth: 999999,
+    pro: 999999,
   };
-  const limit = productLimits[currentPlan] || 0;
-  const canAddProduct = products.length < limit;
+  const limit = productLimits[currentPlan] || 25;
+  const isUnlimited = limit > 1000;
+  const canAddProduct = isUnlimited || products.length < limit;
 
   useEffect(() => {
     if (storeId) fetchProducts();

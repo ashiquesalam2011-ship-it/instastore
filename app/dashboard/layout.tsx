@@ -117,7 +117,11 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
               </div>
               <div className="flex-1 text-left min-w-0">
                 <p className="text-xs font-bold truncate leading-tight text-[var(--fg-primary)]">{user.displayName || 'User'}</p>
-                <p className="text-[9px] font-bold uppercase tracking-widest text-[var(--accent-indigo)] mt-0.5">{userData?.plan || 'Starter'}</p>
+                <p className="text-[9px] font-extrabold uppercase tracking-wider text-[var(--accent-emerald)] mt-0.5">
+                  {userData?.trialExpiresAt && (new Date(userData.trialExpiresAt.toDate?.() || userData.trialExpiresAt).getTime() > Date.now())
+                    ? `✨ Trial (${Math.max(1, Math.ceil((new Date(userData.trialExpiresAt.toDate?.() || userData.trialExpiresAt).getTime() - Date.now()) / (1000 * 60 * 60 * 24)))}d left)`
+                    : (userData?.plan || 'Starter')}
+                </p>
               </div>
               <ChevronDown size={14} className={`text-[var(--fg-muted)] shrink-0 transition-transform ${profileOpen ? 'rotate-180' : ''}`} />
             </button>
