@@ -10,7 +10,7 @@ import {
   sendPasswordResetEmail,
   updateProfile,
 } from 'firebase/auth';
-import { doc, setDoc, getDoc, getDocs, collection, query, where, updateDoc, serverTimestamp, Timestamp } from 'firebase/firestore';
+import { doc, setDoc, getDoc, getDocs, deleteDoc, collection, query, where, updateDoc, serverTimestamp, Timestamp } from 'firebase/firestore';
 import { auth, db } from './firebase';
 
 export interface UserData {
@@ -111,40 +111,43 @@ export function AuthProvider({ children }: { children: ReactNode }) {
           const storesQuery = query(collection(db, 'stores'), where('ownerId', '==', user.uid));
           const storeSnap = await getDocs(storesQuery);
           const storesList: UserStoreSummary[] = [];
-          storeSnap.forEach(docSnap => {
+
+          for (const docSnap of storeSnap.docs) {
             const d = docSnap.data();
-            storesList.push({ id: docSnap.id, name: d.name || 'My Store', slug: d.slug || '' });
-          });
+            const slug = (d.slug || '').toLowerCase();
+            const storeId = docSnap.id;
+
+            // Permanently delete OG and OIIOI if found
+            if (slug === 'og' || slug === 'oiioi' || storeId === 'fRMeajBerY9re1KssE9Q' || storeId === 'LAQE5FhAIaw2kP2izHpR') {
+              try {
+                await deleteDoc(doc(db, 'stores', storeId));
+                console.log(`Auto-deleted extra store: ${storeId} (${slug})`);
+              } catch (delErr) {
+                console.warn('Could not auto-delete extra store:', delErr);
+              }
+              continue; // Skip adding to userStores
+            }
+
+            storesList.push({ id: storeId, name: d.name || 'My Store', slug: d.slug || '' });
+          }
+
           setUserStores(storesList);
 
-          // Determine preferred active store
-          let activeStoreId = typeof window !== 'undefined' ? localStorage.getItem('active_store_id') : null;
-          
-          // Verify if activeStoreId belongs to user
-          if (activeStoreId && !storesList.some(s => s.id === activeStoreId)) {
-            activeStoreId = null;
+          // Force active store to Glowwear if available
+          let activeStoreId: string | null = null;
+          const glowStore = storesList.find(s => s.slug === 'glowwear' || s.id === 'vLpHtHCFM2Jh41S1J2Rd');
+          if (glowStore) {
+            activeStoreId = glowStore.id;
+          } else if (storesList.length > 0) {
+            activeStoreId = storesList[0].id;
           }
 
-          // If no active store selected in localStorage:
-          if (!activeStoreId) {
-            // If user has Glowwear store, prioritize Glowwear
-            const glowStore = storesList.find(s => s.slug === 'glowwear' || s.id === 'vLpHtHCFM2Jh41S1J2Rd');
-            if (glowStore) {
-              activeStoreId = glowStore.id;
-            } else if (uData.storeId && storesList.some(s => s.id === uData.storeId)) {
-              activeStoreId = uData.storeId;
-            } else if (storesList.length > 0) {
-              activeStoreId = storesList[0].id;
-            }
-          }
-
-          if (activeStoreId && activeStoreId !== uData.storeId) {
+          if (activeStoreId) {
             uData.storeId = activeStoreId;
             await updateDoc(userDocRef, { storeId: activeStoreId });
-          }
-
-          if (activeStoreId && typeof window !== 'undefined') {
-            localStorage.setItem('active_store_id', activeStoreId);
+            if (typeof window !== 'undefined') {
+              localStorage.setItem('active_store_id', activeStoreId);
+            }
           }
 
           setUserData(uData);

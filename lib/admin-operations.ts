@@ -25,6 +25,21 @@ export async function getAllStores() {
   return snap.docs.map(doc => ({ id: doc.id, ...doc.data() }));
 }
 
+export async function deleteStore(storeId: string) {
+  // 1. Delete associated products
+  try {
+    const prodsQuery = query(collection(db, 'products'), where('storeId', '==', storeId));
+    const prodsSnap = await getDocs(prodsQuery);
+    for (const pDoc of prodsSnap.docs) {
+      await deleteDoc(doc(db, 'products', pDoc.id));
+    }
+  } catch (e) {
+    console.warn("Product deletion for store failed:", e);
+  }
+  // 2. Delete store
+  await deleteDoc(doc(db, 'stores', storeId));
+}
+
 export async function getPlatformRevenue() {
   const snap = await getDocs(collection(db, 'platform_payments'));
   const payments = snap.docs.map(doc => doc.data());
