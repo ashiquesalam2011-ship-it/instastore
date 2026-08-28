@@ -26,6 +26,7 @@ interface UpiAppConfig {
   id: string;
   name: string;
   scheme: string;
+  pkg?: string;
   bg: string;
   textColor: string;
   badge?: string;
@@ -37,6 +38,7 @@ const UPI_APPS: UpiAppConfig[] = [
     id: 'gpay',
     name: 'Google Pay',
     scheme: 'gpay://upi/pay',
+    pkg: 'com.google.android.apps.nps',
     bg: '#FFFFFF',
     textColor: '#1F2937',
     badge: 'Popular',
@@ -53,6 +55,7 @@ const UPI_APPS: UpiAppConfig[] = [
     id: 'phonepe',
     name: 'PhonePe',
     scheme: 'phonepe://pay',
+    pkg: 'com.phonepe.app',
     bg: '#5F259F',
     textColor: '#FFFFFF',
     badge: 'Instant',
@@ -68,6 +71,7 @@ const UPI_APPS: UpiAppConfig[] = [
     id: 'paytm',
     name: 'Paytm UPI',
     scheme: 'paytmmp://pay',
+    pkg: 'net.one97.paytm',
     bg: '#002E6E',
     textColor: '#00BAF2',
     badge: 'Fast',
@@ -83,6 +87,7 @@ const UPI_APPS: UpiAppConfig[] = [
     id: 'bhim',
     name: 'BHIM UPI',
     scheme: 'bhim://pay',
+    pkg: 'in.org.npci.upiapp',
     bg: '#007A3D',
     textColor: '#FFFFFF',
     logo: () => (
@@ -98,6 +103,7 @@ const UPI_APPS: UpiAppConfig[] = [
     id: 'cred',
     name: 'CRED Pay',
     scheme: 'cred://pay',
+    pkg: 'com.dreamplug.androidapp',
     bg: '#000000',
     textColor: '#FFFFFF',
     logo: () => (
@@ -113,6 +119,7 @@ const UPI_APPS: UpiAppConfig[] = [
     id: 'amazon',
     name: 'Amazon Pay',
     scheme: 'amazonpay://pay',
+    pkg: 'in.amazon.mShop.android.shopping',
     bg: '#232F3E',
     textColor: '#FF9900',
     logo: () => (
@@ -128,6 +135,7 @@ const UPI_APPS: UpiAppConfig[] = [
     id: 'fampay',
     name: 'FamPay',
     scheme: 'fampay://pay',
+    pkg: 'com.fampay.in',
     bg: '#FFD700',
     textColor: '#000000',
     logo: () => (
@@ -141,6 +149,7 @@ const UPI_APPS: UpiAppConfig[] = [
     id: 'navi',
     name: 'Navi UPI',
     scheme: 'navi://pay',
+    pkg: 'com.navi.finance',
     bg: '#0284C7',
     textColor: '#FFFFFF',
     logo: () => (
@@ -154,6 +163,7 @@ const UPI_APPS: UpiAppConfig[] = [
     id: 'whatsapp',
     name: 'WhatsApp Pay',
     scheme: 'whatsapp://pay',
+    pkg: 'com.whatsapp',
     bg: '#25D366',
     textColor: '#FFFFFF',
     logo: () => (
@@ -167,6 +177,7 @@ const UPI_APPS: UpiAppConfig[] = [
     id: 'mobikwik',
     name: 'MobiKwik',
     scheme: 'mobikwik://pay',
+    pkg: 'com.mobikwik_new',
     bg: '#0083CA',
     textColor: '#FFFFFF',
     logo: () => (
@@ -180,6 +191,7 @@ const UPI_APPS: UpiAppConfig[] = [
     id: 'supermoney',
     name: 'super.money',
     scheme: 'supermoney://pay',
+    pkg: 'com.supermoney.app',
     bg: '#EC4899',
     textColor: '#FFFFFF',
     logo: () => (
@@ -194,6 +206,7 @@ const UPI_APPS: UpiAppConfig[] = [
     id: 'jupiter',
     name: 'Jupiter',
     scheme: 'jupiter://pay',
+    pkg: 'money.jupiter',
     bg: '#F97316',
     textColor: '#FFFFFF',
     logo: () => (
@@ -221,12 +234,13 @@ export function UpiPaymentGateway({
   const [copiedId, setCopiedId] = useState(false);
   const [copiedPhone, setCopiedPhone] = useState(false);
 
-  const cleanStoreName = store.name || 'Store';
+  const cleanStoreName = (store.name || 'Store').replace(/[^a-zA-Z0-9 ]/g, '').trim() || 'Store';
   const cleanUpiId = (store.upiId || '').trim();
   const cleanPhone = (store.whatsapp || '').replace(/[^0-9]/g, '');
 
   // Universal UPI Intent Deep Link URL
-  const genericUpiUrl = `upi://pay?pa=${cleanUpiId}&pn=${encodeURIComponent(cleanStoreName)}&am=${amount}&cu=INR&tn=${encodeURIComponent(`Order ${cleanStoreName}`)}`;
+  const genericUpiQuery = `pa=${encodeURIComponent(cleanUpiId)}&pn=${encodeURIComponent(cleanStoreName)}&am=${amount}&cu=INR&tn=${encodeURIComponent(`Order_${cleanStoreName.replace(/\s+/g, '')}`)}&mode=02&purpose=00`;
+  const genericUpiUrl = `upi://pay?${genericUpiQuery}`;
 
   // Dynamic QR code generator URL (using standard secure API)
   const qrCodeUrl = `https://api.qrserver.com/v1/create-qr-code/?size=320x320&data=${encodeURIComponent(genericUpiUrl)}&margin=10`;
@@ -237,13 +251,14 @@ export function UpiPaymentGateway({
       return;
     }
 
-    const appSpecificUrl = `${app.scheme}?pa=${cleanUpiId}&pn=${encodeURIComponent(cleanStoreName)}&am=${amount}&cu=INR&tn=${encodeURIComponent(`Order ${cleanStoreName}`)}`;
+    let targetUrl = genericUpiUrl;
+    
+    // On Android devices, trigger direct package intent
+    if (typeof navigator !== 'undefined' && /android/i.test(navigator.userAgent) && app.pkg) {
+      targetUrl = `intent://pay?${genericUpiQuery}#Intent;scheme=upi;package=${app.pkg};end`;
+    }
 
-    // Try app-specific intent, fallback to generic intent
-    window.location.href = appSpecificUrl;
-    setTimeout(() => {
-      window.location.href = genericUpiUrl;
-    }, 600);
+    window.location.href = targetUrl;
   };
 
   const handleCopyUpiId = () => {
