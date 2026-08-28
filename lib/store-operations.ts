@@ -153,13 +153,35 @@ export interface OrderData {
 
 export async function createOrder(storeId: string, data: Partial<OrderData>) {
   const orderRef = doc(collection(db, 'stores', storeId, 'orders'));
-  await setDoc(orderRef, {
-    ...data,
+  
+  // Clean payload to prevent Firestore setDoc 'undefined' errors
+  const cleanItems = (data.items || []).map(item => ({
+    productId: item.productId || '',
+    productName: item.productName || '',
+    price: Number(item.price) || 0,
+    quantity: Number(item.quantity) || 1,
+    size: item.size || '',
+    color: item.color || '',
+    image: item.image || '',
+  }));
+
+  const orderPayload = {
     id: orderRef.id,
     storeId,
-    orderStatus: 'new',
+    customerName: data.customerName || '',
+    customerPhone: data.customerPhone || '',
+    customerAddress: data.customerAddress || '',
+    productId: data.productId || '',
+    productName: data.productName || '',
+    amount: Number(data.amount) || 0,
+    paymentStatus: data.paymentStatus || 'pending',
+    paymentMethod: data.paymentMethod || 'upi',
+    items: cleanItems,
+    orderStatus: data.orderStatus || 'new',
     createdAt: serverTimestamp(),
-  });
+  };
+
+  await setDoc(orderRef, orderPayload);
   return orderRef.id;
 }
 

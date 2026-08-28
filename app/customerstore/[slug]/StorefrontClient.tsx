@@ -10,6 +10,7 @@ import {
 } from 'lucide-react';
 import toast, { Toaster } from 'react-hot-toast';
 import Link from 'next/link';
+import { UpiPaymentGateway } from '@/app/components/UpiPaymentGateway';
 
 function getContrastColor(hexColor: string) {
   if (!hexColor) return '#ffffff';
@@ -275,14 +276,13 @@ export default function StorefrontClient({ store, products, ownerPlan }: Storefr
         productName: checkoutItems.map(i => `${i.product.name} (x${i.quantity}${i.size ? ` / ${i.size}` : ''}${i.color ? ` / ${i.color}` : ''})`).join(', '),
         amount: checkoutTotalAmount,
         paymentStatus: (paymentMethod === 'cod' ? 'pending' : 'pending') as 'pending',
-        paymentMethod: paymentMethod,
         items: checkoutItems.map(item => ({
-          productId: item.productId,
-          productName: item.product.name,
-          price: item.price,
-          quantity: item.quantity,
-          size: item.size,
-          color: item.color,
+          productId: item.productId || '',
+          productName: item.product.name || '',
+          price: item.price || 0,
+          quantity: item.quantity || 1,
+          size: item.size || '',
+          color: item.color || '',
           image: item.product.images?.[0] || '',
         })),
         orderStatus: 'new' as const,
@@ -1113,134 +1113,27 @@ Please confirm my order and shipping status! ✨`
                   </motion.div>
                 )}
 
-                {/* ── STEP 2: Payment Method & Execution ── */}
+                {/* ── STEP 2: Payment Gateway & Method Execution ── */}
                 {checkoutStep === 2 && (
-                  <motion.div initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }} className="flex flex-col gap-5">
-                    
-                    {/* Payment Method Choice */}
-                    <div>
-                      <span className="block text-xs font-bold text-[#0F172A] uppercase tracking-wider mb-2.5">
-                        Select Payment Method
-                      </span>
-                      <div className="grid grid-cols-1 gap-2.5">
-                        
-                        {/* Option 1: Cash on Delivery (COD) */}
-                        {hasCod && (
-                          <div 
-                            onClick={() => setPaymentMethod('cod')}
-                            className={`p-4 rounded-lg border-2 cursor-pointer transition-all flex items-start gap-3.5 ${paymentMethod === 'cod' ? 'border-[#059669] bg-emerald-50/50 shadow-xs' : 'border-[#E8E6E1] hover:border-slate-300'}`}
-                          >
-                            <div className={`w-5 h-5 rounded-full border-2 flex items-center justify-center mt-0.5 shrink-0 ${paymentMethod === 'cod' ? 'border-[#059669] bg-[#059669]' : 'border-[#94A3B8]'}`}>
-                              {paymentMethod === 'cod' && <Check size={12} className="text-white stroke-[3]" />}
-                            </div>
-                            <div className="flex-1">
-                              <div className="flex items-center gap-2">
-                                <Banknote size={18} className="text-[#059669]" />
-                                <span className="font-bold text-sm text-[#0F172A]">Cash on Delivery (COD)</span>
-                              </div>
-                              <p className="text-xs text-[#64748b] mt-0.5">
-                                Place order immediately without upfront payment. Pay in cash when package arrives.
-                              </p>
-                            </div>
-                          </div>
-                        )}
+                  <motion.div initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }} className="flex flex-col gap-4">
+                    <UpiPaymentGateway
+                      store={store}
+                      amount={checkoutTotalAmount}
+                      hasCod={hasCod}
+                      paymentMethod={paymentMethod}
+                      onSelectPaymentMethod={(m) => setPaymentMethod(m)}
+                      onConfirmOrder={handlePlaceOrder}
+                      submitting={submitting}
+                      buttonColor={buttonColor}
+                    />
 
-                        {/* Option 2: Instant UPI Payment */}
-                        {hasUpi && (
-                          <div 
-                            onClick={() => setPaymentMethod('upi')}
-                            className={`p-4 rounded-lg border-2 cursor-pointer transition-all flex items-start gap-3.5 ${paymentMethod === 'upi' ? 'border-[#1E1B4B] bg-[#1E1B4B]/5 shadow-xs' : 'border-[#E8E6E1] hover:border-slate-300'}`}
-                          >
-                            <div className={`w-5 h-5 rounded-full border-2 flex items-center justify-center mt-0.5 shrink-0 ${paymentMethod === 'upi' ? 'border-[#1E1B4B] bg-[#1E1B4B]' : 'border-[#94A3B8]'}`}>
-                              {paymentMethod === 'upi' && <Check size={12} className="text-white stroke-[3]" />}
-                            </div>
-                            <div className="flex-1">
-                              <div className="flex items-center gap-2">
-                                <QrCode size={18} className="text-[#1E1B4B]" />
-                                <span className="font-bold text-sm text-[#0F172A]">Direct UPI / QR Payment</span>
-                              </div>
-                              <p className="text-xs text-[#64748b] mt-0.5">
-                                Pay instantly via Google Pay, PhonePe, Paytm, BHIM with zero transaction fees.
-                              </p>
-                            </div>
-                          </div>
-                        )}
-
-                        {/* Fallback if merchant has neither */}
-                        {!hasCod && !hasUpi && (
-                          <div className="p-4 rounded-lg border border-[#E8E6E1] bg-[#FDFBF7] text-xs text-[#64748b]">
-                            Order details will be sent directly to the seller on WhatsApp for confirmation.
-                          </div>
-                        )}
-                      </div>
-                    </div>
-
-                    {/* Clean UPI App Redirection & ID Copy Block */}
-                    {paymentMethod === 'upi' && hasUpi && (
-                      <div className="p-4 rounded-xl border border-[#E8E6E1] bg-[#FDFBF7] flex flex-col gap-3.5">
-                        <div className="flex items-center justify-between px-1">
-                          <span className="text-xs font-semibold text-[#64748b]">Total Payable:</span>
-                          <span className="font-[JetBrains_Mono] font-extrabold text-base text-[#059669]">
-                            ₹{checkoutTotalAmount}
-                          </span>
-                        </div>
-
-                        {/* Direct 1-Tap UPI Intent Link (Opens GPay, PhonePe, Paytm, BHIM) */}
-                        <a
-                          href={`upi://pay?pa=${store.upiId}&pn=${encodeURIComponent(store.name)}&am=${checkoutTotalAmount}&cu=INR&tn=Order`}
-                          className="w-full h-12 rounded-lg text-white font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-md active:scale-95 transition-all text-center"
-                          style={{ backgroundColor: '#1E1B4B' }}
-                        >
-                          <ExternalLink size={16} /> Pay via UPI App (GPay / PhonePe / Paytm)
-                        </a>
-
-                        {/* Copy UPI ID Box */}
-                        <div className="flex items-center justify-between p-3 rounded-lg border border-[#E8E6E1] bg-white">
-                          <div className="overflow-hidden mr-2">
-                            <p className="text-[10px] uppercase font-bold text-[#94A3B8] tracking-wider">UPI ID</p>
-                            <p className="font-[JetBrains_Mono] font-extrabold text-xs sm:text-sm text-[#0F172A] truncate">
-                              {store.upiId}
-                            </p>
-                          </div>
-                          <button
-                            type="button"
-                            onClick={() => {
-                              navigator.clipboard.writeText(store.upiId);
-                              toast.success('UPI ID copied!');
-                            }}
-                            className="px-3 py-1.5 rounded-md bg-[#F4EAE1] hover:bg-[#E8E6E1] text-[#1E1B4B] text-xs font-bold transition-colors flex items-center gap-1 shrink-0"
-                          >
-                            <Copy size={13} /> Copy ID
-                          </button>
-                        </div>
-                      </div>
-                    )}
-
-                    {/* Actions */}
-                    <div className="flex flex-col gap-2.5 pt-2">
-                      <button 
-                        onClick={handlePlaceOrder} 
-                        disabled={submitting} 
-                        className="w-full h-12 rounded-lg font-[Plus_Jakarta_Sans] font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 active:scale-95 transition-all shadow-md disabled:opacity-60" 
-                        style={{ backgroundColor: paymentMethod === 'cod' ? '#059669' : buttonColor, color: '#FFFFFF' }}
-                      >
-                        {submitting ? (
-                          <Loader2 className="animate-spin" size={18} />
-                        ) : paymentMethod === 'cod' ? (
-                          <><CheckCircle2 size={18} /> Place Order (Cash on Delivery)</>
-                        ) : (
-                          <><ShieldCheck size={18} /> Confirm & Place Order</>
-                        )}
-                      </button>
-                      
-                      <button 
-                        onClick={() => setCheckoutStep(1)} 
-                        disabled={submitting}
-                        className="w-full h-10 rounded-lg text-xs font-bold text-[#64748b] hover:text-[#0F172A] hover:bg-[#F4EAE1] flex items-center justify-center gap-1.5 transition-colors"
-                      >
-                        <ChevronLeft size={16} /> Back to details
-                      </button>
-                    </div>
+                    <button 
+                      onClick={() => setCheckoutStep(1)} 
+                      disabled={submitting}
+                      className="w-full h-10 rounded-lg text-xs font-bold text-[#64748b] hover:text-[#0F172A] hover:bg-[#F4EAE1] flex items-center justify-center gap-1.5 transition-colors"
+                    >
+                      <ChevronLeft size={16} /> Back to details
+                    </button>
                   </motion.div>
                 )}
 
