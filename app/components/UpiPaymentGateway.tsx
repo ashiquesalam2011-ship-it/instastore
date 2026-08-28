@@ -41,11 +41,11 @@ const UPI_APPS: UpiAppConfig[] = [
     textColor: '#1F2937',
     badge: 'Popular',
     logo: () => (
-      <svg viewBox="0 0 24 24" className="w-6 h-6" fill="none">
-        <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
-        <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
-        <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z" fill="#FBBC05"/>
-        <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z" fill="#EA4335"/>
+      <svg viewBox="0 0 48 48" className="w-8 h-8" fill="none">
+        <path d="M43.6 20.4H42V20H24v8h11.3C33.7 32.7 29.3 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.1 8 3l5.7-5.7C34.2 6.1 29.4 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.2-.1-2.4-.4-3.6z" fill="#4285F4"/>
+        <path d="M6.3 14.7l6.6 4.8C14.7 16 19 12 24 12c3.1 0 5.8 1.1 8 3l5.7-5.7C34.2 6.1 29.4 4 24 4c-7.9 0-14.7 4.4-17.7 10.7z" fill="#EA4335"/>
+        <path d="M24 44c5.3 0 10.1-1.8 13.7-5l-6.3-5.2c-2.1 1.4-4.6 2.2-7.4 2.2-5.3 0-9.7-3.3-11.3-8l-6.6 5.1C9.2 39.5 16 44 24 44z" fill="#34A853"/>
+        <path d="M43.6 20.4H42V20H24v8h11.3c-.8 2.3-2.3 4.2-4.1 5.6l6.3 5.2c3.7-3.4 6-8.5 6.5-14.8.1-1.2 0-2.4-.1-3.6z" fill="#FBBC05"/>
       </svg>
     )
   },
@@ -57,22 +57,26 @@ const UPI_APPS: UpiAppConfig[] = [
     textColor: '#FFFFFF',
     badge: 'Instant',
     logo: () => (
-      <div className="w-6 h-6 rounded-full bg-[#5F259F] flex items-center justify-center text-white font-extrabold text-xs">
-        पे
-      </div>
+      <svg viewBox="0 0 48 48" className="w-8 h-8">
+        <circle cx="24" cy="24" r="23" fill="#5F259F"/>
+        <path d="M27.8 14.5h-5.9c-2.9 0-5.3 2.4-5.3 5.3v14.7c0 .8.7 1.5 1.5 1.5h2.8c.8 0 1.5-.7 1.5-1.5v-6.2h5.4c4.6 0 8.3-3.7 8.3-8.3s-3.7-5.5-8.3-5.5zm-.3 8.3h-5.1v-3.7h5.1c1.8 0 3.3 1.1 3.3 1.8 0 .8-1.5 1.9-3.3 1.9z" fill="#FFFFFF"/>
+        <path d="M34.2 27.2l-6.4 8.8h-4.8l6.4-8.8z" fill="#00FFA3"/>
+      </svg>
     )
   },
   {
     id: 'paytm',
     name: 'Paytm UPI',
     scheme: 'paytmmp://pay',
-    bg: '#00BAF2',
-    textColor: '#002E6E',
+    bg: '#002E6E',
+    textColor: '#00BAF2',
     badge: 'Fast',
     logo: () => (
-      <div className="w-6 h-6 rounded-md bg-[#002E6E] flex items-center justify-center text-[#00BAF2] font-black text-[9px] tracking-tighter">
-        PAYTM
-      </div>
+      <svg viewBox="0 0 64 32" className="w-9 h-6">
+        <rect width="64" height="32" rx="6" fill="#002E6E"/>
+        <text x="7" y="21" fill="#FFFFFF" fontFamily="sans-serif" fontWeight="900" fontSize="13" letterSpacing="-0.5">Pay</text>
+        <text x="32" y="21" fill="#00BAF2" fontFamily="sans-serif" fontWeight="900" fontSize="13" letterSpacing="-0.5">tm</text>
+      </svg>
     )
   },
   {
@@ -82,33 +86,42 @@ const UPI_APPS: UpiAppConfig[] = [
     bg: '#007A3D',
     textColor: '#FFFFFF',
     logo: () => (
-      <div className="w-6 h-6 rounded-md bg-[#007A3D] flex items-center justify-center text-white font-black text-[8px]">
-        BHIM
-      </div>
+      <svg viewBox="0 0 48 48" className="w-8 h-8">
+        <rect width="48" height="48" rx="10" fill="#007A3D"/>
+        <path d="M12 28l12-16 12 16H12z" fill="#FF9933"/>
+        <path d="M16 28h16l-8 10-8-10z" fill="#FFFFFF"/>
+        <circle cx="24" cy="27" r="2.5" fill="#000080"/>
+      </svg>
     )
   },
   {
     id: 'cred',
     name: 'CRED Pay',
     scheme: 'cred://pay',
-    bg: '#111827',
+    bg: '#000000',
     textColor: '#FFFFFF',
     logo: () => (
-      <div className="w-6 h-6 rounded-md bg-black border border-white/20 flex items-center justify-center text-white font-black text-[9px]">
-        CRED
-      </div>
+      <svg viewBox="0 0 48 48" className="w-8 h-8">
+        <rect width="48" height="48" rx="10" fill="#000000"/>
+        <path d="M15 13h18c1.1 0 2 .9 2 2v14c0 3.3-2.7 6-6 6H15V13z" fill="none" stroke="#FFFFFF" strokeWidth="3.5"/>
+        <path d="M21 19h8c1.1 0 2 .9 2 2v4c0 1.7-1.3 3-3 3h-7V19z" fill="none" stroke="#FFFFFF" strokeWidth="3"/>
+        <circle cx="24" cy="24" r="2" fill="#FFFFFF"/>
+      </svg>
     )
   },
   {
     id: 'amazon',
     name: 'Amazon Pay',
     scheme: 'amazonpay://pay',
-    bg: '#FF9900',
-    textColor: '#111827',
+    bg: '#232F3E',
+    textColor: '#FF9900',
     logo: () => (
-      <div className="w-6 h-6 rounded-md bg-[#232F3E] flex items-center justify-center text-[#FF9900] font-black text-[9px]">
-        aPay
-      </div>
+      <svg viewBox="0 0 48 48" className="w-8 h-8">
+        <rect width="48" height="48" rx="10" fill="#232F3E"/>
+        <path d="M18 16v12c0 2.2 1.8 4 4 4h4" stroke="#FF9900" strokeWidth="3.5" strokeLinecap="round" fill="none"/>
+        <path d="M14 34c6 4 14 4 20 0" stroke="#FF9900" strokeWidth="3" strokeLinecap="round" fill="none"/>
+        <path d="M32 32l3 2-2 3" fill="#FF9900"/>
+      </svg>
     )
   },
   {
@@ -118,9 +131,10 @@ const UPI_APPS: UpiAppConfig[] = [
     bg: '#FFD700',
     textColor: '#000000',
     logo: () => (
-      <div className="w-6 h-6 rounded-md bg-[#FFD700] text-black flex items-center justify-center font-black text-[9px]">
-        FAM
-      </div>
+      <svg viewBox="0 0 48 48" className="w-8 h-8">
+        <rect width="48" height="48" rx="10" fill="#FFD700"/>
+        <text x="24" y="30" textAnchor="middle" fill="#000000" fontFamily="sans-serif" fontWeight="900" fontSize="13" letterSpacing="0.5">FAM</text>
+      </svg>
     )
   },
   {
@@ -130,9 +144,10 @@ const UPI_APPS: UpiAppConfig[] = [
     bg: '#0284C7',
     textColor: '#FFFFFF',
     logo: () => (
-      <div className="w-6 h-6 rounded-md bg-[#0284C7] text-white flex items-center justify-center font-black text-[9px]">
-        NAVI
-      </div>
+      <svg viewBox="0 0 48 48" className="w-8 h-8">
+        <rect width="48" height="48" rx="10" fill="#0284C7"/>
+        <path d="M15 32V16l18 16V16" stroke="#FFFFFF" strokeWidth="4.5" strokeLinecap="round" strokeLinejoin="round" fill="none"/>
+      </svg>
     )
   },
   {
@@ -142,9 +157,10 @@ const UPI_APPS: UpiAppConfig[] = [
     bg: '#25D366',
     textColor: '#FFFFFF',
     logo: () => (
-      <div className="w-6 h-6 rounded-md bg-[#25D366] text-white flex items-center justify-center font-black text-[9px]">
-        WA
-      </div>
+      <svg viewBox="0 0 48 48" className="w-8 h-8">
+        <rect width="48" height="48" rx="10" fill="#25D366"/>
+        <path d="M34 27.5c-.5-.3-2.9-1.4-3.3-1.6-.4-.2-.8-.3-1.1.3s-1.3 1.6-1.6 1.9c-.3.4-.6.4-1.1.2-3.1-1.3-5.2-3.4-6.5-6.5-.2-.5 0-.8.2-1.1.3-.3 1.6-1.3 1.9-1.6.3-.3.2-.7.1-1.1-.2-.4-1.3-3.2-1.8-4.4-.5-1.1-.9-.9-1.3-.9H19c-.4 0-1 .2-1.5.8-1.7 1.8-1.7 4.7 0 7.5 3.3 5.3 7.8 8.8 13.6 9.6.7.1 1.6.1 2.3-.3.9-.5 2-2.1 2.3-2.9.3-.9.3-1.6.1-1.8-.2-.1-.6-.2-1.8-.9z" fill="#FFFFFF"/>
+      </svg>
     )
   },
   {
@@ -154,9 +170,10 @@ const UPI_APPS: UpiAppConfig[] = [
     bg: '#0083CA',
     textColor: '#FFFFFF',
     logo: () => (
-      <div className="w-6 h-6 rounded-md bg-[#0083CA] text-white flex items-center justify-center font-black text-[9px]">
-        MOBI
-      </div>
+      <svg viewBox="0 0 48 48" className="w-8 h-8">
+        <rect width="48" height="48" rx="10" fill="#0083CA"/>
+        <path d="M14 32V16l10 10 10-10v16" stroke="#FFFFFF" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" fill="none"/>
+      </svg>
     )
   },
   {
@@ -166,9 +183,11 @@ const UPI_APPS: UpiAppConfig[] = [
     bg: '#EC4899',
     textColor: '#FFFFFF',
     logo: () => (
-      <div className="w-6 h-6 rounded-md bg-[#EC4899] text-white flex items-center justify-center font-black text-[9px]">
-        SUPER
-      </div>
+      <svg viewBox="0 0 48 48" className="w-8 h-8">
+        <rect width="48" height="48" rx="10" fill="#18181B"/>
+        <circle cx="24" cy="24" r="14" fill="#EC4899"/>
+        <text x="24" y="28" textAnchor="middle" fill="#FFFFFF" fontFamily="sans-serif" fontWeight="900" fontSize="13">S</text>
+      </svg>
     )
   },
   {
@@ -178,9 +197,11 @@ const UPI_APPS: UpiAppConfig[] = [
     bg: '#F97316',
     textColor: '#FFFFFF',
     logo: () => (
-      <div className="w-6 h-6 rounded-md bg-[#F97316] text-white flex items-center justify-center font-black text-[9px]">
-        JUP
-      </div>
+      <svg viewBox="0 0 48 48" className="w-8 h-8">
+        <rect width="48" height="48" rx="10" fill="#F97316"/>
+        <circle cx="24" cy="24" r="12" fill="#FFFFFF"/>
+        <circle cx="24" cy="24" r="7" fill="#F97316"/>
+      </svg>
     )
   },
 ];
@@ -357,20 +378,22 @@ export function UpiPaymentGateway({
               </div>
 
               {/* 12+ UPI Apps Grid */}
-              <div className="grid grid-cols-3 sm:grid-cols-4 gap-2.5 max-h-[220px] overflow-y-auto no-scrollbar pr-0.5">
+              <div className="grid grid-cols-3 sm:grid-cols-4 gap-2.5 max-h-[250px] overflow-y-auto no-scrollbar p-1">
                 {UPI_APPS.map(app => (
                   <button
                     key={app.id}
                     type="button"
                     onClick={() => handleLaunchApp(app)}
-                    className="p-2.5 rounded-lg border border-[#E8E6E1] bg-white hover:border-[#1E1B4B] hover:shadow-xs flex flex-col items-center justify-center gap-1.5 transition-all active:scale-95 cursor-pointer relative group"
+                    className="p-2.5 pt-3 rounded-xl border border-[#E8E6E1] bg-white hover:border-[#1E1B4B] hover:shadow-xs flex flex-col items-center justify-center gap-1.5 transition-all active:scale-95 cursor-pointer relative group min-h-[76px]"
                   >
                     {app.badge && (
-                      <span className="absolute -top-1.5 -right-1 px-1.5 py-0.2 rounded-full bg-[#059669] text-white text-[7px] font-black uppercase tracking-tighter">
+                      <span className="absolute top-1 right-1 px-1.5 py-0.5 rounded-full bg-[#059669] text-white text-[7px] font-black uppercase tracking-tight shadow-xs">
                         {app.badge}
                       </span>
                     )}
-                    <app.logo />
+                    <div className="shrink-0 flex items-center justify-center">
+                      <app.logo />
+                    </div>
                     <span className="text-[10px] font-extrabold text-[#0F172A] text-center leading-tight truncate w-full">
                       {app.name}
                     </span>

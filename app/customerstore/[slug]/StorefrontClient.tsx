@@ -538,19 +538,25 @@ Please confirm my order and shipping status! ✨`
                 : 0;
 
               return (
-                <Link
+                <div
                   key={product.id}
-                  href={getProductHref(product.id)}
-                  className="group cursor-pointer flex flex-col gap-2.5 rounded-lg hover:-translate-y-1 transition-all duration-200"
+                  onClick={() => {
+                    setSelectedProduct(product);
+                    setSelectedSize(product.sizes?.[0] || '');
+                    setSelectedColor(product.colors?.[0] || '');
+                    setQuantity(1);
+                    setSelectedImageIndex(0);
+                  }}
+                  className="group cursor-pointer flex flex-col gap-2.5 rounded-lg active:scale-98 transition-transform select-none touch-manipulation"
                 >
                   {/* Product Card Image Frame */}
-                  <div className="relative aspect-[4/5] rounded-lg overflow-hidden border border-[#E8E6E1] bg-white shadow-sm group-hover:shadow-md transition-shadow">
+                  <div className="relative aspect-[4/5] rounded-lg overflow-hidden border border-[#E8E6E1] bg-white shadow-sm transition-shadow">
                     {product.images?.[0] ? (
                       <img 
                         src={product.images[0]} 
                         alt={product.name} 
                         loading="lazy"
-                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" 
+                        className="w-full h-full object-cover" 
                       />
                     ) : (
                       <div className="w-full h-full flex items-center justify-center bg-[#F4EAE1]">
@@ -576,12 +582,13 @@ Please confirm my order and shipping status! ✨`
 
                     {/* Wishlist Button (Top Right) */}
                     <button
+                      type="button"
                       onClick={(e) => {
                         e.preventDefault();
                         e.stopPropagation();
                         toggleWishlist(product.id, e);
                       }}
-                      className="absolute top-2.5 right-2.5 w-8 h-8 rounded-full bg-white/90 backdrop-blur-xs border border-[#E8E6E1] flex items-center justify-center shadow-sm hover:scale-110 active:scale-95 transition-transform z-20"
+                      className="absolute top-2.5 right-2.5 w-8 h-8 rounded-full bg-white/90 backdrop-blur-xs border border-[#E8E6E1] flex items-center justify-center shadow-sm active:scale-90 transition-transform z-20"
                       title={isWishlisted ? "Remove from wishlist" : "Add to wishlist"}
                     >
                       <Heart 
@@ -593,7 +600,7 @@ Please confirm my order and shipping status! ✨`
                   
                   {/* Product Metadata */}
                   <div className="flex flex-col gap-0.5 px-1">
-                    <h3 className="font-[Plus_Jakarta_Sans] font-semibold text-sm text-[#0F172A] line-clamp-1 group-hover:text-[#1E1B4B]">
+                    <h3 className="font-[Plus_Jakarta_Sans] font-semibold text-sm text-[#0F172A] line-clamp-1">
                       {product.name}
                     </h3>
                     <div className="flex items-center gap-2">
@@ -607,7 +614,7 @@ Please confirm my order and shipping status! ✨`
                       )}
                     </div>
                   </div>
-                </Link>
+                </div>
               );
             })}
           </div>
@@ -721,6 +728,14 @@ Please confirm my order and shipping status! ✨`
                           ₹{selectedProduct.price}
                         </span>
                       )}
+                    </div>
+                    <div className="mt-2">
+                      <Link 
+                        href={getProductHref(selectedProduct.id)}
+                        className="text-xs font-bold text-[#1E1B4B] hover:underline inline-flex items-center gap-1"
+                      >
+                        Open Full Product Page & Size Chart →
+                      </Link>
                     </div>
                   </div>
 
