@@ -538,16 +538,11 @@ Please confirm my order and shipping status! ✨`
                 : 0;
 
               return (
-                <div
+                <Link
                   key={product.id}
-                  onClick={() => {
-                    setSelectedProduct(product);
-                    setSelectedSize(product.sizes?.[0] || '');
-                    setSelectedColor(product.colors?.[0] || '');
-                    setQuantity(1);
-                    setSelectedImageIndex(0);
-                  }}
-                  className="group cursor-pointer flex flex-col gap-2.5 rounded-lg active:scale-98 transition-transform select-none touch-manipulation"
+                  href={getProductHref(product.id)}
+                  prefetch={true}
+                  className="block group cursor-pointer flex flex-col gap-2.5 rounded-lg active:scale-98 transition-transform select-none touch-manipulation"
                 >
                   {/* Product Card Image Frame */}
                   <div className="relative aspect-[4/5] rounded-lg overflow-hidden border border-[#E8E6E1] bg-white shadow-sm transition-shadow">
@@ -614,7 +609,7 @@ Please confirm my order and shipping status! ✨`
                       )}
                     </div>
                   </div>
-                </div>
+                </Link>
               );
             })}
           </div>
